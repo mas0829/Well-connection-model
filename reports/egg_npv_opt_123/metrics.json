@@ -1,0 +1,696 @@
+{
+  "meta": {
+    "deck": "D:\\mrst\\MRST-2026a\\core\\examples\\data\\Egg\\MRST\\Egg_Model_ECL.DATA",
+    "wcut_redline": 0.85,
+    "early_days": 1800.0,
+    "discount_factor": 0.1,
+    "n_ctrl": 12,
+    "smooth_weight": 0.001,
+    "t_fast_gpsnet_s": 1.2505676746368408,
+    "t_sparse_gpsnet_s": 75.82431840896606,
+    "t_3d_ref_s": 1172.0286026000977,
+    "speedup_vs_sparse_gpsnet": 60.6319193649277,
+    "speedup_vs_3d": 937.1972635870741,
+    "parity_max_qos_diff": 4.0332320816460765e-17,
+    "parity_max_qws_diff": 2.6020852139652106e-18,
+    "parity_max_bhp_bar_diff": 7.450580596923829e-14,
+    "winning_wct_case": "case5_ks_slsqp",
+    "core_hashes_all_match": true
+  },
+  "economics": {
+    "oil_price": 126.0,
+    "water_prod_cost": 19.0,
+    "water_inj_cost": 6.0,
+    "discount_factor": 0.1
+  },
+  "gpsnet_cases": {
+    "case1_uniform": {
+      "npv_disc_usd": 23319612.85582098,
+      "npv_undisc_usd": 14465849.338098122,
+      "cum_oil_m3": 494522.60472415114,
+      "cum_water_prod_m3": 1795073.624060259,
+      "cum_water_inj_m3": 2289600.0,
+      "wor": 3.629912175726661,
+      "max_fwct_early": 0.9265719448762161,
+      "fwct_at_early": 0.9265719448762161,
+      "fwct_end": 0.9675519783097584,
+      "shut_in_events": []
+    },
+    "case2_reactive": {
+      "npv_disc_usd": 40215077.23918507,
+      "npv_undisc_usd": 44925629.15886268,
+      "cum_oil_m3": 461506.9047556863,
+      "cum_water_prod_m3": 418149.5730704237,
+      "cum_water_inj_m3": 879899.8198392764,
+      "wor": 0.9060526912198308,
+      "max_fwct_early": 0.8113396686775356,
+      "fwct_at_early": 0.6964671457092619,
+      "fwct_end": 0.0,
+      "shut_in_events": [
+        {
+          "well": "PROD1",
+          "first_shut_step": 30,
+          "first_shut_day": 840.0
+        },
+        {
+          "well": "PROD2",
+          "first_shut_step": 38,
+          "first_shut_day": 1080.0
+        },
+        {
+          "well": "PROD3",
+          "first_shut_step": 79,
+          "first_shut_day": 2310.0
+        },
+        {
+          "well": "PROD4",
+          "first_shut_step": 43,
+          "first_shut_day": 1230.0
+        }
+      ]
+    },
+    "case3b_uncon_eq": {
+      "npv_disc_usd": 29966773.17094389,
+      "npv_undisc_usd": 22986248.90307881,
+      "cum_oil_m3": 551145.0853759801,
+      "cum_water_prod_m3": 1726047.3199406008,
+      "cum_water_inj_m3": 2277188.7959029893,
+      "wor": 3.1317476391232373,
+      "max_fwct_early": 0.9284078329255315,
+      "fwct_at_early": 0.9167827150481923,
+      "fwct_end": 0.9659598692613686,
+      "shut_in_events": []
+    },
+    "case3a_uncon_le": {
+      "npv_disc_usd": 41702522.11960365,
+      "npv_undisc_usd": 47973759.94707483,
+      "cum_oil_m3": 453129.0827963155,
+      "cum_water_prod_m3": 256080.08327695535,
+      "cum_water_inj_m3": 709163.8171664586,
+      "wor": 0.5651371606886355,
+      "max_fwct_early": 0.6641398487103258,
+      "fwct_at_early": 0.4464068597415258,
+      "fwct_end": 0.8228038208573505,
+      "shut_in_events": []
+    },
+    "case4_alm": {
+      "npv_disc_usd": 42491727.080986075,
+      "npv_undisc_usd": 47861932.49782816,
+      "cum_oil_m3": 455831.5992372552,
+      "cum_water_prod_m3": 273526.3031284973,
+      "cum_water_inj_m3": 729308.2077707542,
+      "wor": 0.6000599861575853,
+      "max_fwct_early": 0.7459078327141471,
+      "fwct_at_early": 0.7459078327141471,
+      "fwct_end": 0.8430168253951731,
+      "shut_in_events": []
+    },
+    "case5_ks_slsqp": {
+      "npv_disc_usd": 43726680.88090963,
+      "npv_undisc_usd": 48461231.88007217,
+      "cum_oil_m3": 443411.98016923456,
+      "cum_water_prod_m3": 189942.3180868193,
+      "cum_water_inj_m3": 633295.5962669677,
+      "wor": 0.4283653274643709,
+      "max_fwct_early": 0.7899530310002657,
+      "fwct_at_early": 0.7645873135722108,
+      "fwct_end": 0.8288466047662092,
+      "shut_in_events": []
+    },
+    "case6_combined": {
+      "npv_disc_usd": 47337134.92451576,
+      "npv_undisc_usd": 53760368.3077798,
+      "cum_oil_m3": 481826.6623282157,
+      "cum_water_prod_m3": 162366.59124637066,
+      "cum_water_inj_m3": 644137.6519824639,
+      "wor": 0.33698133362277094,
+      "max_fwct_early": 0.7399984671724449,
+      "fwct_at_early": 0.3899458872328083,
+      "fwct_end": 0.8267608815495542,
+      "shut_in_events": [
+        {
+          "well": "PROD1",
+          "first_shut_step": 26,
+          "first_shut_day": 720.0
+        },
+        {
+          "well": "PROD2",
+          "first_shut_step": 54,
+          "first_shut_day": 1560.0
+        },
+        {
+          "well": "PROD4",
+          "first_shut_step": 27,
+          "first_shut_day": 750.0
+        }
+      ]
+    }
+  },
+  "solver_comparison": {
+    "alm": {
+      "obj_opt": 42491727.080986075,
+      "max_viol": -0.10409216760462425,
+      "feasible": true,
+      "n_evals": 46,
+      "wall_time_s": 63.245057821273804,
+      "outer_history": [
+        {
+          "outer": 1,
+          "obj": 39982657.78686834,
+          "max_viol": -0.21071660735622622,
+          "rho": 25.0,
+          "mu_max": 0.0,
+          "inner_iters": 16,
+          "evals_cum": 21
+        },
+        {
+          "outer": 2,
+          "obj": 42491723.54600178,
+          "max_viol": -0.10408617171140988,
+          "rho": 25.0,
+          "mu_max": 0.0,
+          "inner_iters": 16,
+          "evals_cum": 39
+        },
+        {
+          "outer": 3,
+          "obj": 42491727.080986075,
+          "max_viol": -0.10409216760462425,
+          "rho": 25.0,
+          "mu_max": 0.0,
+          "inner_iters": 1,
+          "evals_cum": 46
+        }
+      ],
+      "max_fwct_early": 0.7459078327141471
+    },
+    "ks_slsqp": {
+      "obj_opt": 43726680.88090963,
+      "max_viol": -0.06004696948086663,
+      "feasible": true,
+      "n_evals": 87,
+      "wall_time_s": 115.299232006073,
+      "max_fwct_early": 0.7899530310002657
+    }
+  },
+  "channeling_ranked": [
+    {
+      "edge_id": 13,
+      "label": "Edge_13 (INJECT7->PROD4)",
+      "injector": "INJECT7",
+      "producer": "PROD4",
+      "edge_pv_interior_m3": 137695.96123780953,
+      "edge_T_mean": 2.7874462793911725e-10,
+      "cum_water_m3": 176214.29502646788,
+      "cum_oil_m3": 76059.0401161866,
+      "bt_day_5pct": 960.0,
+      "bt_day_50pct": 1050.0,
+      "final_wct": 0.9735167635540166,
+      "dNPV_dlnT": -1543410.880398171,
+      "dFOPT_dlnT": -16196.742170967467,
+      "dFWPT_dlnT": 16199.869330525778,
+      "role": "Thief / Profile-Control Target"
+    },
+    {
+      "edge_id": 8,
+      "label": "Edge_08 (INJECT4->PROD4)",
+      "injector": "INJECT4",
+      "producer": "PROD4",
+      "edge_pv_interior_m3": 9422.358609730632,
+      "edge_T_mean": 3.235997078991565e-10,
+      "cum_water_m3": 0.0,
+      "cum_oil_m3": 675.0946692818359,
+      "bt_day_5pct": Infinity,
+      "bt_day_50pct": Infinity,
+      "final_wct": 0.0,
+      "dNPV_dlnT": -866758.5034545498,
+      "dFOPT_dlnT": -8920.462356760105,
+      "dFWPT_dlnT": 8922.401155750627,
+      "role": "Thief / Profile-Control Target"
+    },
+    {
+      "edge_id": 3,
+      "label": "Edge_03 (INJECT3->PROD1)",
+      "injector": "INJECT3",
+      "producer": "PROD1",
+      "edge_pv_interior_m3": 102882.23275248006,
+      "edge_T_mean": 3.652867727514587e-10,
+      "cum_water_m3": 216552.79327042634,
+      "cum_oil_m3": 59735.21169637491,
+      "bt_day_5pct": 630.0,
+      "bt_day_50pct": 690.0,
+      "final_wct": 0.9814193587937439,
+      "dNPV_dlnT": -412955.213655594,
+      "dFOPT_dlnT": -4000.9079293711507,
+      "dFWPT_dlnT": 4002.1495688933746,
+      "role": "Thief / Profile-Control Target"
+    },
+    {
+      "edge_id": 6,
+      "label": "Edge_06 (INJECT4->PROD2)",
+      "injector": "INJECT4",
+      "producer": "PROD2",
+      "edge_pv_interior_m3": 97985.82262135214,
+      "edge_T_mean": 7.683792312971186e-10,
+      "cum_water_m3": 411623.1920569517,
+      "cum_oil_m3": 133569.88073217447,
+      "bt_day_5pct": 510.0,
+      "bt_day_50pct": 570.0,
+      "final_wct": 0.9614212441791873,
+      "dNPV_dlnT": -271979.1995069799,
+      "dFOPT_dlnT": -4825.509358855603,
+      "dFWPT_dlnT": 4833.978608792612,
+      "role": "Thief / Profile-Control Target"
+    },
+    {
+      "edge_id": 5,
+      "label": "Edge_05 (INJECT4->PROD1)",
+      "injector": "INJECT4",
+      "producer": "PROD1",
+      "edge_pv_interior_m3": 12614.262677552262,
+      "edge_T_mean": 1.0335211942418445e-10,
+      "cum_water_m3": 0.0,
+      "cum_oil_m3": 0.0,
+      "bt_day_5pct": Infinity,
+      "bt_day_50pct": Infinity,
+      "final_wct": 0.0,
+      "dNPV_dlnT": -176255.51846840375,
+      "dFOPT_dlnT": -1951.0371490847112,
+      "dFWPT_dlnT": 1951.673951273448,
+      "role": "Thief / Profile-Control Target"
+    },
+    {
+      "edge_id": 11,
+      "label": "Edge_11 (INJECT6->PROD3)",
+      "injector": "INJECT6",
+      "producer": "PROD3",
+      "edge_pv_interior_m3": 99703.7351777966,
+      "edge_T_mean": 2.4737242719931003e-10,
+      "cum_water_m3": 227726.36353037707,
+      "cum_oil_m3": 58471.81378846948,
+      "bt_day_5pct": 570.0,
+      "bt_day_50pct": 630.0,
+      "final_wct": 0.9826578236573099,
+      "dNPV_dlnT": 77.75015063424765,
+      "dFOPT_dlnT": 0.49097928966083604,
+      "dFWPT_dlnT": 0.54485726166078,
+      "role": "Neutral / Minor Sensitivity"
+    },
+    {
+      "edge_id": 0,
+      "label": "Edge_00 (INJECT1->PROD1)",
+      "injector": "INJECT1",
+      "producer": "PROD1",
+      "edge_pv_interior_m3": 67074.58400723511,
+      "edge_T_mean": 2.0734413662176844e-10,
+      "cum_water_m3": 244573.2574597336,
+      "cum_oil_m3": 41625.66293940083,
+      "bt_day_5pct": 390.0,
+      "bt_day_50pct": 450.0,
+      "final_wct": 0.9892663332641851,
+      "dNPV_dlnT": 79.57979441659677,
+      "dFOPT_dlnT": 0.43470221137917003,
+      "dFWPT_dlnT": 0.34135318948918913,
+      "role": "Neutral / Minor Sensitivity"
+    },
+    {
+      "edge_id": 14,
+      "label": "Edge_14 (INJECT8->PROD4)",
+      "injector": "INJECT8",
+      "producer": "PROD4",
+      "edge_pv_interior_m3": 94992.79061124798,
+      "edge_T_mean": 2.0324036300338795e-10,
+      "cum_water_m3": 230117.823803366,
+      "cum_oil_m3": 56080.90110518145,
+      "bt_day_5pct": 540.0,
+      "bt_day_50pct": 600.0,
+      "final_wct": 0.9835732161669063,
+      "dNPV_dlnT": 147.64880546582825,
+      "dFOPT_dlnT": 0.9307640737035616,
+      "dFWPT_dlnT": 0.26052415888912583,
+      "role": "Neutral / Minor Sensitivity"
+    },
+    {
+      "edge_id": 2,
+      "label": "Edge_02 (INJECT2->PROD2)",
+      "injector": "INJECT2",
+      "producer": "PROD2",
+      "edge_pv_interior_m3": 52544.449542755625,
+      "edge_T_mean": 5.292887817506525e-10,
+      "cum_water_m3": 256166.62360656494,
+      "cum_oil_m3": 37605.11948597331,
+      "bt_day_5pct": 330.0,
+      "bt_day_50pct": 360.0,
+      "final_wct": 0.977451811219141,
+      "dNPV_dlnT": 63138.7328017651,
+      "dFOPT_dlnT": 969.7838558925898,
+      "dFWPT_dlnT": -969.2908324568645,
+      "role": "Beneficial Oil-Sweep Channel"
+    },
+    {
+      "edge_id": 9,
+      "label": "Edge_09 (INJECT5->PROD2)",
+      "injector": "INJECT5",
+      "producer": "PROD2",
+      "edge_pv_interior_m3": 23821.727395132293,
+      "edge_T_mean": 4.2395355096520507e-10,
+      "cum_water_m3": 271114.49077362154,
+      "cum_oil_m3": 26559.294994019092,
+      "bt_day_5pct": 150.0,
+      "bt_day_50pct": 180.0,
+      "final_wct": 0.9732434663861883,
+      "dNPV_dlnT": 196039.61428600253,
+      "dFOPT_dlnT": 3011.3172054327288,
+      "dFWPT_dlnT": -3010.9703929271172,
+      "role": "Beneficial Oil-Sweep Channel"
+    },
+    {
+      "edge_id": 1,
+      "label": "Edge_01 (INJECT2->PROD1)",
+      "injector": "INJECT2",
+      "producer": "PROD1",
+      "edge_pv_interior_m3": 51789.81819570939,
+      "edge_T_mean": 5.769372349175847e-12,
+      "cum_water_m3": 0.0,
+      "cum_oil_m3": 0.0,
+      "bt_day_5pct": Infinity,
+      "bt_day_50pct": Infinity,
+      "final_wct": 0.0,
+      "dNPV_dlnT": 208130.25133555784,
+      "dFOPT_dlnT": 2803.776342205258,
+      "dFWPT_dlnT": -2804.242015112574,
+      "role": "Beneficial Oil-Sweep Channel"
+    },
+    {
+      "edge_id": 10,
+      "label": "Edge_10 (INJECT5->PROD4)",
+      "injector": "INJECT5",
+      "producer": "PROD4",
+      "edge_pv_interior_m3": 57028.12590699718,
+      "edge_T_mean": 1.3616196576745348e-11,
+      "cum_water_m3": 0.0,
+      "cum_oil_m3": 46.7783976435677,
+      "bt_day_5pct": Infinity,
+      "bt_day_50pct": Infinity,
+      "final_wct": 0.0,
+      "dNPV_dlnT": 376705.20172926324,
+      "dFOPT_dlnT": 4625.793478128717,
+      "dFWPT_dlnT": -4626.223873445579,
+      "role": "Beneficial Oil-Sweep Channel"
+    },
+    {
+      "edge_id": 4,
+      "label": "Edge_04 (INJECT3->PROD3)",
+      "injector": "INJECT3",
+      "producer": "PROD3",
+      "edge_pv_interior_m3": 66970.38017756863,
+      "edge_T_mean": 1.1172490102895869e-11,
+      "cum_water_m3": 0.0,
+      "cum_oil_m3": 9909.973889551151,
+      "bt_day_5pct": Infinity,
+      "bt_day_50pct": Infinity,
+      "final_wct": 0.0,
+      "dNPV_dlnT": 614106.5092063401,
+      "dFOPT_dlnT": 5642.881978978876,
+      "dFWPT_dlnT": -5642.949868323916,
+      "role": "Beneficial Oil-Sweep Channel"
+    },
+    {
+      "edge_id": 7,
+      "label": "Edge_07 (INJECT4->PROD3)",
+      "injector": "INJECT4",
+      "producer": "PROD3",
+      "edge_pv_interior_m3": 55947.556901212505,
+      "edge_T_mean": 8.711346344458532e-11,
+      "cum_water_m3": 0.0,
+      "cum_oil_m3": 3409.516517760736,
+      "bt_day_5pct": Infinity,
+      "bt_day_50pct": Infinity,
+      "final_wct": 0.0,
+      "dNPV_dlnT": 940955.8426681213,
+      "dFOPT_dlnT": 7901.059099578495,
+      "dFWPT_dlnT": -7898.579591104974,
+      "role": "Beneficial Oil-Sweep Channel"
+    },
+    {
+      "edge_id": 12,
+      "label": "Edge_12 (INJECT7->PROD3)",
+      "injector": "INJECT7",
+      "producer": "PROD3",
+      "edge_pv_interior_m3": 96133.0469164329,
+      "edge_T_mean": 4.4792948127379575e-11,
+      "cum_water_m3": 0.0,
+      "cum_oil_m3": 33923.9011904623,
+      "bt_day_5pct": Infinity,
+      "bt_day_50pct": Infinity,
+      "final_wct": 0.0,
+      "dNPV_dlnT": 1632332.2629141503,
+      "dFOPT_dlnT": 16507.115603577222,
+      "dFWPT_dlnT": -16507.611597357823,
+      "role": "Beneficial Oil-Sweep Channel"
+    }
+  ],
+  "validation_3d": {
+    "case1_uniform": {
+      "gps": {
+        "npv_disc_usd": 23319612.85582098,
+        "npv_undisc_usd": 14465849.338098122,
+        "cum_oil_m3": 494522.60472415114,
+        "cum_water_prod_m3": 1795073.624060259,
+        "cum_water_inj_m3": 2289600.0,
+        "wor": 3.629912175726661,
+        "max_fwct_early": 0.9265719448762161,
+        "fwct_at_early": 0.9265719448762161,
+        "fwct_end": 0.9675519783097584,
+        "shut_in_events": []
+      },
+      "d3": {
+        "npv_disc_usd": 23978073.071051918,
+        "npv_undisc_usd": 14742691.38657743,
+        "cum_oil_m3": 496432.1470525564,
+        "cum_water_prod_m3": 1793166.2706339306,
+        "cum_water_inj_m3": 2289600.0,
+        "wor": 3.6121074778908127,
+        "max_fwct_early": 0.9296966045787413,
+        "fwct_at_early": 0.9296966045787413,
+        "fwct_end": 0.9749038890856209,
+        "shut_in_events": []
+      },
+      "t_3d_s": 1172.0286026000977
+    },
+    "case6_combined": {
+      "gps": {
+        "npv_disc_usd": 47337134.92451576,
+        "npv_undisc_usd": 53760368.3077798,
+        "cum_oil_m3": 481826.6623282157,
+        "cum_water_prod_m3": 162366.59124637066,
+        "cum_water_inj_m3": 644137.6519824639,
+        "wor": 0.33698133362277094,
+        "max_fwct_early": 0.7399984671724449,
+        "fwct_at_early": 0.3899458872328083,
+        "fwct_end": 0.8267608815495542,
+        "shut_in_events": [
+          {
+            "well": "PROD1",
+            "first_shut_step": 26,
+            "first_shut_day": 720.0
+          },
+          {
+            "well": "PROD2",
+            "first_shut_step": 54,
+            "first_shut_day": 1560.0
+          },
+          {
+            "well": "PROD4",
+            "first_shut_step": 27,
+            "first_shut_day": 750.0
+          }
+        ]
+      },
+      "d3": {
+        "npv_disc_usd": 42847268.92993702,
+        "npv_undisc_usd": 47671858.24936172,
+        "cum_oil_m3": 440195.6283990764,
+        "cum_water_prod_m3": 206005.61038288646,
+        "cum_water_inj_m3": 646139.0189996234,
+        "wor": 0.4679864975763096,
+        "max_fwct_early": 0.7610843424186056,
+        "fwct_at_early": 0.7610843424186056,
+        "fwct_end": 0.6847053930901408,
+        "shut_in_events": [
+          {
+            "well": "PROD1",
+            "first_shut_step": 27,
+            "first_shut_day": 750.0
+          },
+          {
+            "well": "PROD4",
+            "first_shut_step": 33,
+            "first_shut_day": 930.0
+          }
+        ]
+      },
+      "t_3d_s": 833.9950523376465
+    },
+    "case_wct_opt": {
+      "gps": {
+        "npv_disc_usd": 43726680.88090963,
+        "npv_undisc_usd": 48461231.88007217,
+        "cum_oil_m3": 443411.98016923456,
+        "cum_water_prod_m3": 189942.3180868193,
+        "cum_water_inj_m3": 633295.5962669677,
+        "wor": 0.4283653274643709,
+        "max_fwct_early": 0.7899530310002657,
+        "fwct_at_early": 0.7645873135722108,
+        "fwct_end": 0.8288466047662092,
+        "shut_in_events": []
+      },
+      "d3": {
+        "npv_disc_usd": 40884373.99996114,
+        "npv_undisc_usd": 45003236.697135344,
+        "cum_oil_m3": 419670.34814163257,
+        "cum_water_prod_m3": 213687.86521621942,
+        "cum_water_inj_m3": 633197.6354193549,
+        "wor": 0.5091802796229552,
+        "max_fwct_early": 0.735239528744292,
+        "fwct_at_early": 0.735239528744292,
+        "fwct_end": 0.6869542697197115,
+        "shut_in_events": []
+      },
+      "t_3d_s": 847.1562013626099
+    },
+    "case2_reactive": {
+      "gps": {
+        "npv_disc_usd": 40215077.23918507,
+        "npv_undisc_usd": 44925629.15886268,
+        "cum_oil_m3": 461506.9047556863,
+        "cum_water_prod_m3": 418149.5730704237,
+        "cum_water_inj_m3": 879899.8198392764,
+        "wor": 0.9060526912198308,
+        "max_fwct_early": 0.8113396686775356,
+        "fwct_at_early": 0.6964671457092619,
+        "fwct_end": 0.0,
+        "shut_in_events": [
+          {
+            "well": "PROD1",
+            "first_shut_step": 30,
+            "first_shut_day": 840.0
+          },
+          {
+            "well": "PROD2",
+            "first_shut_step": 38,
+            "first_shut_day": 1080.0
+          },
+          {
+            "well": "PROD3",
+            "first_shut_step": 79,
+            "first_shut_day": 2310.0
+          },
+          {
+            "well": "PROD4",
+            "first_shut_step": 43,
+            "first_shut_day": 1230.0
+          }
+        ]
+      },
+      "d3": {
+        "npv_disc_usd": 38086075.922643006,
+        "npv_undisc_usd": 41531083.338461176,
+        "cum_oil_m3": 430480.72455843334,
+        "cum_water_prod_m3": 405027.12721780076,
+        "cum_water_inj_m3": 835717.8253542437,
+        "wor": 0.9408716909061569,
+        "max_fwct_early": 0.855068459237506,
+        "fwct_at_early": 0.0,
+        "fwct_end": 0.0,
+        "shut_in_events": [
+          {
+            "well": "PROD1",
+            "first_shut_step": 33,
+            "first_shut_day": 930.0
+          },
+          {
+            "well": "PROD2",
+            "first_shut_step": 45,
+            "first_shut_day": 1290.0
+          },
+          {
+            "well": "PROD3",
+            "first_shut_step": 51,
+            "first_shut_day": 1470.0
+          },
+          {
+            "well": "PROD4",
+            "first_shut_step": 44,
+            "first_shut_day": 1260.0
+          }
+        ]
+      },
+      "t_3d_s": 2035.241101026535
+    }
+  },
+  "core_solver_verification": {
+    "all_match": true,
+    "files": {
+      "pymrst/ad/adi.py": {
+        "expected": "B35FC5EA4B82B335AD60D37DD1CD3F6081284B01EBFC6FDECB39087B3918CA2C",
+        "actual": "B35FC5EA4B82B335AD60D37DD1CD3F6081284B01EBFC6FDECB39087B3918CA2C",
+        "match": true
+      },
+      "pymrst/ad/adjoint.py": {
+        "expected": "E93D5A88948F793D5FE81FAE79CB0159C6AB556D01A92688340250C1728BA127",
+        "actual": "E93D5A88948F793D5FE81FAE79CB0159C6AB556D01A92688340250C1728BA127",
+        "match": true
+      },
+      "pymrst/ad/fluid.py": {
+        "expected": "BC09012BAAC91D411A8CDB99AA3527765043B801FC6CB77A8D6D1694CF1FE73E",
+        "actual": "BC09012BAAC91D411A8CDB99AA3527765043B801FC6CB77A8D6D1694CF1FE73E",
+        "match": true
+      },
+      "pymrst/ad/oilwater.py": {
+        "expected": "28F0BFDF0ECEAC84F9FF6702BBE5CA897965464BA57B0191C6987626728F37EB",
+        "actual": "28F0BFDF0ECEAC84F9FF6702BBE5CA897965464BA57B0191C6987626728F37EB",
+        "match": true
+      },
+      "pymrst/ad/operators.py": {
+        "expected": "AC4ACC2938BDB8A16331B8D8FFCCA42CE5162387587FB03ADF6801B01AC67D34",
+        "actual": "AC4ACC2938BDB8A16331B8D8FFCCA42CE5162387587FB03ADF6801B01AC67D34",
+        "match": true
+      },
+      "pymrst/ad/solver.py": {
+        "expected": "1FD0057FC25FFD200C411DF6160A5E8A73F2ECE92304B5A3534ED004FA95E563",
+        "actual": "1FD0057FC25FFD200C411DF6160A5E8A73F2ECE92304B5A3534ED004FA95E563",
+        "match": true
+      },
+      "pymrst/ad/__init__.py": {
+        "expected": "F1F9880C75E85A56372265C9C97AC8725BA18A6BEA0F63AB142B349EFD072FD0",
+        "actual": "F1F9880C75E85A56372265C9C97AC8725BA18A6BEA0F63AB142B349EFD072FD0",
+        "match": true
+      },
+      "pymrst/network/gpsnet.py": {
+        "expected": "9AF54E5A212F96970A10D58A228F89784444416400574B410F8DF7764618D76C",
+        "actual": "9AF54E5A212F96970A10D58A228F89784444416400574B410F8DF7764618D76C",
+        "match": true
+      },
+      "pymrst/network/network.py": {
+        "expected": "30F5EE279375B2EC7687C02E15079754ACD2361C8783C1744E253DEB3FA6DD23",
+        "actual": "30F5EE279375B2EC7687C02E15079754ACD2361C8783C1744E253DEB3FA6DD23",
+        "match": true
+      },
+      "pymrst/network/__init__.py": {
+        "expected": "17386035DD30FBDE366BCB4BD4F611C65B88298B1182EB5F81DFEF1032EE8EB1",
+        "actual": "17386035DD30FBDE366BCB4BD4F611C65B88298B1182EB5F81DFEF1032EE8EB1",
+        "match": true
+      }
+    }
+  },
+  "plots": [
+    "01_npv_cashflow_comparison.png",
+    "02_field_rates_and_wct_redline.png",
+    "03_producer_wct_and_shutin.png",
+    "04_optimal_injector_schedules.png",
+    "05_alm_vs_ksslsqp_convergence.png",
+    "06_channeling_diagnostics_15edges.png",
+    "07_3d_transfer_validation.png"
+  ]
+}

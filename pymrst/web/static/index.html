@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pymrst / GPSNet 油藏智能开发交互式工作台</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Application Bar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="26" height="26" fill="none">
+              <rect x="2" y="2" width="24" height="24" rx="6" fill="#0284c7" />
+              <circle cx="9" cy="9" r="2.4" fill="#ffffff" />
+              <circle cx="19" cy="9" r="2.4" fill="#38bdf8" />
+              <circle cx="14" cy="19" r="2.6" fill="#2dd4bf" />
+              <path d="M9 9L14 19M19 9L14 19M9 9L19 9" stroke="#e0f2fe" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>pymrst · GPSNet 油藏智能注水开发工作台</h1>
+            <p>物理网络代理 · 离散伴随优化 · 多实现鲁棒闭环 · Hybrid 残差诊断</p>
+          </div>
+        </div>
+
+        <div class="topbar-context" id="project-context-bar" data-testid="project-context-bar">
+          <div class="project-switcher-group">
+            <label for="active-project-select" class="sr-only">当前工程项目</label>
+            <select id="active-project-select" class="form-control form-control-sm topbar-select" data-testid="active-project-select">
+              <option value="">-- 仅浏览 / 预设模式 --</option>
+            </select>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-new-project-modal" data-testid="btn-new-project-modal">+ 新建真模型项目</button>
+          </div>
+          <button type="button" class="status-pill status-button status-neutral" id="btn-toggle-job-drawer" data-testid="btn-toggle-job-drawer" title="打开任务队列与实时进度抽屉">
+            任务队列 <span id="job-queue-badge">0</span>
+          </button>
+        </div>
+
+        <div class="health-bar" id="health-bar" data-testid="health-bar">
+          <span class="status-pill status-neutral" id="badge-python" data-testid="badge-python">Python 检测中...</span>
+          <span class="status-pill status-neutral" id="badge-torch" data-testid="badge-torch">PyTorch 桥接检测中...</span>
+          <button type="button" class="status-pill status-button status-neutral" id="badge-integrity" data-testid="btn-integrity-modal" title="点击查看 25 个受保护锁定文件的 SHA-256 校验明细">
+            完整性校验中...
+          </button>
+        </div>
+      </div>
+
+      <!-- Primary 4-Tab Navigation -->
+      <nav class="main-nav" role="tablist" aria-label="主功能导航">
+        <div class="main-nav-inner">
+          <button type="button" class="nav-tab active" role="tab" aria-selected="true" id="tab-btn-guide" data-testid="tab-guide" data-tab="guide">
+            <span class="nav-tab-badge">01</span>
+            <span>工作台总览与全景指南</span>
+          </button>
+          <button type="button" class="nav-tab" role="tab" aria-selected="false" id="tab-btn-reports" data-testid="tab-reports" data-tab="reports">
+            <span class="nav-tab-badge">02</span>
+            <span>报告浏览中心</span>
+            <span class="nav-count" id="nav-reports-count">9</span>
+          </button>
+          <button type="button" class="nav-tab" role="tab" aria-selected="false" id="tab-btn-compare" data-testid="tab-compare" data-tab="compare">
+            <span class="nav-tab-badge">03</span>
+            <span>多报告横向对比</span>
+          </button>
+          <button type="button" class="nav-tab" role="tab" aria-selected="false" id="tab-btn-workbench" data-testid="tab-workbench" data-tab="workbench">
+            <span class="nav-tab-badge">04</span>
+            <span>第 1–3 期 + Hybrid 交互计算工坊</span>
+            <span class="nav-count" id="nav-modules-count">8</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Global Error Banner -->
+    <div class="global-banner hidden" id="global-error-banner" data-testid="global-error-banner" role="alert">
+      <div class="global-banner-content">
+        <strong id="global-error-title">请求异常</strong>
+        <span id="global-error-msg"></span>
+      </div>
+      <button type="button" class="btn-icon-close" id="btn-dismiss-error" aria-label="关闭提示">×</button>
+    </div>
+
+    <!-- Main Workspace Viewport -->
+    <main class="workspace-main">
+      <!-- ==================== TAB 1: GUIDE ==================== -->
+      <section class="tab-panel active" id="panel-guide" data-testid="panel-guide" role="tabpanel" aria-labelledby="tab-btn-guide">
+        <div class="overview-strip" id="overview-strip" data-testid="overview-strip">
+          <div class="overview-card">
+            <div class="overview-label">正式工程报告</div>
+            <div class="overview-val" id="ov-reports-count">—</div>
+            <div class="overview-sub">覆盖 Phase 1 ~ Phase 3 Hybrid 全链路</div>
+          </div>
+          <div class="overview-card">
+            <div class="overview-label">在线交互计算模块</div>
+            <div class="overview-val" id="ov-modules-count">—</div>
+            <div class="overview-sub">支持同步直算与后台异步任务轮询</div>
+          </div>
+          <div class="overview-card">
+            <div class="overview-label">锁定基线文件 (R4)</div>
+            <div class="overview-val" id="ov-protected-count">—</div>
+            <div class="overview-sub">10 个 AD/GPSNet 核心 + 15 个基线报告</div>
+          </div>
+          <div class="overview-card overview-actions-card">
+            <div class="overview-label">快速跳转</div>
+            <div class="overview-quick-btns">
+              <button type="button" class="btn btn-secondary btn-sm" data-jump-tab="reports">浏览 9 套报告</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-jump-tab="compare">多报告对比</button>
+              <button type="button" class="btn btn-primary btn-sm" data-jump-tab="workbench">进入计算工坊</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-layout">
+          <aside class="card guide-sidebar">
+            <div class="card-header">
+              <h2>指南目录导航</h2>
+              <span class="muted-text" id="guide-file-meta">加载中...</span>
+            </div>
+            <nav class="toc-list" id="guide-toc" data-testid="guide-toc" aria-label="文档目录"></nav>
+          </aside>
+
+          <article class="card guide-content-card">
+            <div class="card-header">
+              <h2 id="guide-doc-title">GPSNet 项目全景与进展通俗指南</h2>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-reload-guide">刷新文档</button>
+            </div>
+            <div class="markdown-body" id="guide-markdown" data-testid="guide-markdown">
+              <div class="loading-placeholder">正在加载全景指南文档...</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: REPORTS ==================== -->
+      <section class="tab-panel" id="panel-reports" data-testid="panel-reports" role="tabpanel" aria-labelledby="tab-btn-reports">
+        <div class="section-header-bar">
+          <div>
+            <h2>报告浏览中心</h2>
+            <p class="muted-text">只读浏览 `reports/` 下全部 9 套正式成果（`egg_gpsnet_123` 含 15 个 SHA-256 锁定基线文件）。</p>
+          </div>
+          <div class="filter-group">
+            <label class="inline-label" for="reports-phase-filter">按阶段筛选：</label>
+            <select id="reports-phase-filter" class="form-control form-control-sm" data-testid="reports-phase-filter">
+              <option value="all">全部报告 (9)</option>
+              <option value="phase1">第 1 期 (Phase 1)</option>
+              <option value="phase2">第 2 期 (Phase 2)</option>
+              <option value="phase3">第 3 期 &amp; Hybrid</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="reports-grid" id="reports-grid" data-testid="reports-grid">
+          <div class="loading-placeholder">正在加载报告目录...</div>
+        </div>
+
+        <div class="card report-detail-card hidden" id="report-detail" data-testid="report-detail">
+          <div class="report-detail-header">
+            <div class="report-detail-title-wrap">
+              <div class="badge-row" id="report-detail-badges"></div>
+              <h3 id="report-detail-title">选择报告以查看详情</h3>
+              <p class="muted-text" id="report-detail-summary"></p>
+            </div>
+            <div class="report-detail-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-add-to-compare">加入横向对比</button>
+            </div>
+          </div>
+
+          <div class="subtabs" role="tablist" aria-label="报告详情子标签">
+            <button type="button" class="subtab active" data-subtab="md" data-testid="report-subtab-md">REPORT.md 报告正文</button>
+            <button type="button" class="subtab" data-subtab="kpis" data-testid="report-subtab-kpis">核心指标 KPI</button>
+            <button type="button" class="subtab" data-subtab="csv" data-testid="report-subtab-csv">CSV 数据表</button>
+            <button type="button" class="subtab" data-subtab="plots" data-testid="report-subtab-plots">原始成果图表</button>
+            <button type="button" class="subtab hidden" data-subtab="brief" id="subtab-btn-brief" data-testid="report-subtab-brief">AI 诊断简报</button>
+          </div>
+
+          <div class="subtab-panels">
+            <div class="subtab-panel active" id="subpanel-md" data-testid="report-subpanel-md">
+              <div class="markdown-body" id="report-md-body"></div>
+            </div>
+
+            <div class="subtab-panel" id="subpanel-kpis" data-testid="report-subpanel-kpis">
+              <div class="kpi-cards-grid" id="report-kpi-cards"></div>
+              <div class="metrics-json-box">
+                <div class="metrics-json-header">
+                  <h4>完整 `metrics.json` 结构化指标</h4>
+                  <button type="button" class="btn btn-ghost btn-sm" id="btn-toggle-raw-metrics">展开/折叠原始 JSON</button>
+                </div>
+                <div id="report-metrics-structured" class="structured-metrics"></div>
+                <pre id="report-metrics-raw" class="code-block hidden"></pre>
+              </div>
+            </div>
+
+            <div class="subtab-panel" id="subpanel-csv" data-testid="report-subpanel-csv">
+              <div class="csv-toolbar">
+                <div class="csv-toolbar-group">
+                  <label class="inline-label" for="csv-file-select">数据文件：</label>
+                  <select id="csv-file-select" data-testid="csv-file-select" class="form-control form-control-sm"></select>
+                </div>
+                <div class="csv-toolbar-group">
+                  <input type="search" id="csv-search-input" data-testid="csv-search-input" class="form-control form-control-sm" placeholder="输入关键字过滤行..." />
+                  <span class="muted-text" id="csv-row-info"></span>
+                </div>
+              </div>
+              <div class="table-scroll" id="csv-table-wrap" data-testid="csv-table-wrap">
+                <div class="empty-state">请选择 CSV 文件</div>
+              </div>
+            </div>
+
+            <div class="subtab-panel" id="subpanel-plots" data-testid="report-subpanel-plots">
+              <div class="plots-grid" id="report-plots-grid" data-testid="report-plots-grid"></div>
+            </div>
+
+            <div class="subtab-panel" id="subpanel-brief" data-testid="report-subpanel-brief">
+              <div id="report-brief-diagnosis" class="diagnosis-summary-area"></div>
+              <div class="markdown-body" id="report-brief-md"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: COMPARE ==================== -->
+      <section class="tab-panel" id="panel-compare" data-testid="panel-compare" role="tabpanel" aria-labelledby="tab-btn-compare">
+        <div class="card compare-selector-card">
+          <div class="card-header">
+            <div>
+              <h2>多报告横向对比</h2>
+              <p class="muted-text">勾选 2–9 套报告，对比归一化 NPV、拟合 RMSE、早期含水率、计算加速比及关键成果图。</p>
+            </div>
+            <div class="compare-quick-actions">
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-compare-select-all">全选</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-compare-clear">清空</button>
+              <button type="button" class="btn btn-primary" id="btn-run-compare" data-testid="btn-compare">开始横向对比</button>
+            </div>
+          </div>
+          <div class="compare-checkboxes" id="compare-checkboxes" data-testid="compare-checkboxes">
+            <div class="loading-placeholder">正在加载可选报告列表...</div>
+          </div>
+          <div class="inline-alert hidden" id="compare-validation-msg" role="alert"></div>
+        </div>
+
+        <div class="compare-results hidden" id="compare-results" data-testid="compare-results">
+          <div class="card">
+            <div class="card-header">
+              <h3>归一化 KPI 对比矩阵</h3>
+              <span class="muted-text" id="compare-count-badge"></span>
+            </div>
+            <div class="table-scroll" id="compare-kpi-table" data-testid="compare-kpi-table"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>跨报告核心指标柱状对比</h3>
+              <div class="filter-group">
+                <label class="inline-label" for="compare-metric-select">对比指标：</label>
+                <select id="compare-metric-select" data-testid="compare-metric-select" class="form-control form-control-sm">
+                  <option value="primary_npv_musd">主要折现 NPV ($M)</option>
+                  <option value="fopr_rmse_m3d">FOPR RMSE (m³/d)</option>
+                  <option value="fwpr_rmse_m3d">FWPR RMSE (m³/d)</option>
+                  <option value="fwct_rmse">FWCT RMSE</option>
+                  <option value="max_fwct_early">早期最大含水率</option>
+                  <option value="wall_time_s">计算耗时 (s)</option>
+                  <option value="speedup">加速倍数 (x)</option>
+                </select>
+              </div>
+            </div>
+            <div class="chart-canvas-wrap chart-canvas-wrap-lg">
+              <canvas id="compare-chart-canvas" data-testid="compare-chart-canvas"></canvas>
+              <div class="chart-tooltip hidden" id="compare-chart-tooltip"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>关键成果图表并排对照</h3>
+            </div>
+            <div class="compare-plots-grid" id="compare-plots-grid" data-testid="compare-plots-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: WORKBENCH ==================== -->
+      <section class="tab-panel" id="panel-workbench" data-testid="panel-workbench" role="tabpanel" aria-labelledby="tab-btn-workbench">
+        <div class="wb-mode-bar" id="wb-mode-toggle" data-testid="wb-mode-toggle">
+          <div class="wb-mode-tabs">
+            <button type="button" class="wb-mode-btn active" id="btn-mode-presets" data-wb-mode="presets" data-testid="btn-mode-presets">
+              8 模块预设快速体验 (Presets)
+            </button>
+            <button type="button" class="wb-mode-btn" id="btn-mode-studio" data-wb-mode="studio" data-testid="btn-mode-studio">
+              真实模型闭环工作室 (Studio · Stage 0–4)
+            </button>
+          </div>
+          <div class="wb-mode-utils">
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-toggle-compare-dock" data-testid="btn-toggle-compare-dock">
+              A/B 固定对比 (<span id="pinned-runs-count">0</span>/4)
+            </button>
+          </div>
+        </div>
+
+        <div class="workbench-layout">
+          <!-- Left Sidebar: Studio Stages/Artifacts + 8 Modules -->
+          <aside class="card workbench-sidebar">
+            <div id="studio-sidebar-panel" class="studio-sidebar-panel hidden" data-testid="studio-sidebar-panel">
+              <div class="card-header">
+                <h2>闭环流程 (Stage 0–4)</h2>
+              </div>
+              <div id="studio-stage-nav" class="studio-stage-nav"></div>
+              <div class="studio-artifacts-box">
+                <div class="module-phase-title">项目产物血缘树 (Artifacts)</div>
+                <div id="studio-artifacts-tree" class="studio-artifacts-tree" data-testid="studio-artifacts-tree">
+                  <div class="muted-text">尚未创建或加载工程项目</div>
+                </div>
+              </div>
+              <hr class="sidebar-divider" />
+            </div>
+
+            <div class="card-header">
+              <h2>计算模块导航 (8)</h2>
+            </div>
+            <div class="module-selector" id="module-selector" data-testid="module-selector">
+              <div class="loading-placeholder">正在加载模块目录...</div>
+            </div>
+          </aside>
+
+          <!-- Right Main Panel: Presets Mode + Studio Mode + Run Compare Dock -->
+          <div class="workbench-main">
+            <div id="preset-workspace" data-testid="preset-workspace">
+              <!-- Config & Parameter Card -->
+              <div class="card workbench-config-card">
+                <div class="module-hero">
+                  <div>
+                    <div class="badge-row" id="wb-module-badges"></div>
+                    <h2 id="wb-module-title">请选择左侧计算模块</h2>
+                    <p class="muted-text" id="wb-module-desc"></p>
+                    <div class="underlying-tags" id="wb-underlying-tags"></div>
+                  </div>
+                </div>
+
+                <form id="workbench-form" data-testid="workbench-form" novalidate>
+                  <div class="preset-bar">
+                    <div class="preset-select-group">
+                      <label for="param-preset" class="field-label">计算预设 (Preset)</label>
+                      <select id="param-preset" name="preset" data-testid="select-preset" class="form-control"></select>
+                    </div>
+                    <div class="preset-desc" id="wb-preset-desc"></div>
+                  </div>
+
+                  <div class="params-grid" id="wb-params-grid"></div>
+
+                  <div class="inline-alert hidden" id="wb-form-error" data-testid="wb-form-error" role="alert"></div>
+
+                  <div class="run-actions-bar">
+                    <div class="run-buttons">
+                      <button type="submit" class="btn btn-primary" id="btn-run-sync" data-testid="btn-run-sync">
+                        立即运行 (同步)
+                      </button>
+                      <button type="button" class="btn btn-secondary" id="btn-run-async" data-testid="btn-run-async">
+                        后台任务运行 (异步)
+                      </button>
+                      <button type="button" class="btn btn-danger-soft btn-sm hidden" id="btn-cancel-active-job" data-testid="btn-cancel-active-job">
+                        取消后台任务
+                      </button>
+                      <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-preset-defaults">
+                        恢复当前预设默认值
+                      </button>
+                    </div>
+                    <div class="job-status-bar hidden" id="job-status-bar" data-testid="job-status-bar">
+                      <span class="spinner" id="job-spinner"></span>
+                      <span id="job-status-text">准备中...</span>
+                    </div>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Unified Results Panel -->
+              <div class="workbench-results hidden" id="workbench-results" data-testid="workbench-results">
+                <div class="card results-header-card">
+                  <div class="results-header-top">
+                    <div>
+                      <h3 id="result-title">计算结果</h3>
+                      <div class="badge-row" id="result-meta-badges"></div>
+                    </div>
+                    <div class="result-header-right">
+                      <button type="button" class="btn btn-secondary btn-sm" id="btn-pin-current-run" data-testid="btn-pin-current-run">
+                        固定对比 (Pin)
+                      </button>
+                      <div class="result-elapsed" id="result-elapsed"></div>
+                    </div>
+                  </div>
+                  <div class="kpi-cards-grid" id="result-summary-cards" data-testid="result-summary-cards"></div>
+                </div>
+
+                <!-- Charts & Network Topology Grid -->
+                <div class="charts-grid" id="result-charts-grid" data-testid="result-charts-grid"></div>
+
+                <!-- Markdown Brief (especially phase3_hybrid_llm) -->
+                <div class="card hidden" id="result-brief-card">
+                  <div class="card-header">
+                    <h3>智能工程诊断简报</h3>
+                  </div>
+                  <div class="markdown-body" id="result-markdown-brief" data-testid="result-markdown-brief"></div>
+                </div>
+
+                <!-- Data Tables -->
+                <div class="tables-stack" id="result-tables" data-testid="result-tables"></div>
+
+                <!-- Diagnostics Metadata -->
+                <details class="card diagnostics-card" id="result-diagnostics-wrap">
+                  <summary class="diagnostics-summary">查看运行诊断元数据 (`diagnostics`)</summary>
+                  <pre class="code-block" id="result-diagnostics" data-testid="result-diagnostics"></pre>
+                </details>
+              </div>
+            </div>
+
+            <!-- Real-Model Closed-Loop Studio Container -->
+            <div id="studio-workspace" class="studio-workspace hidden" data-testid="studio-workspace">
+              <div class="card studio-stepper-card">
+                <div class="stage-stepper" id="studio-stage-stepper" data-testid="studio-stage-stepper"></div>
+                <div class="telemetry-strip hidden" id="studio-telemetry-strip" data-testid="studio-telemetry-strip">
+                  <div class="telemetry-head">
+                    <span id="studio-telemetry-label">运行中...</span>
+                    <button type="button" class="btn btn-danger-soft btn-sm" id="studio-btn-cancel-job">取消作业</button>
+                  </div>
+                  <div class="progress-bar-track"><div class="progress-bar-fill" id="studio-progress-fill" style="width:0%"></div></div>
+                  <pre class="telemetry-log" id="studio-telemetry-log"></pre>
+                </div>
+              </div>
+              <div id="studio-stage-host" data-testid="studio-stage-host"></div>
+            </div>
+
+            <!-- Pinned Run A/B Comparison Dock -->
+            <div id="run-compare-dock" class="card pinned-compare-dock hidden" data-testid="run-compare-dock">
+              <div class="card-header">
+                <div>
+                  <h3>固定运行 A/B 横向对比工作台</h3>
+                  <p class="muted-text">支持固定任意 2–4 次预设或 Studio 计算结果进行 KPI 差值与轨迹叠加比对。</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-close-compare-dock">收起面板</button>
+              </div>
+              <div id="run-compare-body" data-testid="run-compare-body"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <span>pymrst / GPSNet Reservoir Engineering Workbench · 100% 本地零外链运行 · 严格只读保护基线与核心 AD 求解器</span>
+    </footer>
+  </div>
+
+  <!-- Integrity SHA-256 Verification Modal -->
+  <div class="modal-backdrop hidden" id="integrity-modal" data-testid="integrity-modal" role="dialog" aria-modal="true" aria-labelledby="integrity-modal-title">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <div>
+          <h3 id="integrity-modal-title">25 个受保护锁定文件 SHA-256 完整性校验</h3>
+          <p class="muted-text" id="integrity-modal-subtitle">10 个核心物理底座文件 + 15 个 `reports/egg_gpsnet_123/*` 基线报告文件</p>
+        </div>
+        <button type="button" class="btn-icon-close" id="btn-close-integrity" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="integrity-summary-bar" id="integrity-summary-bar"></div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>分组</th>
+                <th>文件路径</th>
+                <th>基线 SHA-256</th>
+                <th>当前 SHA-256</th>
+                <th>状态</th>
+              </tr>
+            </thead>
+            <tbody id="integrity-table-body" data-testid="integrity-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PNG Lightbox Modal -->
+  <div class="modal-backdrop hidden" id="plot-lightbox" data-testid="plot-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-header">
+        <h3 id="lightbox-title">图表预览</h3>
+        <div class="lightbox-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-lightbox-prev">上一张</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-lightbox-next">下一张</button>
+          <button type="button" class="btn-icon-close" id="btn-close-lightbox" aria-label="关闭">×</button>
+        </div>
+      </div>
+      <div class="modal-body lightbox-body">
+        <img id="lightbox-img" alt="报告高清图表" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Job Queue & Telemetry Drawer -->
+  <aside class="drawer-panel hidden" id="job-drawer" data-testid="job-drawer" aria-label="后台任务队列与进度抽屉">
+    <div class="drawer-header">
+      <div>
+        <h3>后台任务队列与运行历史</h3>
+        <p class="muted-text">支持实时进度追踪、协作成员取消与结果固定比对</p>
+      </div>
+      <div class="drawer-header-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-refresh-jobs-drawer">刷新</button>
+        <button type="button" class="btn-icon-close" id="btn-close-job-drawer" aria-label="关闭抽屉">×</button>
+      </div>
+    </div>
+    <div class="drawer-body" id="job-drawer-list" data-testid="job-drawer-list">
+      <div class="empty-state">暂无历史任务</div>
+    </div>
+  </aside>
+
+  <!-- Create Real-Model Project Modal -->
+  <div class="modal-backdrop hidden" id="project-modal" data-testid="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+    <div class="modal-dialog modal-md">
+      <div class="modal-header">
+        <div>
+          <h3 id="project-modal-title">新建真实模型工程项目</h3>
+          <p class="muted-text">每个项目独立保存于 `workspaces/&lt;project_id&gt;/` 下，绝不改动受保护核心文件与基线报告。</p>
+        </div>
+        <button type="button" class="btn-icon-close" id="btn-close-project-modal" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-body">
+        <form id="project-create-form" novalidate>
+          <div class="form-field">
+            <label for="studio-new-project-name" class="field-label">项目名称 (Slug: 字母/数字/下划线/短横线)</label>
+            <input type="text" id="studio-new-project-name" name="studio_project_name" class="form-control" placeholder="例如 real_field_01" required />
+          </div>
+          <div class="form-field" style="margin-top: 12px;">
+            <label for="studio-new-project-template" class="field-label">初始化模板</label>
+            <select id="studio-new-project-template" name="studio_project_template" class="form-control">
+              <option value="eclipse_upload">空白 ECLIPSE 上传项目（准备导入自己的 .DATA/.GRDECL/.csv）</option>
+              <option value="synthetic_demo">内建标准 ECLIPSE 示范样本（自动生成 .DATA + PERM.INC + 脏观测 CSV）</option>
+              <option value="egg_reference">Egg 3D 标准油藏模板（引用本地 Egg_Model_ECL.DATA 若存在）</option>
+            </select>
+          </div>
+          <div class="inline-alert hidden" id="project-modal-error" role="alert" style="margin-top: 12px;"></div>
+          <div class="run-buttons" style="margin-top: 16px;">
+            <button type="submit" class="btn btn-primary" id="btn-submit-create-project" data-testid="btn-submit-create-project">创建并进入工作室</button>
+            <button type="button" class="btn btn-ghost" id="btn-cancel-project-modal">取消</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/store.js"></script>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/charts.js"></script>
+  <script src="/static/js/studio_stage1_2.js"></script>
+  <script src="/static/js/studio_stage3_4.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

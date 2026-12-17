@@ -1,0 +1,2919 @@
+{
+  "meta": {
+    "deck": "D:\\mrst\\MRST-2026a\\core\\examples\\data\\Egg\\MRST\\Egg_Model_ECL.DATA",
+    "ref_npz": "reports\\egg_gpsnet_123\\trajectories.npz",
+    "n_steps": 123,
+    "total_days": 3600.0,
+    "nc": 10,
+    "gpsnet_cells": 150,
+    "n_edges": 15,
+    "well_names": [
+      "INJECT1",
+      "INJECT2",
+      "INJECT3",
+      "INJECT4",
+      "INJECT5",
+      "INJECT6",
+      "INJECT7",
+      "INJECT8",
+      "PROD1",
+      "PROD2",
+      "PROD3",
+      "PROD4"
+    ],
+    "prod_names": [
+      "PROD1",
+      "PROD2",
+      "PROD3",
+      "PROD4"
+    ],
+    "inj_names": [
+      "INJECT1",
+      "INJECT2",
+      "INJECT3",
+      "INJECT4",
+      "INJECT5",
+      "INJECT6",
+      "INJECT7",
+      "INJECT8"
+    ]
+  },
+  "runtime": {
+    "t_uncal_fwd_s": 1.8237321376800537,
+    "t_cal_baseline_s": 59.455281019210815,
+    "t_cal_joint_s": 59.922717809677124,
+    "t_cal_dirty_l2_s": 62.00441336631775,
+    "t_cal_dirty_robust_s": 70.99937891960144,
+    "total_benchmark_s": 262.6231415271759
+  },
+  "solver_stats": {
+    "uncal": {
+      "failure": false,
+      "n_steps": 123,
+      "total_iters": 533,
+      "total_cuts": 0
+    },
+    "baseline_l2": {
+      "failure": false,
+      "n_steps": 123,
+      "total_iters": 372,
+      "total_cuts": 0
+    },
+    "joint_robust_relperm": {
+      "failure": false,
+      "n_steps": 123,
+      "total_iters": 331,
+      "total_cuts": 0
+    },
+    "dirty_l2": {
+      "failure": false,
+      "n_steps": 123,
+      "total_iters": 366,
+      "total_cuts": 0
+    },
+    "dirty_robust": {
+      "failure": false,
+      "n_steps": 123,
+      "total_iters": 392,
+      "total_cuts": 0
+    }
+  },
+  "mass_balance": {
+    "uncal": {
+      "water_rel_err": 3.271174033126382e-11,
+      "oil_rel_err": 1.7251596516633147e-11
+    },
+    "baseline_l2": {
+      "water_rel_err": 5.246271843833379e-10,
+      "oil_rel_err": 2.3566869623636536e-10
+    },
+    "joint_robust_relperm": {
+      "water_rel_err": 1.37517720573827e-13,
+      "oil_rel_err": 6.328222434794649e-14
+    },
+    "dirty_l2": {
+      "water_rel_err": 3.163410054086091e-09,
+      "oil_rel_err": 1.509992119771829e-09
+    },
+    "dirty_robust": {
+      "water_rel_err": 1.8257623618604843e-08,
+      "oil_rel_err": 8.876949098830904e-09
+    }
+  },
+  "calibrations": {
+    "baseline_l2": {
+      "n_params": 42,
+      "n_evals": 41,
+      "n_iters": 35,
+      "misfit_init": 0.23804890278284715,
+      "misfit_opt": 0.001583401174882889,
+      "data_misfit_init": 0.23804890278284715,
+      "data_misfit_opt": 0.001583401174882889,
+      "reg_loss_opt": 0.0,
+      "misfit_recompute_diff": 0.0,
+      "rel_drop_pct": 99.33484206128549,
+      "data_rel_drop_pct": 99.33484206128549,
+      "elapsed_s": 59.455281019210815,
+      "success": true,
+      "line_search_aborted": false,
+      "termination_reason": "L-BFGS-B completed: STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "init_relperm_values": null,
+      "opt_relperm_values": null
+    },
+    "joint_robust_relperm": {
+      "n_params": 46,
+      "n_evals": 39,
+      "n_iters": 35,
+      "misfit_init": 0.43039569854465853,
+      "misfit_opt": 0.003552758040425501,
+      "data_misfit_init": 0.43039569854465853,
+      "data_misfit_opt": 0.0035370177551851956,
+      "reg_loss_opt": 1.5740285240305552e-05,
+      "misfit_recompute_diff": 0.0,
+      "rel_drop_pct": 99.17453681520544,
+      "data_rel_drop_pct": 99.1781939812258,
+      "elapsed_s": 59.922717809677124,
+      "success": true,
+      "line_search_aborted": false,
+      "termination_reason": "L-BFGS-B completed: STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "init_relperm_values": {
+        "swcr": 0.2,
+        "sowcr": 0.15000000000000002,
+        "krw": 0.74939,
+        "kro": 0.7999999999999997
+      },
+      "opt_relperm_values": {
+        "swcr": 0.03883961243812015,
+        "sowcr": 0.06938416815962607,
+        "krw": 1.2105990395349642,
+        "kro": 1.2957973396942846
+      }
+    },
+    "dirty_l2": {
+      "n_params": 42,
+      "n_evals": 42,
+      "n_iters": 35,
+      "misfit_init": 4.123549622625444,
+      "misfit_opt": 3.8457179772664887,
+      "data_misfit_init": 4.123549622625444,
+      "data_misfit_opt": 3.8457179772664887,
+      "reg_loss_opt": 0.0,
+      "misfit_recompute_diff": 0.0,
+      "rel_drop_pct": 6.737681628336062,
+      "data_rel_drop_pct": 6.737681628336062,
+      "elapsed_s": 62.00441336631775,
+      "success": true,
+      "line_search_aborted": false,
+      "termination_reason": "L-BFGS-B completed: STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "init_relperm_values": null,
+      "opt_relperm_values": null
+    },
+    "dirty_robust": {
+      "n_params": 46,
+      "n_evals": 43,
+      "n_iters": 35,
+      "misfit_init": 0.7878658015211994,
+      "misfit_opt": 0.5650532435169708,
+      "data_misfit_init": 0.7878658015211994,
+      "data_misfit_opt": 0.5650461744073377,
+      "reg_loss_opt": 7.0691096331100985e-06,
+      "misfit_recompute_diff": 0.0,
+      "rel_drop_pct": 28.28052157791663,
+      "data_rel_drop_pct": 28.281418825851425,
+      "elapsed_s": 70.99937891960144,
+      "success": true,
+      "line_search_aborted": false,
+      "termination_reason": "L-BFGS-B completed: STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "init_relperm_values": {
+        "swcr": 0.2,
+        "sowcr": 0.15000000000000002,
+        "krw": 0.74939,
+        "kro": 0.7999999999999997
+      },
+      "opt_relperm_values": {
+        "swcr": 0.17581133972081187,
+        "sowcr": 0.10506877564938653,
+        "krw": 1.0771990553281137,
+        "kro": 1.067302715343132
+      }
+    }
+  },
+  "accuracy": {
+    "uncal": {
+      "field": {
+        "FOPR": {
+          "rmse": 58.71499150140831,
+          "rmse_tw": 56.403820656685575,
+          "mae": 33.58576916951121,
+          "cum_vol": 450705.33204901195,
+          "cum_vol_ref": 496432.1470525564,
+          "cum_vol_rel_err_signed": -0.09211090634447455,
+          "cum_vol_rel_err_abs": 0.09211090634447455
+        },
+        "FWPR": {
+          "rmse": 148.41922411540816,
+          "rmse_tw": 150.26301187982108,
+          "mae": 121.13196862274681,
+          "cum_vol": 1346189.306415995,
+          "cum_vol_ref": 1793166.2706339306,
+          "cum_vol_rel_err_signed": -0.2492668814587494,
+          "cum_vol_rel_err_abs": 0.2492668814587494
+        },
+        "FWCT": {
+          "rmse": 0.16222281623167947,
+          "rmse_tw": 0.1642380837649742,
+          "mae": 0.07336459663928353,
+          "cum_vol": null,
+          "cum_vol_ref": null,
+          "cum_vol_rel_err_signed": null,
+          "cum_vol_rel_err_abs": null
+        },
+        "FWIR": {
+          "rmse": 147.05601231545538,
+          "rmse_tw": 147.9710358827609,
+          "mae": 136.00285108469896,
+          "cum_vol": 1796949.9358804896,
+          "cum_vol_ref": 2289600.0,
+          "cum_vol_rel_err_signed": -0.2151686164043983,
+          "cum_vol_rel_err_abs": 0.2151686164043983
+        },
+        "mean_inj_bhp": {
+          "rmse": 12.837153311921739,
+          "rmse_tw": 12.887461126934888,
+          "mae": 12.810245780320502,
+          "cum_vol": null,
+          "cum_vol_ref": null,
+          "cum_vol_rel_err_signed": null,
+          "cum_vol_rel_err_abs": null
+        },
+        "mean_prod_bhp": {
+          "rmse": 0.0,
+          "rmse_tw": 0.0,
+          "mae": 0.0,
+          "cum_vol": null,
+          "cum_vol_ref": null,
+          "cum_vol_rel_err_signed": null,
+          "cum_vol_rel_err_abs": null
+        }
+      },
+      "per_well": {
+        "INJECT1": {
+          "qO": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 0.0,
+            "cum_vol_ref": 0.0,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "qW": {
+            "rmse": 38.194535904254884,
+            "rmse_tw": 38.34321268389386,
+            "mae": 36.80256562671718,
+            "cum_vol": 153233.6605041828,
+            "cum_vol_ref": 286200.0,
+            "cum_vol_rel_err_signed": -0.4645923811873417,
+            "cum_vol_rel_err_abs": 0.4645923811873417
+          },
+          "WCT": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 13.899224194682036,
+            "rmse_tw": 13.973524922723668,
+            "mae": 13.7258703423782,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "INJECT2": {
+          "qO": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 0.0,
+            "cum_vol_ref": 0.0,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "qW": {
+            "rmse": 6.509177396027441,
+            "rmse_tw": 6.58946000304791,
+            "mae": 3.1868299172705163,
+            "cum_vol": 274460.9118374147,
+            "cum_vol_ref": 286200.0,
+            "cum_vol_rel_err_signed": -0.04101707953384094,
+            "cum_vol_rel_err_abs": 0.04101707953384094
+          },
+          "WCT": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 13.683684533224067,
+            "rmse_tw": 13.730579931270096,
+            "mae": 13.521903646824994,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "INJECT3": {
+          "qO": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 0.0,
+            "cum_vol_ref": 0.0,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "qW": {
+            "rmse": 11.193303045518869,
+            "rmse_tw": 11.316417857105563,
+            "mae": 6.738294272744672,
+            "cum_vol": 261475.3093980025,
+            "cum_vol_ref": 286200.0,
+            "cum_vol_rel_err_signed": -0.08638955486372298,
+            "cum_vol_rel_err_abs": 0.08638955486372298
+          },
+          "WCT": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 13.02345247046989,
+            "rmse_tw": 13.042694019407964,
+            "mae": 12.957385968921912,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "INJECT4": {
+          "qO": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 0.0,
+            "cum_vol_ref": 0.0,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "qW": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 286200.0,
+            "cum_vol_ref": 286200.0,
+            "cum_vol_rel_err_signed": 0.0,
+            "cum_vol_rel_err_abs": 0.0
+          },
+          "WCT": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 7.2585954783629525,
+            "rmse_tw": 7.307652152191907,
+            "mae": 7.096396367360243,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "INJECT5": {
+          "qO": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 0.0,
+            "cum_vol_ref": 0.0,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "qW": {
+            "rmse": 6.08135131905408,
+            "rmse_tw": 6.156898952590079,
+            "mae": 2.883728088035757,
+            "cum_vol": 275559.04335514805,
+            "cum_vol_ref": 286200.0,
+            "cum_vol_rel_err_signed": -0.03718014201555537,
+            "cum_vol_rel_err_abs": 0.03718014201555537
+          },
+          "WCT": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 14.006943093063462,
+            "rmse_tw": 14.017753996861734,
+            "mae": 13.832239116545457,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "INJECT6": {
+          "qO": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 0.0,
+            "cum_vol_ref": 0.0,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "qW": {
+            "rmse": 42.184087047549845,
+            "rmse_tw": 42.37168179283682,
+            "mae": 41.22382305720734,
+            "cum_vol": 137116.91061205984,
+            "cum_vol_ref": 286200.0,
+            "cum_vol_rel_err_signed": -0.5209052738921739,
+            "cum_vol_rel_err_abs": 0.5209052738921739
+          },
+          "WCT": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 14.38732020805936,
+            "rmse_tw": 14.430682479827846,
+            "mae": 14.246388163234219,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "INJECT7": {
+          "qO": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 0.0,
+            "cum_vol_ref": 0.0,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "qW": {
+            "rmse": 13.383635595561842,
+            "rmse_tw": 13.492450262746281,
+            "mae": 8.626126483813392,
+            "cum_vol": 254749.27935887594,
+            "cum_vol_ref": 286200.0,
+            "cum_vol_rel_err_signed": -0.10989070804026577,
+            "cum_vol_rel_err_abs": 0.10989070804026577
+          },
+          "WCT": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 13.336667351113508,
+            "rmse_tw": 13.402879477094244,
+            "mae": 13.273171426768588,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "INJECT8": {
+          "qO": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 0.0,
+            "cum_vol_ref": 0.0,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "qW": {
+            "rmse": 37.94980217216632,
+            "rmse_tw": 38.10305386993323,
+            "mae": 36.54148363891007,
+            "cum_vol": 154154.8208148056,
+            "cum_vol_ref": 286200.0,
+            "cum_vol_rel_err_signed": -0.46137379170228654,
+            "cum_vol_rel_err_abs": 0.46137379170228654
+          },
+          "WCT": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 14.013096302390059,
+            "rmse_tw": 14.071107720338768,
+            "mae": 13.854370989083835,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "PROD1": {
+          "qO": {
+            "rmse": 21.63243033644047,
+            "rmse_tw": 21.829509445207265,
+            "mae": 11.92960522841603,
+            "cum_vol": 120455.85743002125,
+            "cum_vol_ref": 92215.25357068775,
+            "cum_vol_rel_err_signed": 0.30624655646243615,
+            "cum_vol_rel_err_abs": 0.30624655646243615
+          },
+          "qW": {
+            "rmse": 25.943679433770605,
+            "rmse_tw": 26.265973523292605,
+            "mae": 17.545272455001587,
+            "cum_vol": 363979.57393591787,
+            "cum_vol_ref": 391371.43643665203,
+            "cum_vol_rel_err_signed": -0.06998942679652569,
+            "cum_vol_rel_err_abs": 0.06998942679652569
+          },
+          "WCT": {
+            "rmse": 0.18465413507454362,
+            "rmse_tw": 0.18694806321577923,
+            "mae": 0.08458403999720504,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "PROD2": {
+          "qO": {
+            "rmse": 59.66386186628762,
+            "rmse_tw": 51.14073949889362,
+            "mae": 34.647052113555716,
+            "cum_vol": 91034.1419321196,
+            "cum_vol_ref": 200586.70526268956,
+            "cum_vol_rel_err_signed": -0.5461606400439115,
+            "cum_vol_rel_err_abs": 0.5461606400439115
+          },
+          "qW": {
+            "rmse": 178.02667545509206,
+            "rmse_tw": 180.2382717486286,
+            "mae": 168.77840611973713,
+            "cum_vol": 309359.97453253163,
+            "cum_vol_ref": 932152.2931143616,
+            "cum_vol_rel_err_signed": -0.6681229271035247,
+            "cum_vol_rel_err_abs": 0.6681229271035247
+          },
+          "WCT": {
+            "rmse": 0.21639370303766947,
+            "rmse_tw": 0.21908192664438106,
+            "mae": 0.10429330040308554,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "PROD3": {
+          "qO": {
+            "rmse": 18.025068261914836,
+            "rmse_tw": 16.93253413191709,
+            "mae": 9.51186392753334,
+            "cum_vol": 118834.01553006704,
+            "cum_vol_ref": 93238.00143186931,
+            "cum_vol_rel_err_signed": 0.27452341003792535,
+            "cum_vol_rel_err_abs": 0.27452341003792535
+          },
+          "qW": {
+            "rmse": 41.960510727223884,
+            "rmse_tw": 42.481779294206916,
+            "mae": 35.04137024168626,
+            "cum_vol": 312175.910139465,
+            "cum_vol_ref": 196713.070640825,
+            "cum_vol_rel_err_signed": 0.586960689101649,
+            "cum_vol_rel_err_abs": 0.586960689101649
+          },
+          "WCT": {
+            "rmse": 0.1090710672098178,
+            "rmse_tw": 0.11042603925182597,
+            "mae": 0.048310858115151865,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "PROD4": {
+          "qO": {
+            "rmse": 13.635251347606745,
+            "rmse_tw": 12.754586978716818,
+            "mae": 7.499470020769961,
+            "cum_vol": 120381.31715680394,
+            "cum_vol_ref": 110392.18678730981,
+            "cum_vol_rel_err_signed": 0.09048765732614726,
+            "cum_vol_rel_err_abs": 0.09048765732614726
+          },
+          "qW": {
+            "rmse": 32.76372800437096,
+            "rmse_tw": 33.17074644265654,
+            "mae": 27.79475038282098,
+            "cum_vol": 360673.84780808026,
+            "cum_vol_ref": 272929.4704420921,
+            "cum_vol_rel_err_signed": 0.321491032917257,
+            "cum_vol_rel_err_abs": 0.321491032917257
+          },
+          "WCT": {
+            "rmse": 0.07783053478348732,
+            "rmse_tw": 0.0787974107969337,
+            "mae": 0.029973970518516163,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        }
+      }
+    },
+    "baseline_l2": {
+      "field": {
+        "FOPR": {
+          "rmse": 8.750061747538103,
+          "rmse_tw": 8.849634249515802,
+          "mae": 6.3075787246096215,
+          "cum_vol": 497693.922736011,
+          "cum_vol_ref": 496432.1470525564,
+          "cum_vol_rel_err_signed": 0.00254168810570804,
+          "cum_vol_rel_err_abs": 0.00254168810570804
+        },
+        "FWPR": {
+          "rmse": 8.732594034305771,
+          "rmse_tw": 8.841077622789689,
+          "mae": 6.269639154765106,
+          "cum_vol": 1791900.6921451404,
+          "cum_vol_ref": 1793166.2706339306,
+          "cum_vol_rel_err_signed": -0.0007057786606385266,
+          "cum_vol_rel_err_abs": 0.0007057786606385266
+        },
+        "FWCT": {
+          "rmse": 0.01373824507036668,
+          "rmse_tw": 0.013908913043577154,
+          "mae": 0.009859001555188254,
+          "cum_vol": null,
+          "cum_vol_ref": null,
+          "cum_vol_rel_err_signed": null,
+          "cum_vol_rel_err_abs": null
+        },
+        "FWIR": {
+          "rmse": 0.0,
+          "rmse_tw": 0.0,
+          "mae": 0.0,
+          "cum_vol": 2289600.0,
+          "cum_vol_ref": 2289600.0,
+          "cum_vol_rel_err_signed": 0.0,
+          "cum_vol_rel_err_abs": 0.0
+        },
+        "mean_inj_bhp": {
+          "rmse": 0.8214571703123102,
+          "rmse_tw": 0.45925358328477583,
+          "mae": 0.3853360051379101,
+          "cum_vol": null,
+          "cum_vol_ref": null,
+          "cum_vol_rel_err_signed": null,
+          "cum_vol_rel_err_abs": null
+        },
+        "mean_prod_bhp": {
+          "rmse": 0.0,
+          "rmse_tw": 0.0,
+          "mae": 0.0,
+          "cum_vol": null,
+          "cum_vol_ref": null,
+          "cum_vol_rel_err_signed": null,
+          "cum_vol_rel_err_abs": null
+        }
+      },
+      "per_well": {
+        "INJECT1": {
+          "qO": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 0.0,
+            "cum_vol_ref": 0.0,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "qW": {
+            "rmse": 1.2813496179368148e-15,
+            "rmse_tw": 2.3684757858670006e-16,
+            "mae": 1.155354041886342e-16,
+            "cum_vol": 286200.0,
+            "cum_vol_ref": 286200.0,
+            "cum_vol_rel_err_signed": 0.0,
+            "cum_vol_rel_err_abs": 0.0
+          },
+          "WCT": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 1.194128607376933,
+            "rmse_tw": 0.9716030498884669,
+            "mae": 0.6282336615675236,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "INJECT2": {
+          "qO": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 0.0,
+            "cum_vol_ref": 0.0,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "qW": {
+            "rmse": 1.2813496179368148e-15,
+            "rmse_tw": 2.3684757858670006e-16,
+            "mae": 1.155354041886342e-16,
+            "cum_vol": 286200.0,
+            "cum_vol_ref": 286200.0,
+            "cum_vol_rel_err_signed": 0.0,
+            "cum_vol_rel_err_abs": 0.0
+          },
+          "WCT": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 0.6803278847077949,
+            "rmse_tw": 0.4497433871586579,
+            "mae": 0.3981088489198642,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "INJECT3": {
+          "qO": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 0.0,
+            "cum_vol_ref": 0.0,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "qW": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 286200.0,
+            "cum_vol_ref": 286200.0,
+            "cum_vol_rel_err_signed": 0.0,
+            "cum_vol_rel_err_abs": 0.0
+          },
+          "WCT": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 0.9756449506459034,
+            "rmse_tw": 0.8847637620882522,
+            "mae": 0.6581199713631253,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "INJECT4": {
+          "qO": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 0.0,
+            "cum_vol_ref": 0.0,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "qW": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 286200.0,
+            "cum_vol_ref": 286200.0,
+            "cum_vol_rel_err_signed": 0.0,
+            "cum_vol_rel_err_abs": 0.0
+          },
+          "WCT": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 1.5409415659348935,
+            "rmse_tw": 0.8954357734180819,
+            "mae": 0.8404012388946155,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "INJECT5": {
+          "qO": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 0.0,
+            "cum_vol_ref": 0.0,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "qW": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 286200.0,
+            "cum_vol_ref": 286200.0,
+            "cum_vol_rel_err_signed": 0.0,
+            "cum_vol_rel_err_abs": 0.0
+          },
+          "WCT": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 0.5514790268489539,
+            "rmse_tw": 0.4813600285772219,
+            "mae": 0.34715379917178446,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "INJECT6": {
+          "qO": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 0.0,
+            "cum_vol_ref": 0.0,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "qW": {
+            "rmse": 1.2813496179368148e-15,
+            "rmse_tw": 2.3684757858670006e-16,
+            "mae": 1.155354041886342e-16,
+            "cum_vol": 286200.0,
+            "cum_vol_ref": 286200.0,
+            "cum_vol_rel_err_signed": 0.0,
+            "cum_vol_rel_err_abs": 0.0
+          },
+          "WCT": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 1.02329634338517,
+            "rmse_tw": 0.8116729372278334,
+            "mae": 0.5485297442000346,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "INJECT7": {
+          "qO": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 0.0,
+            "cum_vol_ref": 0.0,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "qW": {
+            "rmse": 1.2813496179368148e-15,
+            "rmse_tw": 2.3684757858670006e-16,
+            "mae": 1.155354041886342e-16,
+            "cum_vol": 286200.0,
+            "cum_vol_ref": 286200.0,
+            "cum_vol_rel_err_signed": 0.0,
+            "cum_vol_rel_err_abs": 0.0
+          },
+          "WCT": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 1.424116364029174,
+            "rmse_tw": 0.9903874768054682,
+            "mae": 0.8444219876251188,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "INJECT8": {
+          "qO": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 0.0,
+            "cum_vol_ref": 0.0,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "qW": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 286200.0,
+            "cum_vol_ref": 286200.0,
+            "cum_vol_rel_err_signed": 0.0,
+            "cum_vol_rel_err_abs": 0.0
+          },
+          "WCT": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 0.9565191888581027,
+            "rmse_tw": 0.6830379931676902,
+            "mae": 0.5290895183077763,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "PROD1": {
+          "qO": {
+            "rmse": 4.887491198021399,
+            "rmse_tw": 4.759237709312776,
+            "mae": 2.6485795822354334,
+            "cum_vol": 88534.26614673962,
+            "cum_vol_ref": 92215.25357068775,
+            "cum_vol_rel_err_signed": -0.03991733776588774,
+            "cum_vol_rel_err_abs": 0.03991733776588774
+          },
+          "qW": {
+            "rmse": 5.185707742084638,
+            "rmse_tw": 5.2501289418427115,
+            "mae": 3.7867535353739963,
+            "cum_vol": 388744.6849881189,
+            "cum_vol_ref": 391371.43643665203,
+            "cum_vol_rel_err_signed": -0.006711658552420492,
+            "cum_vol_rel_err_abs": 0.006711658552420492
+          },
+          "WCT": {
+            "rmse": 0.028825601759582268,
+            "rmse_tw": 0.029183697499153238,
+            "mae": 0.01279116312871646,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "PROD2": {
+          "qO": {
+            "rmse": 9.711119289873457,
+            "rmse_tw": 9.271974819712222,
+            "mae": 6.065775450696697,
+            "cum_vol": 206290.62102901816,
+            "cum_vol_ref": 200586.70526268956,
+            "cum_vol_rel_err_signed": 0.028436160606251145,
+            "cum_vol_rel_err_abs": 0.028436160606251145
+          },
+          "qW": {
+            "rmse": 9.096482855212377,
+            "rmse_tw": 9.209486975046547,
+            "mae": 5.648096115017354,
+            "cum_vol": 930711.7755042962,
+            "cum_vol_ref": 932152.2931143616,
+            "cum_vol_rel_err_signed": -0.0015453672331294426,
+            "cum_vol_rel_err_abs": 0.0015453672331294426
+          },
+          "WCT": {
+            "rmse": 0.025233835641435692,
+            "rmse_tw": 0.025547311457538247,
+            "mae": 0.015017865069358682,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "PROD3": {
+          "qO": {
+            "rmse": 4.562728848223756,
+            "rmse_tw": 4.6183824478751125,
+            "mae": 3.5594738886917083,
+            "cum_vol": 99070.39618019748,
+            "cum_vol_ref": 93238.00143186931,
+            "cum_vol_rel_err_signed": 0.06255383704883466,
+            "cum_vol_rel_err_abs": 0.06255383704883466
+          },
+          "qW": {
+            "rmse": 5.742866608408419,
+            "rmse_tw": 5.814209301704035,
+            "mae": 3.704645958319289,
+            "cum_vol": 196414.84882911877,
+            "cum_vol_ref": 196713.070640825,
+            "cum_vol_rel_err_signed": -0.0015160243838130483,
+            "cum_vol_rel_err_abs": 0.0015160243838130483
+          },
+          "WCT": {
+            "rmse": 0.05036584830854008,
+            "rmse_tw": 0.050991535010576426,
+            "mae": 0.03672615731935033,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "PROD4": {
+          "qO": {
+            "rmse": 7.325914972779911,
+            "rmse_tw": 7.242526544815892,
+            "mae": 4.094847635634279,
+            "cum_vol": 103798.6393800557,
+            "cum_vol_ref": 110392.18678730981,
+            "cum_vol_rel_err_signed": -0.05972838838637877,
+            "cum_vol_rel_err_abs": 0.05972838838637877
+          },
+          "qW": {
+            "rmse": 5.193895098174176,
+            "rmse_tw": 5.2584180081188565,
+            "mae": 3.4234198710499353,
+            "cum_vol": 276029.3828236066,
+            "cum_vol_ref": 272929.4704420921,
+            "cum_vol_rel_err_signed": 0.01135792472866067,
+            "cum_vol_rel_err_abs": 0.01135792472866067
+          },
+          "WCT": {
+            "rmse": 0.040890049781591775,
+            "rmse_tw": 0.04139802018719711,
+            "mae": 0.021914339637968693,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        }
+      }
+    },
+    "joint_robust_relperm": {
+      "field": {
+        "FOPR": {
+          "rmse": 5.557350189414386,
+          "rmse_tw": 5.546853659977551,
+          "mae": 4.912288368556469,
+          "cum_vol": 502001.279708753,
+          "cum_vol_ref": 496432.1470525564,
+          "cum_vol_rel_err_signed": 0.011218315915401433,
+          "cum_vol_rel_err_abs": 0.011218315915401433
+        },
+        "FWPR": {
+          "rmse": 5.478449361397001,
+          "rmse_tw": 5.542741856563961,
+          "mae": 4.829453651245053,
+          "cum_vol": 1787597.1631633395,
+          "cum_vol_ref": 1793166.2706339306,
+          "cum_vol_rel_err_signed": -0.0031057395857787707,
+          "cum_vol_rel_err_abs": 0.0031057395857787707
+        },
+        "FWCT": {
+          "rmse": 0.00861489073698211,
+          "rmse_tw": 0.00871592302467334,
+          "mae": 0.007596484297854497,
+          "cum_vol": null,
+          "cum_vol_ref": null,
+          "cum_vol_rel_err_signed": null,
+          "cum_vol_rel_err_abs": null
+        },
+        "FWIR": {
+          "rmse": 0.0,
+          "rmse_tw": 0.0,
+          "mae": 0.0,
+          "cum_vol": 2289600.0,
+          "cum_vol_ref": 2289600.0,
+          "cum_vol_rel_err_signed": 0.0,
+          "cum_vol_rel_err_abs": 0.0
+        },
+        "mean_inj_bhp": {
+          "rmse": 0.8114518369518628,
+          "rmse_tw": 0.6628821363242139,
+          "mae": 0.6441949443050143,
+          "cum_vol": null,
+          "cum_vol_ref": null,
+          "cum_vol_rel_err_signed": null,
+          "cum_vol_rel_err_abs": null
+        },
+        "mean_prod_bhp": {
+          "rmse": 0.0,
+          "rmse_tw": 0.0,
+          "mae": 0.0,
+          "cum_vol": null,
+          "cum_vol_ref": null,
+          "cum_vol_rel_err_signed": null,
+          "cum_vol_rel_err_abs": null
+        }
+      },
+      "per_well": {
+        "INJECT1": {
+          "qO": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 0.0,
+            "cum_vol_ref": 0.0,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "qW": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 286200.0,
+            "cum_vol_ref": 286200.0,
+            "cum_vol_rel_err_signed": 0.0,
+            "cum_vol_rel_err_abs": 0.0
+          },
+          "WCT": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 1.3281409216756566,
+            "rmse_tw": 1.1825033498452262,
+            "mae": 1.1976858694892403,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "INJECT2": {
+          "qO": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 0.0,
+            "cum_vol_ref": 0.0,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "qW": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 286200.0,
+            "cum_vol_ref": 286200.0,
+            "cum_vol_rel_err_signed": 0.0,
+            "cum_vol_rel_err_abs": 0.0
+          },
+          "WCT": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 1.225291261970413,
+            "rmse_tw": 1.1295605995710114,
+            "mae": 1.0180500188052573,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "INJECT3": {
+          "qO": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 0.0,
+            "cum_vol_ref": 0.0,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "qW": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 286200.0,
+            "cum_vol_ref": 286200.0,
+            "cum_vol_rel_err_signed": 0.0,
+            "cum_vol_rel_err_abs": 0.0
+          },
+          "WCT": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 0.6957696574342774,
+            "rmse_tw": 0.6600463608176694,
+            "mae": 0.6090159497851376,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "INJECT4": {
+          "qO": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 0.0,
+            "cum_vol_ref": 0.0,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "qW": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 286200.0,
+            "cum_vol_ref": 286200.0,
+            "cum_vol_rel_err_signed": 0.0,
+            "cum_vol_rel_err_abs": 0.0
+          },
+          "WCT": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 0.8675776815892255,
+            "rmse_tw": 0.4580403189631601,
+            "mae": 0.44382736428455444,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "INJECT5": {
+          "qO": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 0.0,
+            "cum_vol_ref": 0.0,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "qW": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 286200.0,
+            "cum_vol_ref": 286200.0,
+            "cum_vol_rel_err_signed": 0.0,
+            "cum_vol_rel_err_abs": 0.0
+          },
+          "WCT": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 1.266451235073507,
+            "rmse_tw": 1.2522100982199407,
+            "mae": 1.1998069428147156,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "INJECT6": {
+          "qO": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 0.0,
+            "cum_vol_ref": 0.0,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "qW": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 286200.0,
+            "cum_vol_ref": 286200.0,
+            "cum_vol_rel_err_signed": 0.0,
+            "cum_vol_rel_err_abs": 0.0
+          },
+          "WCT": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 0.6754205912281828,
+            "rmse_tw": 0.5369169411813165,
+            "mae": 0.5059674151850931,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "INJECT7": {
+          "qO": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 0.0,
+            "cum_vol_ref": 0.0,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "qW": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 286200.0,
+            "cum_vol_ref": 286200.0,
+            "cum_vol_rel_err_signed": 0.0,
+            "cum_vol_rel_err_abs": 0.0
+          },
+          "WCT": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 0.9162529896476888,
+            "rmse_tw": 0.621691352498406,
+            "mae": 0.635354029056718,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "INJECT8": {
+          "qO": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 0.0,
+            "cum_vol_ref": 0.0,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "qW": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 286200.0,
+            "cum_vol_ref": 286200.0,
+            "cum_vol_rel_err_signed": 0.0,
+            "cum_vol_rel_err_abs": 0.0
+          },
+          "WCT": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 0.9498127274973654,
+            "rmse_tw": 0.8794831801872851,
+            "mae": 0.8752075690372341,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "PROD1": {
+          "qO": {
+            "rmse": 4.124292496398444,
+            "rmse_tw": 4.139230390541314,
+            "mae": 2.9726842200954717,
+            "cum_vol": 97465.15171230517,
+            "cum_vol_ref": 92215.25357068775,
+            "cum_vol_rel_err_signed": 0.05693090826446737,
+            "cum_vol_rel_err_abs": 0.05693090826446737
+          },
+          "qW": {
+            "rmse": 4.620220211233032,
+            "rmse_tw": 4.6774340638689935,
+            "mae": 4.033832444170341,
+            "cum_vol": 382346.8010233748,
+            "cum_vol_ref": 391371.43643665203,
+            "cum_vol_rel_err_signed": -0.02305900373170947,
+            "cum_vol_rel_err_abs": 0.02305900373170947
+          },
+          "WCT": {
+            "rmse": 0.014015432999795456,
+            "rmse_tw": 0.014185864314739395,
+            "mae": 0.012382753945363994,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "PROD2": {
+          "qO": {
+            "rmse": 6.578977116742298,
+            "rmse_tw": 6.625943518703674,
+            "mae": 4.170242829652361,
+            "cum_vol": 200617.5623289918,
+            "cum_vol_ref": 200586.70526268956,
+            "cum_vol_rel_err_signed": 0.00015383405526218463,
+            "cum_vol_rel_err_abs": 0.00015383405526218463
+          },
+          "qW": {
+            "rmse": 6.131409916062288,
+            "rmse_tw": 6.206779276673478,
+            "mae": 4.26780469357498,
+            "cum_vol": 935737.3459825449,
+            "cum_vol_ref": 932152.2931143616,
+            "cum_vol_rel_err_signed": 0.003845994795770479,
+            "cum_vol_rel_err_abs": 0.003845994795770479
+          },
+          "WCT": {
+            "rmse": 0.011018430584130937,
+            "rmse_tw": 0.011150628215612737,
+            "mae": 0.007565906152507447,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "PROD3": {
+          "qO": {
+            "rmse": 4.763738003327749,
+            "rmse_tw": 4.798545102532887,
+            "mae": 2.5288696677617506,
+            "cum_vol": 93252.62639104061,
+            "cum_vol_ref": 93238.00143186931,
+            "cum_vol_rel_err_signed": 0.00015685620612519523,
+            "cum_vol_rel_err_abs": 0.00015685620612519523
+          },
+          "qW": {
+            "rmse": 4.5019742818265485,
+            "rmse_tw": 4.557808883367555,
+            "mae": 3.8489465101486897,
+            "cum_vol": 210260.40301094353,
+            "cum_vol_ref": 196713.070640825,
+            "cum_vol_rel_err_signed": 0.06886849117847572,
+            "cum_vol_rel_err_abs": 0.06886849117847572
+          },
+          "WCT": {
+            "rmse": 0.01648943997311677,
+            "rmse_tw": 0.01669115786454157,
+            "mae": 0.010013999055559409,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "PROD4": {
+          "qO": {
+            "rmse": 4.444368330998369,
+            "rmse_tw": 4.469371851570824,
+            "mae": 2.4427823619187956,
+            "cum_vol": 110665.93927641542,
+            "cum_vol_ref": 110392.18678730981,
+            "cum_vol_rel_err_signed": 0.00247981761275408,
+            "cum_vol_rel_err_abs": 0.00247981761275408
+          },
+          "qW": {
+            "rmse": 5.190146788032103,
+            "rmse_tw": 5.25451084726578,
+            "mae": 4.290818619939321,
+            "cum_vol": 259252.61314647636,
+            "cum_vol_ref": 272929.4704420921,
+            "cum_vol_rel_err_signed": -0.05011132463438969,
+            "cum_vol_rel_err_abs": 0.05011132463438969
+          },
+          "WCT": {
+            "rmse": 0.01287632992790152,
+            "rmse_tw": 0.013032284431286078,
+            "mae": 0.010984597960487287,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        }
+      }
+    },
+    "dirty_l2": {
+      "field": {
+        "FOPR": {
+          "rmse": 35.449059749123414,
+          "rmse_tw": 35.87933376319358,
+          "mae": 27.993634073771677,
+          "cum_vol": 585852.3364946895,
+          "cum_vol_ref": 496432.1470525564,
+          "cum_vol_rel_err_signed": 0.1801257029244448,
+          "cum_vol_rel_err_abs": 0.1801257029244448
+        },
+        "FWPR": {
+          "rmse": 35.436814085919885,
+          "rmse_tw": 35.877039835722954,
+          "mae": 27.903661032532778,
+          "cum_vol": 1703747.5142024015,
+          "cum_vol_ref": 1793166.2706339306,
+          "cum_vol_rel_err_signed": -0.04986640552853876,
+          "cum_vol_rel_err_abs": 0.04986640552853876
+        },
+        "FWCT": {
+          "rmse": 0.05572538828817884,
+          "rmse_tw": 0.056417655679450264,
+          "mae": 0.04388646948791727,
+          "cum_vol": null,
+          "cum_vol_ref": null,
+          "cum_vol_rel_err_signed": null,
+          "cum_vol_rel_err_abs": null
+        },
+        "FWIR": {
+          "rmse": 0.0,
+          "rmse_tw": 0.0,
+          "mae": 0.0,
+          "cum_vol": 2289600.0,
+          "cum_vol_ref": 2289600.0,
+          "cum_vol_rel_err_signed": 0.0,
+          "cum_vol_rel_err_abs": 0.0
+        },
+        "mean_inj_bhp": {
+          "rmse": 1.275354235116489,
+          "rmse_tw": 0.9925636613610012,
+          "mae": 0.9168734701653933,
+          "cum_vol": null,
+          "cum_vol_ref": null,
+          "cum_vol_rel_err_signed": null,
+          "cum_vol_rel_err_abs": null
+        },
+        "mean_prod_bhp": {
+          "rmse": 0.0,
+          "rmse_tw": 0.0,
+          "mae": 0.0,
+          "cum_vol": null,
+          "cum_vol_ref": null,
+          "cum_vol_rel_err_signed": null,
+          "cum_vol_rel_err_abs": null
+        }
+      },
+      "per_well": {
+        "INJECT1": {
+          "qO": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 0.0,
+            "cum_vol_ref": 0.0,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "qW": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 286200.0,
+            "cum_vol_ref": 286200.0,
+            "cum_vol_rel_err_signed": 0.0,
+            "cum_vol_rel_err_abs": 0.0
+          },
+          "WCT": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 4.715215791962593,
+            "rmse_tw": 4.521349824776965,
+            "mae": 4.526941774639951,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "INJECT2": {
+          "qO": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 0.0,
+            "cum_vol_ref": 0.0,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "qW": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 286200.0,
+            "cum_vol_ref": 286200.0,
+            "cum_vol_rel_err_signed": 0.0,
+            "cum_vol_rel_err_abs": 0.0
+          },
+          "WCT": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 2.0958344906716837,
+            "rmse_tw": 2.030460749804545,
+            "mae": 1.9864747183329834,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "INJECT3": {
+          "qO": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 0.0,
+            "cum_vol_ref": 0.0,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "qW": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 286200.0,
+            "cum_vol_ref": 286200.0,
+            "cum_vol_rel_err_signed": 0.0,
+            "cum_vol_rel_err_abs": 0.0
+          },
+          "WCT": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 2.7487071252624036,
+            "rmse_tw": 2.6517636023596514,
+            "mae": 2.6327000488941703,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "INJECT4": {
+          "qO": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 0.0,
+            "cum_vol_ref": 0.0,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "qW": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 286200.0,
+            "cum_vol_ref": 286200.0,
+            "cum_vol_rel_err_signed": 0.0,
+            "cum_vol_rel_err_abs": 0.0
+          },
+          "WCT": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 2.1142276430692046,
+            "rmse_tw": 1.5340490651157013,
+            "mae": 1.4053960434717114,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "INJECT5": {
+          "qO": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 0.0,
+            "cum_vol_ref": 0.0,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "qW": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 286200.0,
+            "cum_vol_ref": 286200.0,
+            "cum_vol_rel_err_signed": 0.0,
+            "cum_vol_rel_err_abs": 0.0
+          },
+          "WCT": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 4.443326551750273,
+            "rmse_tw": 4.4243224710542846,
+            "mae": 4.353179831874168,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "INJECT6": {
+          "qO": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 0.0,
+            "cum_vol_ref": 0.0,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "qW": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 286200.0,
+            "cum_vol_ref": 286200.0,
+            "cum_vol_rel_err_signed": 0.0,
+            "cum_vol_rel_err_abs": 0.0
+          },
+          "WCT": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 0.9400433165009809,
+            "rmse_tw": 0.6792035260959909,
+            "mae": 0.6333307906025273,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "INJECT7": {
+          "qO": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 0.0,
+            "cum_vol_ref": 0.0,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "qW": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 286200.0,
+            "cum_vol_ref": 286200.0,
+            "cum_vol_rel_err_signed": 0.0,
+            "cum_vol_rel_err_abs": 0.0
+          },
+          "WCT": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 7.257326561697625,
+            "rmse_tw": 7.327399869146089,
+            "mae": 7.032560357988515,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "INJECT8": {
+          "qO": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 0.0,
+            "cum_vol_ref": 0.0,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "qW": {
+            "rmse": 2.5626992358736297e-15,
+            "rmse_tw": 4.736951571734001e-16,
+            "mae": 2.310708083772684e-16,
+            "cum_vol": 286200.0,
+            "cum_vol_ref": 286200.0,
+            "cum_vol_rel_err_signed": 0.0,
+            "cum_vol_rel_err_abs": 0.0
+          },
+          "WCT": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 1.8873486051811488,
+            "rmse_tw": 1.7918834582500187,
+            "mae": 1.6717205156245099,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "PROD1": {
+          "qO": {
+            "rmse": 24.44804000496473,
+            "rmse_tw": 24.059601688145353,
+            "mae": 11.15990725272929,
+            "cum_vol": 58936.66683717378,
+            "cum_vol_ref": 92215.25357068775,
+            "cum_vol_rel_err_signed": -0.3608794146838648,
+            "cum_vol_rel_err_abs": 0.3608794146838648
+          },
+          "qW": {
+            "rmse": 19.10944069510601,
+            "rmse_tw": 19.34683415372572,
+            "mae": 16.22562942082453,
+            "cum_vol": 345166.1857201631,
+            "cum_vol_ref": 391371.43643665203,
+            "cum_vol_rel_err_signed": -0.11805984396096258,
+            "cum_vol_rel_err_abs": 0.11805984396096258
+          },
+          "WCT": {
+            "rmse": 0.13142816422566544,
+            "rmse_tw": 0.13306087482998785,
+            "mae": 0.04951929881646362,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "PROD2": {
+          "qO": {
+            "rmse": 41.74045910100771,
+            "rmse_tw": 42.010373515088986,
+            "mae": 32.67185470511721,
+            "cum_vol": 318573.0594186567,
+            "cum_vol_ref": 200586.70526268956,
+            "cum_vol_rel_err_signed": 0.5882062522610932,
+            "cum_vol_rel_err_abs": 0.5882062522610932
+          },
+          "qW": {
+            "rmse": 38.68552116793932,
+            "rmse_tw": 39.16610507487256,
+            "mae": 33.39121999843083,
+            "cum_vol": 808938.6913201518,
+            "cum_vol_ref": 932152.2931143616,
+            "cum_vol_rel_err_signed": -0.13218183627757624,
+            "cum_vol_rel_err_abs": 0.13218183627757624
+          },
+          "WCT": {
+            "rmse": 0.11002097471021725,
+            "rmse_tw": 0.11138774729785553,
+            "mae": 0.08917353997417467,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "PROD3": {
+          "qO": {
+            "rmse": 15.499639930259095,
+            "rmse_tw": 15.355389261071089,
+            "mae": 10.4563060335806,
+            "cum_vol": 129981.75369937987,
+            "cum_vol_ref": 93238.00143186931,
+            "cum_vol_rel_err_signed": 0.394085584238524,
+            "cum_vol_rel_err_abs": 0.394085584238524
+          },
+          "qW": {
+            "rmse": 15.831260937229478,
+            "rmse_tw": 16.02793010448368,
+            "mae": 13.415871783296588,
+            "cum_vol": 246026.39277219,
+            "cum_vol_ref": 196713.070640825,
+            "cum_vol_rel_err_signed": 0.25068655565549763,
+            "cum_vol_rel_err_abs": 0.25068655565549763
+          },
+          "WCT": {
+            "rmse": 0.04628609730044587,
+            "rmse_tw": 0.04686110192247939,
+            "mae": 0.03120409153256359,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "PROD4": {
+          "qO": {
+            "rmse": 18.94194287227901,
+            "rmse_tw": 19.119079710931427,
+            "mae": 8.946407826248066,
+            "cum_vol": 78360.85653947935,
+            "cum_vol_ref": 110392.18678730981,
+            "cum_vol_rel_err_signed": -0.29015939605893043,
+            "cum_vol_rel_err_abs": 0.29015939605893043
+          },
+          "qW": {
+            "rmse": 10.53871300437164,
+            "rmse_tw": 10.66963371363913,
+            "mae": 9.066592636792642,
+            "cum_vol": 303616.2443898967,
+            "cum_vol_ref": 272929.4704420921,
+            "cum_vol_rel_err_signed": 0.1124348129137467,
+            "cum_vol_rel_err_abs": 0.1124348129137467
+          },
+          "WCT": {
+            "rmse": 0.08800458325692445,
+            "rmse_tw": 0.08909784981176914,
+            "mae": 0.042698083712498155,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        }
+      }
+    },
+    "dirty_robust": {
+      "field": {
+        "FOPR": {
+          "rmse": 13.661939753650636,
+          "rmse_tw": 13.797490771840502,
+          "mae": 10.13009157390691,
+          "cum_vol": 492604.0916186746,
+          "cum_vol_ref": 496432.1470525564,
+          "cum_vol_rel_err_signed": -0.007711135261102559,
+          "cum_vol_rel_err_abs": 0.007711135261102559
+        },
+        "FWPR": {
+          "rmse": 11.56001451908372,
+          "rmse_tw": 11.703622690152914,
+          "mae": 9.995398307824953,
+          "cum_vol": 1764621.0163739086,
+          "cum_vol_ref": 1793166.2706339306,
+          "cum_vol_rel_err_signed": -0.01591891099419937,
+          "cum_vol_rel_err_abs": 0.01591891099419937
+        },
+        "FWCT": {
+          "rmse": 0.014667775309028342,
+          "rmse_tw": 0.014849990684476708,
+          "mae": 0.011405365805516219,
+          "cum_vol": null,
+          "cum_vol_ref": null,
+          "cum_vol_rel_err_signed": null,
+          "cum_vol_rel_err_abs": null
+        },
+        "FWIR": {
+          "rmse": 15.867645661659004,
+          "rmse_tw": 16.052579024403556,
+          "mae": 8.809784098219456,
+          "cum_vol": 2257241.467720283,
+          "cum_vol_ref": 2289600.0,
+          "cum_vol_rel_err_signed": -0.01413283205787771,
+          "cum_vol_rel_err_abs": 0.01413283205787771
+        },
+        "mean_inj_bhp": {
+          "rmse": 2.162792800110224,
+          "rmse_tw": 2.1553277840633553,
+          "mae": 2.147390288968058,
+          "cum_vol": null,
+          "cum_vol_ref": null,
+          "cum_vol_rel_err_signed": null,
+          "cum_vol_rel_err_abs": null
+        },
+        "mean_prod_bhp": {
+          "rmse": 0.0,
+          "rmse_tw": 0.0,
+          "mae": 0.0,
+          "cum_vol": null,
+          "cum_vol_ref": null,
+          "cum_vol_rel_err_signed": null,
+          "cum_vol_rel_err_abs": null
+        }
+      },
+      "per_well": {
+        "INJECT1": {
+          "qO": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 0.0,
+            "cum_vol_ref": 0.0,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "qW": {
+            "rmse": 1.2813496179368148e-15,
+            "rmse_tw": 2.3684757858670006e-16,
+            "mae": 1.155354041886342e-16,
+            "cum_vol": 286200.0,
+            "cum_vol_ref": 286200.0,
+            "cum_vol_rel_err_signed": 0.0,
+            "cum_vol_rel_err_abs": 0.0
+          },
+          "WCT": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 2.053460548950223,
+            "rmse_tw": 1.8318560425645154,
+            "mae": 1.8626529022653615,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "INJECT2": {
+          "qO": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 0.0,
+            "cum_vol_ref": 0.0,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "qW": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 286200.0,
+            "cum_vol_ref": 286200.0,
+            "cum_vol_rel_err_signed": 0.0,
+            "cum_vol_rel_err_abs": 0.0
+          },
+          "WCT": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 2.7578672934946526,
+            "rmse_tw": 2.6280451424909494,
+            "mae": 2.6433143080085952,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "INJECT3": {
+          "qO": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 0.0,
+            "cum_vol_ref": 0.0,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "qW": {
+            "rmse": 1.2813496179368148e-15,
+            "rmse_tw": 2.3684757858670006e-16,
+            "mae": 1.155354041886342e-16,
+            "cum_vol": 286200.0,
+            "cum_vol_ref": 286200.0,
+            "cum_vol_rel_err_signed": 0.0,
+            "cum_vol_rel_err_abs": 0.0
+          },
+          "WCT": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 0.7244240599704577,
+            "rmse_tw": 0.6312535535119687,
+            "mae": 0.5952736779234964,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "INJECT4": {
+          "qO": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 0.0,
+            "cum_vol_ref": 0.0,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "qW": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 286200.0,
+            "cum_vol_ref": 286200.0,
+            "cum_vol_rel_err_signed": 0.0,
+            "cum_vol_rel_err_abs": 0.0
+          },
+          "WCT": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 2.2122155325989485,
+            "rmse_tw": 2.001455960562442,
+            "mae": 2.0137450759794313,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "INJECT5": {
+          "qO": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 0.0,
+            "cum_vol_ref": 0.0,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "qW": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 286200.0,
+            "cum_vol_ref": 286200.0,
+            "cum_vol_rel_err_signed": 0.0,
+            "cum_vol_rel_err_abs": 0.0
+          },
+          "WCT": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 4.209742767784248,
+            "rmse_tw": 4.188512217413401,
+            "mae": 4.085169437665982,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "INJECT6": {
+          "qO": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 0.0,
+            "cum_vol_ref": 0.0,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "qW": {
+            "rmse": 4.347278356937806,
+            "rmse_tw": 4.401283885472211,
+            "mae": 1.2328694136007707,
+            "cum_vol": 281650.7118638131,
+            "cum_vol_ref": 286200.0,
+            "cum_vol_rel_err_signed": -0.015895486150198788,
+            "cum_vol_rel_err_abs": 0.015895486150198788
+          },
+          "WCT": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 9.001870910535342,
+            "rmse_tw": 9.067478995511827,
+            "mae": 8.858292918432326,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "INJECT7": {
+          "qO": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 0.0,
+            "cum_vol_ref": 0.0,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "qW": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 286200.0,
+            "cum_vol_ref": 286200.0,
+            "cum_vol_rel_err_signed": 0.0,
+            "cum_vol_rel_err_abs": 0.0
+          },
+          "WCT": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 2.477383378114524,
+            "rmse_tw": 2.443431919186259,
+            "mae": 2.4046999158104416,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "INJECT8": {
+          "qO": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": 0.0,
+            "cum_vol_ref": 0.0,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "qW": {
+            "rmse": 12.661079835444275,
+            "rmse_tw": 12.803088540822364,
+            "mae": 7.576914684618681,
+            "cum_vol": 258390.75585647038,
+            "cum_vol_ref": 286200.0,
+            "cum_vol_rel_err_signed": -0.09716717031282188,
+            "cum_vol_rel_err_abs": 0.09716717031282188
+          },
+          "WCT": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 11.842928092314327,
+            "rmse_tw": 11.893833497525343,
+            "mae": 11.766085830883684,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "PROD1": {
+          "qO": {
+            "rmse": 12.887823934433515,
+            "rmse_tw": 11.94179839611794,
+            "mae": 6.307819029191316,
+            "cum_vol": 73291.49449537786,
+            "cum_vol_ref": 92215.25357068775,
+            "cum_vol_rel_err_signed": -0.20521289420739763,
+            "cum_vol_rel_err_abs": 0.20521289420739763
+          },
+          "qW": {
+            "rmse": 22.859316096001386,
+            "rmse_tw": 23.14329364386865,
+            "mae": 20.633231215860434,
+            "cum_vol": 315234.813250127,
+            "cum_vol_ref": 391371.43643665203,
+            "cum_vol_rel_err_signed": -0.19453801708099003,
+            "cum_vol_rel_err_abs": 0.19453801708099003
+          },
+          "WCT": {
+            "rmse": 0.024502459980761362,
+            "rmse_tw": 0.024806850036563133,
+            "mae": 0.010580071518239155,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "PROD2": {
+          "qO": {
+            "rmse": 8.590585261759694,
+            "rmse_tw": 8.593241057999746,
+            "mae": 5.883694810810393,
+            "cum_vol": 199123.97535536642,
+            "cum_vol_ref": 200586.70526268956,
+            "cum_vol_rel_err_signed": -0.007292257507333503,
+            "cum_vol_rel_err_abs": 0.007292257507333503
+          },
+          "qW": {
+            "rmse": 24.395338358455362,
+            "rmse_tw": 24.698397659850556,
+            "mae": 22.262903241992817,
+            "cum_vol": 862268.6387364005,
+            "cum_vol_ref": 932152.2931143616,
+            "cum_vol_rel_err_signed": -0.07497021129935401,
+            "cum_vol_rel_err_abs": 0.07497021129935401
+          },
+          "WCT": {
+            "rmse": 0.024571197605637966,
+            "rmse_tw": 0.024876441577719503,
+            "mae": 0.01901017801329851,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "PROD3": {
+          "qO": {
+            "rmse": 4.043323152257064,
+            "rmse_tw": 4.04635316807323,
+            "mae": 2.659235550310971,
+            "cum_vol": 92451.66144408502,
+            "cum_vol_ref": 93238.00143186931,
+            "cum_vol_rel_err_signed": -0.00843368557571327,
+            "cum_vol_rel_err_abs": 0.00843368557571327
+          },
+          "qW": {
+            "rmse": 3.1455312712033843,
+            "rmse_tw": 3.1846076920982496,
+            "mae": 2.4932617889518314,
+            "cum_vol": 196330.33276852896,
+            "cum_vol_ref": 196713.070640825,
+            "cum_vol_rel_err_signed": -0.0019456656898761777,
+            "cum_vol_rel_err_abs": 0.0019456656898761777
+          },
+          "WCT": {
+            "rmse": 0.03192378291674704,
+            "rmse_tw": 0.032320366854484806,
+            "mae": 0.02165007352430738,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        },
+        "PROD4": {
+          "qO": {
+            "rmse": 10.279731279627958,
+            "rmse_tw": 8.89713873891611,
+            "mae": 6.520147339331176,
+            "cum_vol": 127736.96032384521,
+            "cum_vol_ref": 110392.18678730981,
+            "cum_vol_rel_err_signed": 0.15711957559055512,
+            "cum_vol_rel_err_abs": 0.15711957559055512
+          },
+          "qW": {
+            "rmse": 37.021718792622124,
+            "rmse_tw": 37.48163355456896,
+            "mae": 32.31502331136645,
+            "cum_vol": 390787.2316188521,
+            "cum_vol_ref": 272929.4704420921,
+            "cum_vol_rel_err_signed": 0.4318249728981396,
+            "cum_vol_rel_err_abs": 0.4318249728981396
+          },
+          "WCT": {
+            "rmse": 0.025071091889910753,
+            "rmse_tw": 0.025382545966986008,
+            "mae": 0.0136896951827171,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          },
+          "BHP": {
+            "rmse": 0.0,
+            "rmse_tw": 0.0,
+            "mae": 0.0,
+            "cum_vol": null,
+            "cum_vol_ref": null,
+            "cum_vol_rel_err_signed": null,
+            "cum_vol_rel_err_abs": null
+          }
+        }
+      }
+    }
+  },
+  "dirty_data_stress": {
+    "seed": 2026,
+    "nan_frac_target": 0.2,
+    "spike_frac_target": 0.08,
+    "nan_counts": {
+      "qWs": 290,
+      "qOs": 316,
+      "bhp": 306,
+      "fw_prod": 94
+    },
+    "total_spikes_injected": 340,
+    "clean_heldout_misfit_l2": 0.025123876332926447,
+    "clean_heldout_misfit_robust": 0.024956887600985987
+  },
+  "parameters_summary_joint": {
+    "porevolume": {
+      "count": 15,
+      "unit": "m3",
+      "init_min": 6332.757333333323,
+      "init_max": 6332.757333333341,
+      "cal_min": 400.0546655997098,
+      "cal_max": 17353.69904814288,
+      "mult_min": 0.0631722714991727,
+      "mult_max": 2.7403069681510344,
+      "mult_mean": 1.3772983335689517,
+      "mult_median": 1.3571611949399853,
+      "n_at_lower": 0,
+      "n_at_upper": 0
+    },
+    "conntrans": {
+      "count": 12,
+      "unit": "m3/(s*Pa)",
+      "init_min": 2.0931602600913618e-11,
+      "init_max": 2.3629581302664885e-10,
+      "cal_min": 7.505424491010347e-12,
+      "cal_max": 2.3201754104964535e-10,
+      "mult_min": 0.32202463113335555,
+      "mult_max": 1.7600094152888672,
+      "mult_mean": 0.8589920512522607,
+      "mult_median": 0.96229273657505,
+      "n_at_lower": 0,
+      "n_at_upper": 0
+    },
+    "transmissibility": {
+      "count": 15,
+      "unit": "m3/(s*Pa)",
+      "init_min": 1.471099616025287e-11,
+      "init_max": 1.4710996160252886e-11,
+      "cal_min": 4.43226063751591e-12,
+      "cal_max": 8.38046718984398e-10,
+      "mult_min": 0.3012889534626674,
+      "mult_max": 56.96736712152011,
+      "mult_mean": 10.306504672065069,
+      "mult_median": 5.72547494723044,
+      "n_at_lower": 0,
+      "n_at_upper": 0
+    },
+    "relperm": {
+      "count": 4,
+      "unit": "mixed",
+      "init_min": 0.15000000000000002,
+      "init_max": 0.7999999999999997,
+      "cal_min": 0.03883961243812015,
+      "cal_max": 1.2957973396942846,
+      "mult_min": 0.19419806219060073,
+      "mult_max": 1.6197466746178564,
+      "mult_mean": 0.9729879516560586,
+      "mult_median": 1.0390035349078885,
+      "n_at_lower": 0,
+      "n_at_upper": 0
+    }
+  },
+  "core_solver_verification": {
+    "all_match": true,
+    "files": {
+      "pymrst/ad/adi.py": {
+        "expected": "B35FC5EA4B82B335AD60D37DD1CD3F6081284B01EBFC6FDECB39087B3918CA2C",
+        "actual": "B35FC5EA4B82B335AD60D37DD1CD3F6081284B01EBFC6FDECB39087B3918CA2C",
+        "match": true
+      },
+      "pymrst/ad/adjoint.py": {
+        "expected": "E93D5A88948F793D5FE81FAE79CB0159C6AB556D01A92688340250C1728BA127",
+        "actual": "E93D5A88948F793D5FE81FAE79CB0159C6AB556D01A92688340250C1728BA127",
+        "match": true
+      },
+      "pymrst/ad/fluid.py": {
+        "expected": "BC09012BAAC91D411A8CDB99AA3527765043B801FC6CB77A8D6D1694CF1FE73E",
+        "actual": "BC09012BAAC91D411A8CDB99AA3527765043B801FC6CB77A8D6D1694CF1FE73E",
+        "match": true
+      },
+      "pymrst/ad/oilwater.py": {
+        "expected": "28F0BFDF0ECEAC84F9FF6702BBE5CA897965464BA57B0191C6987626728F37EB",
+        "actual": "28F0BFDF0ECEAC84F9FF6702BBE5CA897965464BA57B0191C6987626728F37EB",
+        "match": true
+      },
+      "pymrst/ad/operators.py": {
+        "expected": "AC4ACC2938BDB8A16331B8D8FFCCA42CE5162387587FB03ADF6801B01AC67D34",
+        "actual": "AC4ACC2938BDB8A16331B8D8FFCCA42CE5162387587FB03ADF6801B01AC67D34",
+        "match": true
+      },
+      "pymrst/ad/solver.py": {
+        "expected": "1FD0057FC25FFD200C411DF6160A5E8A73F2ECE92304B5A3534ED004FA95E563",
+        "actual": "1FD0057FC25FFD200C411DF6160A5E8A73F2ECE92304B5A3534ED004FA95E563",
+        "match": true
+      },
+      "pymrst/ad/__init__.py": {
+        "expected": "F1F9880C75E85A56372265C9C97AC8725BA18A6BEA0F63AB142B349EFD072FD0",
+        "actual": "F1F9880C75E85A56372265C9C97AC8725BA18A6BEA0F63AB142B349EFD072FD0",
+        "match": true
+      },
+      "pymrst/network/gpsnet.py": {
+        "expected": "9AF54E5A212F96970A10D58A228F89784444416400574B410F8DF7764618D76C",
+        "actual": "9AF54E5A212F96970A10D58A228F89784444416400574B410F8DF7764618D76C",
+        "match": true
+      },
+      "pymrst/network/network.py": {
+        "expected": "30F5EE279375B2EC7687C02E15079754ACD2361C8783C1744E253DEB3FA6DD23",
+        "actual": "30F5EE279375B2EC7687C02E15079754ACD2361C8783C1744E253DEB3FA6DD23",
+        "match": true
+      },
+      "pymrst/network/__init__.py": {
+        "expected": "17386035DD30FBDE366BCB4BD4F611C65B88298B1182EB5F81DFEF1032EE8EB1",
+        "actual": "17386035DD30FBDE366BCB4BD4F611C65B88298B1182EB5F81DFEF1032EE8EB1",
+        "match": true
+      }
+    }
+  },
+  "plots": [
+    "field_rates_watercut_bhp.png",
+    "producers_watercut.png",
+    "producers_qo.png",
+    "producers_qw.png",
+    "dirty_data_stress_comparison.png",
+    "calibration_convergence.png",
+    "calibrated_parameters_and_relperm.png"
+  ]
+}

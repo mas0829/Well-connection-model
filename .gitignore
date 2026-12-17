@@ -1,0 +1,40 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Testing & caches
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Packaging / build
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual environments & secrets
+.venv/
+venv/
+ENV/
+.env
+.env.*
+
+# Web Studio runtime workspaces (keep empty root directory)
+workspaces/*
+!workspaces/.gitkeep
+
+# Local scratch / practice scripts
+playground/
+tmp/
+*.tmp
+*.log
+
+# IDE & OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

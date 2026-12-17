@@ -1,0 +1,205 @@
+{
+  "field_name": "Egg 3D Waterflood (Phase 3 Hybrid)",
+  "horizon_days": 3600.0,
+  "field_metrics": {
+    "Egg_Hybrid_Opt_NPV_MUSD": 42.286,
+    "Egg_Hybrid_Early_Max_WCT": 0.8442,
+    "2D_Transfer_Gap_Reduction_MUSD": "1.004 -> 0.482"
+  },
+  "hybrid_accuracy": {
+    "Blind_EnOpt_Pure_FOPR_RMSE": 22.23,
+    "Blind_EnOpt_Hybrid_FOPR_RMSE": 21.82,
+    "Blind_EnOpt_Pure_FWCT_RMSE": 0.1073,
+    "Blind_EnOpt_Hybrid_FWCT_RMSE": 0.109
+  },
+  "channeling_highlights": [
+    {
+      "edge": "Edge_13 (INJECT7->PROD4)",
+      "dNPV_dlnT_MUSD": -1.543,
+      "cum_water_m3": 176214.3,
+      "role": "Thief / Profile-Control Target"
+    },
+    {
+      "edge": "Edge_08 (INJECT4->PROD4)",
+      "dNPV_dlnT_MUSD": -0.867,
+      "cum_water_m3": 0.0,
+      "role": "Thief / Profile-Control Target"
+    },
+    {
+      "edge": "Edge_03 (INJECT3->PROD1)",
+      "dNPV_dlnT_MUSD": -0.413,
+      "cum_water_m3": 216552.8,
+      "role": "Thief / Profile-Control Target"
+    },
+    {
+      "edge": "Edge_07 (INJECT4->PROD3)",
+      "dNPV_dlnT_MUSD": 0.941,
+      "cum_water_m3": 0.0,
+      "role": "Beneficial Oil-Sweep Channel"
+    },
+    {
+      "edge": "Edge_12 (INJECT7->PROD3)",
+      "dNPV_dlnT_MUSD": 1.632,
+      "cum_water_m3": 0.0,
+      "role": "Beneficial Oil-Sweep Channel"
+    }
+  ],
+  "anomaly_summary": {
+    "n_steps": 123,
+    "n_alerts": 10,
+    "high_severity_count": 6,
+    "flagged_wells": [
+      "INJECT5",
+      "PROD1",
+      "PROD2",
+      "PROD3"
+    ]
+  },
+  "anomaly_alerts": [
+    {
+      "well": "PROD2",
+      "well_role": "producer",
+      "channel": "qW / WCT",
+      "start_step": 9,
+      "end_step": 16,
+      "start_day": 210.0,
+      "end_day": 420.0,
+      "peak_abs_z": 15.179101210517493,
+      "mean_residual": 53.15496543942919,
+      "unit": "m3/d",
+      "root_cause": "water_channeling_breakthrough",
+      "severity": "HIGH"
+    },
+    {
+      "well": "PROD3",
+      "well_role": "producer",
+      "channel": "qW / WCT",
+      "start_step": 17,
+      "end_step": 70,
+      "start_day": 450.0,
+      "end_day": 2040.0,
+      "peak_abs_z": 12.756084434154191,
+      "mean_residual": 36.571251238032346,
+      "unit": "m3/d",
+      "root_cause": "water_channeling_breakthrough",
+      "severity": "HIGH"
+    },
+    {
+      "well": "INJECT5",
+      "well_role": "injector",
+      "channel": "BHP",
+      "start_step": 60,
+      "end_step": 78,
+      "start_day": 1740.0,
+      "end_day": 2280.0,
+      "peak_abs_z": 12.013051768969573,
+      "mean_residual": 29.912819907903998,
+      "unit": "bar",
+      "root_cause": "wellbore_skin_damage_or_plugging",
+      "severity": "HIGH"
+    },
+    {
+      "well": "PROD2",
+      "well_role": "producer",
+      "channel": "qO / qW",
+      "start_step": 90,
+      "end_step": 122,
+      "start_day": 2640.0,
+      "end_day": 3600.0,
+      "peak_abs_z": 11.018251894040105,
+      "mean_residual": 16.674300418478495,
+      "unit": "m3/d",
+      "root_cause": "wellbore_skin_damage_or_plugging",
+      "severity": "HIGH"
+    },
+    {
+      "well": "PROD3",
+      "well_role": "producer",
+      "channel": "qW / WCT",
+      "start_step": 93,
+      "end_step": 109,
+      "start_day": 2730.0,
+      "end_day": 3210.0,
+      "peak_abs_z": 10.393453254609366,
+      "mean_residual": 12.846805381634685,
+      "unit": "m3/d",
+      "root_cause": "water_channeling_breakthrough",
+      "severity": "HIGH"
+    },
+    {
+      "well": "PROD2",
+      "well_role": "producer",
+      "channel": "qW / WCT",
+      "start_step": 73,
+      "end_step": 88,
+      "start_day": 2130.0,
+      "end_day": 2580.0,
+      "peak_abs_z": 7.942464896468322,
+      "mean_residual": 7.599418158779466,
+      "unit": "m3/d",
+      "root_cause": "water_channeling_breakthrough",
+      "severity": "HIGH"
+    },
+    {
+      "well": "PROD1",
+      "well_role": "producer",
+      "channel": "qW / WCT",
+      "start_step": 33,
+      "end_step": 36,
+      "start_day": 930.0,
+      "end_day": 1020.0,
+      "peak_abs_z": 4.1780322153147464,
+      "mean_residual": 1.99108445779604,
+      "unit": "m3/d",
+      "root_cause": "water_channeling_breakthrough",
+      "severity": "MEDIUM"
+    },
+    {
+      "well": "PROD3",
+      "well_role": "producer",
+      "channel": "qO / qW",
+      "start_step": 115,
+      "end_step": 122,
+      "start_day": 3390.0,
+      "end_day": 3600.0,
+      "peak_abs_z": 3.8862830225307032,
+      "mean_residual": 4.700485406424075,
+      "unit": "m3/d",
+      "root_cause": "unmodeled_reservoir_drift",
+      "severity": "MEDIUM"
+    },
+    {
+      "well": "PROD2",
+      "well_role": "producer",
+      "channel": "qW / WCT",
+      "start_step": 19,
+      "end_step": 22,
+      "start_day": 510.0,
+      "end_day": 600.0,
+      "peak_abs_z": 3.566461155983269,
+      "mean_residual": 33.690156079541815,
+      "unit": "m3/d",
+      "root_cause": "water_channeling_breakthrough",
+      "severity": "MEDIUM"
+    },
+    {
+      "well": "PROD1",
+      "well_role": "producer",
+      "channel": "qO",
+      "start_step": 10,
+      "end_step": 12,
+      "start_day": 240.0,
+      "end_day": 300.0,
+      "peak_abs_z": 3.5117831617214335,
+      "mean_residual": 27.279389761130105,
+      "unit": "m3/d",
+      "root_cause": "production_surge_or_stimulation",
+      "severity": "MEDIUM"
+    }
+  ],
+  "recommendations": [
+    "针对 PROD3 约 1500–2040 天突发高渗水窜告警，建议下调南翼主力通道上游 INJECT7/INJECT6 配注并对 Edge_13/Edge_08 评估凝胶调剖；",
+    "针对 INJECT5 约 1800–2340 天注水压升表皮污染告警，建议安排酸化解堵增注并同步更新 GPSNet 井指数参数；",
+    "保持 Hybrid 可微残差伴随优化推荐方案，将 5 年内综合含水严控在 0.85 红线以下。"
+  ]
+}

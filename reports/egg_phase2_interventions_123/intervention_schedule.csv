@@ -1,0 +1,37 @@
+policy,kind,target,multiplier,start_step
+joint_rate_T_WI,T(t)_gel_plugging,Edge_06 (INJECT4->PROD2),1.0,41
+joint_rate_T_WI,T(t)_gel_plugging,Edge_08 (INJECT4->PROD4),0.9999999999999997,41
+joint_rate_T_WI,T(t)_gel_plugging,Edge_10 (INJECT5->PROD4),1.0,41
+joint_rate_T_WI,T(t)_gel_plugging,Edge_12 (INJECT7->PROD3),1.0,41
+joint_rate_T_WI,T(t)_gel_plugging,Edge_13 (INJECT7->PROD4),0.050000000000000655,41
+joint_rate_T_WI,T(t)_gel_plugging,Edge_14 (INJECT8->PROD4),1.0,41
+joint_rate_T_WI,WI(t)_acidizing,INJECT1,1.0,41
+joint_rate_T_WI,WI(t)_acidizing,INJECT2,1.0,41
+joint_rate_T_WI,WI(t)_acidizing,INJECT3,1.0,41
+joint_rate_T_WI,WI(t)_acidizing,INJECT4,1.0,41
+joint_rate_T_WI,WI(t)_acidizing,INJECT5,1.0,41
+joint_rate_T_WI,WI(t)_acidizing,INJECT6,1.0,41
+joint_rate_T_WI,WI(t)_acidizing,INJECT7,1.0,41
+joint_rate_T_WI,WI(t)_acidizing,INJECT8,1.0,41
+joint_rate_T_WI,WI(t)_acidizing,PROD1,1.0,41
+joint_rate_T_WI,WI(t)_acidizing,PROD2,2.155204355174477,41
+joint_rate_T_WI,WI(t)_acidizing,PROD3,1.0000000000000002,41
+joint_rate_T_WI,WI(t)_acidizing,PROD4,1.0,41
+full_integrated,T(t)_gel_plugging,Edge_06 (INJECT4->PROD2),1.0,41
+full_integrated,T(t)_gel_plugging,Edge_08 (INJECT4->PROD4),1.0,41
+full_integrated,T(t)_gel_plugging,Edge_10 (INJECT5->PROD4),1.0,41
+full_integrated,T(t)_gel_plugging,Edge_12 (INJECT7->PROD3),0.5137020562863409,41
+full_integrated,T(t)_gel_plugging,Edge_13 (INJECT7->PROD4),1.0,41
+full_integrated,T(t)_gel_plugging,Edge_14 (INJECT8->PROD4),1.0,41
+full_integrated,WI(t)_acidizing,INJECT1,1.0,41
+full_integrated,WI(t)_acidizing,INJECT2,1.0,41
+full_integrated,WI(t)_acidizing,INJECT3,1.0,41
+full_integrated,WI(t)_acidizing,INJECT4,1.0,41
+full_integrated,WI(t)_acidizing,INJECT5,1.0,41
+full_integrated,WI(t)_acidizing,INJECT6,1.0,41
+full_integrated,WI(t)_acidizing,INJECT7,1.0,41
+full_integrated,WI(t)_acidizing,INJECT8,1.0,41
+full_integrated,WI(t)_acidizing,PROD1,1.0,41
+full_integrated,WI(t)_acidizing,PROD2,1.0,41
+full_integrated,WI(t)_acidizing,PROD3,1.0,41
+full_integrated,WI(t)_acidizing,PROD4,1.0,41

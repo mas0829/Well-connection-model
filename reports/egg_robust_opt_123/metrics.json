@@ -1,0 +1,459 @@
+{
+  "meta": {
+    "deck": "D:\\mrst\\MRST-2026a\\core\\examples\\data\\Egg\\MRST\\Egg_Model_ECL.DATA",
+    "perm_dir": "D:\\mrst\\MRST-2026a\\core\\examples\\data\\Egg\\Permeability_Realizations",
+    "ensemble_source": "egg_3d_perm",
+    "n_total": 100,
+    "n_train": 20,
+    "n_test": 80,
+    "alpha": 0.15,
+    "risk_aversion": 0.5,
+    "wcut_redline": 0.85,
+    "early_days": 1800.0,
+    "discount_factor": 0.1,
+    "n_ctrl": 12,
+    "smooth_weight": 0.001,
+    "seed": 123,
+    "winning_robust_adjoint": "robust_adjoint_cvar",
+    "core_hashes_all_match": true
+  },
+  "economics": {
+    "oil_price": 126.0,
+    "water_prod_cost": 19.0,
+    "water_inj_cost": 6.0,
+    "discount_factor": 0.1
+  },
+  "optimization": {
+    "robust_adjoint_mean_cvar": {
+      "obj_opt": 42189183.43095962,
+      "feasible": true,
+      "max_viol": -0.00447945184005046,
+      "n_evals": 44,
+      "wall_time_s": 188.240216255188,
+      "max_inj_bhp_bar": 420.0,
+      "max_period_inj_m3d": 635.9999999999999
+    },
+    "robust_adjoint_cvar": {
+      "obj_opt": 41548619.80637466,
+      "feasible": true,
+      "max_viol": -0.002787969065851465,
+      "n_evals": 47,
+      "wall_time_s": 203.72888135910034,
+      "max_inj_bhp_bar": 420.0,
+      "max_period_inj_m3d": 636.0
+    },
+    "robust_enopt": {
+      "obj_opt": 41223692.3571872,
+      "feasible": true,
+      "max_viol": -0.03006244633536944,
+      "n_evals": 1649,
+      "wall_time_s": 2741.185546398163,
+      "max_inj_bhp_bar": 420.0,
+      "max_period_inj_m3d": 636.0
+    }
+  },
+  "train_summary": {
+    "uniform_base": {
+      "mean_npv": 25024146.31804182,
+      "std_npv": 2403814.061538018,
+      "p10_npv": 22411875.167107366,
+      "p50_npv": 24928063.230427302,
+      "p90_npv": 27590877.84459261,
+      "cvar_npv": 21412490.669227555,
+      "wct_exceed_prob": 1.0,
+      "mean_max_fwct_early": 0.9246347220499224,
+      "cvar_max_fwct_early": 0.9413041531590359,
+      "worst_fwct_early": 0.9430902787539951,
+      "mean_cum_oil_m3": 504316.9398895287,
+      "mean_cum_water_prod_m3": 1764796.100690323,
+      "max_inj_bhp_bar": 420.0
+    },
+    "det_nominal": {
+      "mean_npv": 42846998.59888982,
+      "std_npv": 3274525.392091059,
+      "p10_npv": 36431752.63653015,
+      "p50_npv": 43728505.92654275,
+      "p90_npv": 45837810.29982466,
+      "cvar_npv": 36136569.11883846,
+      "wct_exceed_prob": 0.0,
+      "mean_max_fwct_early": 0.7904086134291315,
+      "cvar_max_fwct_early": 0.8385471813332006,
+      "worst_fwct_early": 0.8439279871911357,
+      "mean_cum_oil_m3": 436156.88569692516,
+      "mean_cum_water_prod_m3": 185454.83194335323,
+      "max_inj_bhp_bar": 420.0
+    },
+    "robust_adjoint_mean_cvar": {
+      "mean_npv": 43176796.74698704,
+      "std_npv": 1117968.3648133068,
+      "p10_npv": 41718696.238065355,
+      "p50_npv": 43230414.00986891,
+      "p90_npv": 43971296.3749064,
+      "cvar_npv": 41477538.83782401,
+      "wct_exceed_prob": 0.05,
+      "mean_max_fwct_early": 0.8030031913544701,
+      "cvar_max_fwct_early": 0.8455205481599495,
+      "worst_fwct_early": 0.8513867448796023,
+      "mean_cum_oil_m3": 446046.96531929285,
+      "mean_cum_water_prod_m3": 227662.76462973058,
+      "max_inj_bhp_bar": 420.0
+    },
+    "robust_adjoint_cvar": {
+      "mean_npv": 43130236.96737669,
+      "std_npv": 956228.6184853083,
+      "p10_npv": 42141039.992463574,
+      "p50_npv": 43161123.36250244,
+      "p90_npv": 43757744.879779756,
+      "cvar_npv": 41824068.47270591,
+      "wct_exceed_prob": 0.0,
+      "mean_max_fwct_early": 0.7792393603206039,
+      "cvar_max_fwct_early": 0.8353319704377171,
+      "worst_fwct_early": 0.839534406930356,
+      "mean_cum_oil_m3": 449705.9968851458,
+      "mean_cum_water_prod_m3": 247979.59943041374,
+      "max_inj_bhp_bar": 420.0
+    },
+    "robust_enopt": {
+      "mean_npv": 42280346.790267125,
+      "std_npv": 1215498.5986296937,
+      "p10_npv": 40797654.96463325,
+      "p50_npv": 42451246.91040766,
+      "p90_npv": 43364700.73402172,
+      "cvar_npv": 40349313.79307045,
+      "wct_exceed_prob": 0.0,
+      "mean_max_fwct_early": 0.7405155303850801,
+      "cvar_max_fwct_early": 0.8149375536646308,
+      "worst_fwct_early": 0.818878216102428,
+      "mean_cum_oil_m3": 451452.913555869,
+      "mean_cum_water_prod_m3": 278161.00699209207,
+      "max_inj_bhp_bar": 420.0
+    }
+  },
+  "heldout_summary": {
+    "uniform_base": {
+      "mean_npv": 25029182.41187293,
+      "std_npv": 2465460.3103759633,
+      "p10_npv": 22095831.081996527,
+      "p50_npv": 25022021.827351063,
+      "p90_npv": 28413958.3464643,
+      "cvar_npv": 21135315.597583033,
+      "wct_exceed_prob": 1.0,
+      "mean_max_fwct_early": 0.9249168797668144,
+      "cvar_max_fwct_early": 0.9422970809856512,
+      "worst_fwct_early": 0.9468477286100502,
+      "mean_cum_oil_m3": 505984.21196086257,
+      "mean_cum_water_prod_m3": 1774308.8729726616,
+      "max_inj_bhp_bar": 420.0
+    },
+    "det_nominal": {
+      "mean_npv": 43012621.02814627,
+      "std_npv": 2388956.232055854,
+      "p10_npv": 39443779.06216828,
+      "p50_npv": 43553767.46049707,
+      "p90_npv": 45792820.90540707,
+      "cvar_npv": 38621296.27924054,
+      "wct_exceed_prob": 0.0625,
+      "mean_max_fwct_early": 0.7892336360528933,
+      "cvar_max_fwct_early": 0.8473447164357586,
+      "worst_fwct_early": 0.8624746209216811,
+      "mean_cum_oil_m3": 437969.3828935962,
+      "mean_cum_water_prod_m3": 187340.96271385747,
+      "max_inj_bhp_bar": 420.0
+    },
+    "robust_adjoint_mean_cvar": {
+      "mean_npv": 43452858.26765978,
+      "std_npv": 1410231.4543634697,
+      "p10_npv": 41862771.7877626,
+      "p50_npv": 43692110.09613471,
+      "p90_npv": 45115306.31342219,
+      "cvar_npv": 41144589.582757175,
+      "wct_exceed_prob": 0.05,
+      "mean_max_fwct_early": 0.7951253155361865,
+      "cvar_max_fwct_early": 0.8476752619447427,
+      "worst_fwct_early": 0.8736975416402126,
+      "mean_cum_oil_m3": 448573.7614619107,
+      "mean_cum_water_prod_m3": 225756.79254725968,
+      "max_inj_bhp_bar": 420.0
+    },
+    "robust_adjoint_cvar": {
+      "mean_npv": 43306957.59299193,
+      "std_npv": 1503369.939694208,
+      "p10_npv": 41637195.57160401,
+      "p50_npv": 43428953.99388383,
+      "p90_npv": 45188188.51179881,
+      "cvar_npv": 40921654.85631454,
+      "wct_exceed_prob": 0.0,
+      "mean_max_fwct_early": 0.7805516002684072,
+      "cvar_max_fwct_early": 0.8356524232544842,
+      "worst_fwct_early": 0.8469844830959138,
+      "mean_cum_oil_m3": 451346.75508392835,
+      "mean_cum_water_prod_m3": 247017.09627383828,
+      "max_inj_bhp_bar": 420.0
+    },
+    "robust_enopt": {
+      "mean_npv": 42482373.66959486,
+      "std_npv": 1435619.8823288747,
+      "p10_npv": 40775399.259921946,
+      "p50_npv": 42562801.59325979,
+      "p90_npv": 44229954.38514804,
+      "cvar_npv": 40102800.91629414,
+      "wct_exceed_prob": 0.0,
+      "mean_max_fwct_early": 0.735687996604556,
+      "cvar_max_fwct_early": 0.8071858442570754,
+      "worst_fwct_early": 0.8179350980520588,
+      "mean_cum_oil_m3": 453712.8593528559,
+      "mean_cum_water_prod_m3": 278417.5324902097,
+      "max_inj_bhp_bar": 420.0
+    }
+  },
+  "representative_3d_realizations": {
+    "Nominal": {
+      "index": -1,
+      "realization_id": "Nominal",
+      "perm_inc_path": null,
+      "det_npv_disc_usd": 43726680.88090962
+    },
+    "P10": {
+      "index": 70,
+      "realization_id": "PERM71_ECL",
+      "perm_inc_path": "D:\\mrst\\MRST-2026a\\core\\examples\\data\\Egg\\Permeability_Realizations\\PERM71_ECL.INC",
+      "det_npv_disc_usd": 39187816.2483122,
+      "target_quantile": 0.1
+    },
+    "P50": {
+      "index": 99,
+      "realization_id": "PERM100_ECL",
+      "perm_inc_path": "D:\\mrst\\MRST-2026a\\core\\examples\\data\\Egg\\Permeability_Realizations\\PERM100_ECL.INC",
+      "det_npv_disc_usd": 43564702.142760456,
+      "target_quantile": 0.5
+    },
+    "P90": {
+      "index": 39,
+      "realization_id": "PERM40_ECL",
+      "perm_inc_path": "D:\\mrst\\MRST-2026a\\core\\examples\\data\\Egg\\Permeability_Realizations\\PERM40_ECL.INC",
+      "det_npv_disc_usd": 45780643.8144384,
+      "target_quantile": 0.9
+    }
+  },
+  "validation_3d": {
+    "Nominal__det_nominal": {
+      "quantile_label": "Nominal",
+      "realization_id": "Nominal",
+      "policy": "det_nominal",
+      "npv_disc_usd": 40884373.99996114,
+      "npv_undisc_usd": 45003236.697135344,
+      "cum_oil_m3": 419670.34814163257,
+      "cum_water_prod_m3": 213687.86521621942,
+      "max_fwct_early": 0.735239528744292,
+      "fwct_end": 0.6869542697197115,
+      "max_inj_bhp_bar": 420.0,
+      "t_3d_s": 847.1562013626099
+    },
+    "Nominal__robust_adjoint_cvar": {
+      "quantile_label": "Nominal",
+      "realization_id": "Nominal",
+      "policy": "robust_adjoint_cvar",
+      "npv_disc_usd": 38597951.24159898,
+      "npv_undisc_usd": 42240885.7441929,
+      "cum_oil_m3": 412416.6037274479,
+      "cum_water_prod_m3": 289970.00673118024,
+      "max_fwct_early": 0.804890244608883,
+      "fwct_end": 0.790992978949784,
+      "max_inj_bhp_bar": 420.0,
+      "t_3d_s": 1150.5792450904846
+    },
+    "Nominal__robust_enopt": {
+      "quantile_label": "Nominal",
+      "realization_id": "Nominal",
+      "policy": "robust_enopt",
+      "npv_disc_usd": 37923841.931031995,
+      "npv_undisc_usd": 42985128.042098634,
+      "cum_oil_m3": 422760.8541996252,
+      "cum_water_prod_m3": 309852.5535979971,
+      "max_fwct_early": 0.7082305526146989,
+      "fwct_end": 0.8605391883989051,
+      "max_inj_bhp_bar": 420.0,
+      "t_3d_s": 1259.9831275939941
+    },
+    "PERM71_ECL__det_nominal": {
+      "quantile_label": "P10",
+      "realization_id": "PERM71_ECL",
+      "policy": "det_nominal",
+      "npv_disc_usd": 34675044.27110275,
+      "npv_undisc_usd": 38749518.46732608,
+      "cum_oil_m3": 376586.1277305617,
+      "cum_water_prod_m3": 256814.88240736676,
+      "max_fwct_early": 0.6653154621122509,
+      "fwct_end": 0.5612172554443005,
+      "max_inj_bhp_bar": 416.5137570375073,
+      "t_3d_s": 1107.4608223438263
+    },
+    "PERM71_ECL__robust_adjoint_cvar": {
+      "quantile_label": "P10",
+      "realization_id": "PERM71_ECL",
+      "policy": "robust_adjoint_cvar",
+      "npv_disc_usd": 38362886.02422445,
+      "npv_undisc_usd": 42076900.06585638,
+      "cum_oil_m3": 411337.8495132102,
+      "cum_water_prod_m3": 291072.2650981689,
+      "max_fwct_early": 0.7898800419862445,
+      "fwct_end": 0.7878864631552697,
+      "max_inj_bhp_bar": 412.86573403293386,
+      "t_3d_s": 1160.3861932754517
+    },
+    "PERM71_ECL__robust_enopt": {
+      "quantile_label": "P10",
+      "realization_id": "PERM71_ECL",
+      "policy": "robust_enopt",
+      "npv_disc_usd": 36413149.17514691,
+      "npv_undisc_usd": 41213439.75198241,
+      "cum_oil_m3": 410544.7981110477,
+      "cum_water_prod_m3": 322083.49843143416,
+      "max_fwct_early": 0.7739263557609878,
+      "fwct_end": 0.8233592118687205,
+      "max_inj_bhp_bar": 411.57677527496475,
+      "t_3d_s": 1222.8214223384857
+    },
+    "PERM100_ECL__det_nominal": {
+      "quantile_label": "P50",
+      "realization_id": "PERM100_ECL",
+      "policy": "det_nominal",
+      "npv_disc_usd": 38900947.199998334,
+      "npv_undisc_usd": 42813398.34366898,
+      "cum_oil_m3": 404594.7185811329,
+      "cum_water_prod_m3": 228781.53156617464,
+      "max_fwct_early": 0.7543379818590213,
+      "fwct_end": 0.7078130285778109,
+      "max_inj_bhp_bar": 420.0,
+      "t_3d_s": 1093.4694421291351
+    },
+    "PERM100_ECL__robust_adjoint_cvar": {
+      "quantile_label": "P50",
+      "realization_id": "PERM100_ECL",
+      "policy": "robust_adjoint_cvar",
+      "npv_disc_usd": 40191383.765194826,
+      "npv_undisc_usd": 44322336.682121485,
+      "cum_oil_m3": 426774.3533630639,
+      "cum_water_prod_m3": 275634.6956199095,
+      "max_fwct_early": 0.732145374711965,
+      "fwct_end": 0.8153257888656693,
+      "max_inj_bhp_bar": 417.36032739810094,
+      "t_3d_s": 1205.710650920868
+    },
+    "PERM100_ECL__robust_enopt": {
+      "quantile_label": "P50",
+      "realization_id": "PERM100_ECL",
+      "policy": "robust_enopt",
+      "npv_disc_usd": 38466010.82487247,
+      "npv_undisc_usd": 43108071.0602348,
+      "cum_oil_m3": 423609.36059004697,
+      "cum_water_prod_m3": 309005.5766219786,
+      "max_fwct_early": 0.7638769696487477,
+      "fwct_end": 0.8623826838437847,
+      "max_inj_bhp_bar": 415.4309806596133,
+      "t_3d_s": 1273.5967364311218
+    },
+    "PERM40_ECL__det_nominal": {
+      "quantile_label": "P90",
+      "realization_id": "PERM40_ECL",
+      "policy": "det_nominal",
+      "npv_disc_usd": 40533141.55018253,
+      "npv_undisc_usd": 44654496.455794364,
+      "cum_oil_m3": 417222.29006519757,
+      "cum_water_prod_m3": 216157.297809198,
+      "max_fwct_early": 0.7900244663607049,
+      "fwct_end": 0.7246331503722877,
+      "max_inj_bhp_bar": 420.0,
+      "t_3d_s": 9031.86872792244
+    },
+    "PERM40_ECL__robust_adjoint_cvar": {
+      "quantile_label": "P90",
+      "realization_id": "PERM40_ECL",
+      "policy": "robust_adjoint_cvar",
+      "npv_disc_usd": 38643715.76364979,
+      "npv_undisc_usd": 42421072.093550734,
+      "cum_oil_m3": 413669.1964522062,
+      "cum_water_prod_m3": 288740.46793419425,
+      "max_fwct_early": 0.8103862820382696,
+      "fwct_end": 0.7978040167327481,
+      "max_inj_bhp_bar": 415.5481611441186,
+      "t_3d_s": 1173.3217616081238
+    },
+    "PERM40_ECL__robust_enopt": {
+      "quantile_label": "P90",
+      "realization_id": "PERM40_ECL",
+      "policy": "robust_enopt",
+      "npv_disc_usd": 36645960.05645207,
+      "npv_undisc_usd": 41845623.04876023,
+      "cum_oil_m3": 414903.6777252587,
+      "cum_water_prod_m3": 317716.2243547112,
+      "max_fwct_early": 0.7045302867469451,
+      "fwct_end": 0.8521140270830488,
+      "max_inj_bhp_bar": 414.7213568031937,
+      "t_3d_s": 1214.7402408123016
+    }
+  },
+  "core_solver_verification": {
+    "all_match": true,
+    "files": {
+      "pymrst/ad/adi.py": {
+        "expected": "B35FC5EA4B82B335AD60D37DD1CD3F6081284B01EBFC6FDECB39087B3918CA2C",
+        "actual": "B35FC5EA4B82B335AD60D37DD1CD3F6081284B01EBFC6FDECB39087B3918CA2C",
+        "match": true
+      },
+      "pymrst/ad/adjoint.py": {
+        "expected": "E93D5A88948F793D5FE81FAE79CB0159C6AB556D01A92688340250C1728BA127",
+        "actual": "E93D5A88948F793D5FE81FAE79CB0159C6AB556D01A92688340250C1728BA127",
+        "match": true
+      },
+      "pymrst/ad/fluid.py": {
+        "expected": "BC09012BAAC91D411A8CDB99AA3527765043B801FC6CB77A8D6D1694CF1FE73E",
+        "actual": "BC09012BAAC91D411A8CDB99AA3527765043B801FC6CB77A8D6D1694CF1FE73E",
+        "match": true
+      },
+      "pymrst/ad/oilwater.py": {
+        "expected": "28F0BFDF0ECEAC84F9FF6702BBE5CA897965464BA57B0191C6987626728F37EB",
+        "actual": "28F0BFDF0ECEAC84F9FF6702BBE5CA897965464BA57B0191C6987626728F37EB",
+        "match": true
+      },
+      "pymrst/ad/operators.py": {
+        "expected": "AC4ACC2938BDB8A16331B8D8FFCCA42CE5162387587FB03ADF6801B01AC67D34",
+        "actual": "AC4ACC2938BDB8A16331B8D8FFCCA42CE5162387587FB03ADF6801B01AC67D34",
+        "match": true
+      },
+      "pymrst/ad/solver.py": {
+        "expected": "1FD0057FC25FFD200C411DF6160A5E8A73F2ECE92304B5A3534ED004FA95E563",
+        "actual": "1FD0057FC25FFD200C411DF6160A5E8A73F2ECE92304B5A3534ED004FA95E563",
+        "match": true
+      },
+      "pymrst/ad/__init__.py": {
+        "expected": "F1F9880C75E85A56372265C9C97AC8725BA18A6BEA0F63AB142B349EFD072FD0",
+        "actual": "F1F9880C75E85A56372265C9C97AC8725BA18A6BEA0F63AB142B349EFD072FD0",
+        "match": true
+      },
+      "pymrst/network/gpsnet.py": {
+        "expected": "9AF54E5A212F96970A10D58A228F89784444416400574B410F8DF7764618D76C",
+        "actual": "9AF54E5A212F96970A10D58A228F89784444416400574B410F8DF7764618D76C",
+        "match": true
+      },
+      "pymrst/network/network.py": {
+        "expected": "30F5EE279375B2EC7687C02E15079754ACD2361C8783C1744E253DEB3FA6DD23",
+        "actual": "30F5EE279375B2EC7687C02E15079754ACD2361C8783C1744E253DEB3FA6DD23",
+        "match": true
+      },
+      "pymrst/network/__init__.py": {
+        "expected": "17386035DD30FBDE366BCB4BD4F611C65B88298B1182EB5F81DFEF1032EE8EB1",
+        "actual": "17386035DD30FBDE366BCB4BD4F611C65B88298B1182EB5F81DFEF1032EE8EB1",
+        "match": true
+      }
+    }
+  },
+  "plots": [
+    "01_heldout_npv_cdf_and_boxplot.png",
+    "02_tail_risk_cvar_vs_mean.png",
+    "03_early_wct_risk_envelopes.png",
+    "04_robust_opt_convergence.png",
+    "05_policy_schedule_comparison.png",
+    "06_3d_p10_p50_p90_validation.png"
+  ]
+}

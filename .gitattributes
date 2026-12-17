@@ -1,0 +1,12 @@
+# Preserve exact raw bytes (prevent CRLF/LF conversion) for the 25 SHA-256
+# protected files verified by pymrst/web/safety.py across Windows/Linux/macOS.
+pymrst/ad/** -text
+pymrst/network/** -text
+reports/egg_gpsnet_123/** -text
+
+# Explicit binary formats
+*.png binary
+*.npz binary
+*.npy binary
+*.mat binary
+*.pkl binary

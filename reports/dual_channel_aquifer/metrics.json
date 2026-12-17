@@ -1,0 +1,215 @@
+{
+  "meta": {
+    "n_steps": 40,
+    "total_days": 1400.0,
+    "well_names": [
+      "INJ1",
+      "INJ2",
+      "PROD1",
+      "PROD2"
+    ],
+    "inj_names": [
+      "INJ1",
+      "INJ2"
+    ],
+    "prod_names": [
+      "PROD1",
+      "PROD2"
+    ],
+    "total_benchmark_s": 43.89619731903076
+  },
+  "truth": {
+    "grid": [
+      20,
+      10,
+      2
+    ],
+    "n_cells": 400,
+    "n_steps": 40,
+    "total_days": 1400.0,
+    "failure": false,
+    "t_fwd_s": 2.1208436489105225,
+    "mass_balance": {
+      "water_rel_err": 4.121216396913743e-15,
+      "oil_rel_err": 8.621166278775002e-14
+    },
+    "pv_aq_true_m3": 16200000.0,
+    "v_aq_true_m3": 54155.75853257258,
+    "aq_mass_balance_err": 7.967712547354124e-14,
+    "total_prod_water_m3": 161315.48619868257,
+    "total_prod_oil_m3": 154932.947071542,
+    "total_inj_water_m3": 263219.38673050137,
+    "aquifer_share_of_prod_water_true": 0.3357133267780143
+  },
+  "models": {
+    "single_channel_no_aquifer": {
+      "n_edges": 4,
+      "n_cells": 28,
+      "n_dead_end_cells": 0,
+      "n_params": 12,
+      "n_evals": 72,
+      "n_iters": 60,
+      "elapsed_s": 19.762557983398438,
+      "failure": false,
+      "success": true,
+      "data_misfit_init": 0.4452473096685823,
+      "data_misfit_opt": 0.15781028694173707,
+      "misfit_recompute_diff": 0.0,
+      "mass_balance": {
+        "water_rel_err": 3.765455952308663e-12,
+        "oil_rel_err": 1.3707572244819884e-12
+      }
+    },
+    "dual_channel_with_aquifer": {
+      "n_edges": 8,
+      "n_cells": 53,
+      "n_dead_end_cells": 0,
+      "n_aquifer_cells": 1,
+      "n_aquifer_faces": 2,
+      "n_params": 23,
+      "n_evals": 73,
+      "n_iters": 60,
+      "elapsed_s": 20.3813419342041,
+      "failure": false,
+      "success": true,
+      "data_misfit_init": 0.25155149765394486,
+      "data_misfit_opt": 0.03360851017317859,
+      "misfit_recompute_diff": 0.0,
+      "mass_balance": {
+        "water_rel_err": 5.639053139942378e-14,
+        "oil_rel_err": 8.632757552963786e-13
+      }
+    }
+  },
+  "accuracy": {
+    "single_channel_no_aquifer": {
+      "FOPR": {
+        "rmse": 83.0971764941715,
+        "rmse_tw": 83.0971764941715,
+        "mae": 20.829831891129352
+      },
+      "FWPR": {
+        "rmse": 72.87237050624154,
+        "rmse_tw": 72.87237050624154,
+        "mae": 22.713951513599227
+      },
+      "FWCT": {
+        "rmse": 0.09286016576273892,
+        "rmse_tw": 0.09286016576273892,
+        "mae": 0.04972893086099515
+      },
+      "mean_prod_bhp": {
+        "rmse": 0.0,
+        "rmse_tw": 0.0,
+        "mae": 0.0
+      }
+    },
+    "dual_channel_with_aquifer": {
+      "FOPR": {
+        "rmse": 39.173279620868065,
+        "rmse_tw": 39.17327962086807,
+        "mae": 17.101083608256943
+      },
+      "FWPR": {
+        "rmse": 10.360336381428715,
+        "rmse_tw": 10.360336381428715,
+        "mae": 8.526106324475801
+      },
+      "FWCT": {
+        "rmse": 0.051675837128866586,
+        "rmse_tw": 0.051675837128866586,
+        "mae": 0.04653693118216072
+      },
+      "mean_prod_bhp": {
+        "rmse": 0.0,
+        "rmse_tw": 0.0,
+        "mae": 0.0
+      }
+    }
+  },
+  "comparison": {
+    "misfit_reduction_vs_single_pct": 78.70321965412387,
+    "dual_beats_single_misfit": true,
+    "dual_beats_single_fopr_rmse": true,
+    "dual_beats_single_fwpr_rmse": true,
+    "dual_beats_single_fwct_rmse": true
+  },
+  "aquifer_recovery": {
+    "pv_aq_est_m3": 15922580.87583077,
+    "T_aq_est": [
+      3.3951364626823073e-12,
+      3.153801711087686e-12
+    ],
+    "v_aq_true_m3": 54155.75853257258,
+    "v_aq_est_m3": 47333.8664345156,
+    "v_aq_est_to_true_ratio": 0.8740320090992008,
+    "aquifer_share_of_prod_water_true": 0.3357133267780143,
+    "aquifer_share_of_prod_water_est": 0.27207668344986585,
+    "aquifer_summary": {
+      "has_aquifer": true,
+      "total_aquifer_water_m3": 47333.8664345156,
+      "total_aquifer_liquid_m3": 46585.35888961857,
+      "per_producer_aquifer_m3": {
+        "PROD1": 23795.721566051037,
+        "PROD2": 23538.14486846456
+      },
+      "per_producer_aquifer_water_m3": {
+        "PROD1": 23795.721566051037,
+        "PROD2": 23538.14486846456
+      },
+      "per_producer_aquifer_liquid_m3": {
+        "PROD1": 23418.50903441269,
+        "PROD2": 23166.849855205877
+      },
+      "aquifer_share_of_total_prod_water": 0.27207668344986585,
+      "aquifer_share_of_total_prod_liquid": 0.14766953081644937,
+      "aquifer_mass_balance_err": 1.4807281078903505e-14
+    }
+  },
+  "split_factors": {
+    "conservation_checks": {
+      "max_inj_row_sum_err": 2.220446049250313e-16,
+      "max_prod_row_sum_err": 2.220446049250313e-16,
+      "per_regime_max_inj_row_sum_err": {
+        "static_trans": 1.1102230246251565e-16,
+        "stage_1": 0.0,
+        "stage_2": 0.0,
+        "stage_3": 2.220446049250313e-16,
+        "full_cycle": 1.1102230246251565e-16
+      },
+      "per_regime_max_prod_row_sum_err": {
+        "static_trans": 2.220446049250313e-16,
+        "stage_1": 0.0,
+        "stage_2": 2.220446049250313e-16,
+        "stage_3": 1.1102230246251565e-16,
+        "full_cycle": 0.0
+      },
+      "well_node_water_residuals": {
+        "INJ1": 1.305577367114798e-08,
+        "INJ2": 3.2515503595017696e-09,
+        "PROD1": 5.434404017650251e-09,
+        "PROD2": 1.8973142087272127e-08
+      },
+      "well_node_oil_residuals": {
+        "INJ1": 1.8290507058495902e-07,
+        "INJ2": 6.792629554791682e-08,
+        "PROD1": 2.3894943132253887e-09,
+        "PROD2": 6.676969282827819e-09
+      },
+      "max_well_node_water_residual": 1.8973142087272127e-08,
+      "max_well_node_oil_residual": 1.8290507058495902e-07,
+      "aquifer_mass_balance_err": 1.4807281078903505e-14
+    },
+    "csv_files": {
+      "split_factors_long": "split_factors_long.csv",
+      "inj_to_prod_allocation": "inj_to_prod_allocation.csv",
+      "prod_from_source_share": "prod_from_source_share.csv",
+      "channel_split_summary": "channel_split_summary.csv"
+    }
+  },
+  "plots": [
+    "dual_aquifer_curves_comparison.png",
+    "dual_aquifer_topology.png",
+    "dual_aquifer_split_heatmap.png"
+  ]
+}
