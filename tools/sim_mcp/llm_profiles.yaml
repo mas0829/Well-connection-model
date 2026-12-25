@@ -1,0 +1,45 @@
+default_profile: deepseek_api
+
+profiles:
+  deepseek_api:
+    provider: openai_compatible
+    base_url: "https://api.deepseek.com/v1"
+    api_key_env: "DEEPSEEK_API_KEY"
+    timeout_sec: 120
+    models:
+      planner: "deepseek-reasoner"
+      tool_caller: "deepseek-chat"
+      reporter: "deepseek-chat"
+
+  intranet_ollama:
+    provider: openai_compatible
+    base_url: "http://127.0.0.1:11434/v1"
+    api_key_env: "OLLAMA_API_KEY"
+    dummy_api_key: "ollama"
+    timeout_sec: 180
+    models:
+      planner: "qwen2.5:32b"
+      tool_caller: "qwen2.5:32b"
+      reporter: "qwen2.5:32b"
+
+  intranet_vllm:
+    provider: openai_compatible
+    base_url: "http://127.0.0.1:8000/v1"
+    api_key_env: "VLLM_API_KEY"
+    dummy_api_key: "token-intranet"
+    timeout_sec: 180
+    models:
+      planner: "DeepSeek-R1-Distill-Qwen-32B"
+      tool_caller: "DeepSeek-V3-Intranet"
+      reporter: "DeepSeek-V3-Intranet"
+
+  custom_openai:
+    provider: openai_compatible
+    base_url_env: "OPENAI_BASE_URL"
+    base_url: "https://api.openai.com/v1"
+    api_key_env: "OPENAI_API_KEY"
+    timeout_sec: 120
+    models:
+      planner: "gpt-4o"
+      tool_caller: "gpt-4o-mini"
+      reporter: "gpt-4o"
