@@ -38,3 +38,27 @@ tmp/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Reservoir simulation binaries & runtime outputs (tools/)
+!tools/.env.example
+tools/intersect_parser/outputs/
+tools/sim_mcp/traces/
+tools/sim_mcp/runtime/
+tools/sector_builder/runs/
+tools/sim_optimizer/runs/
+tools/sim_optimizer/jobs/
+*.EGRID
+*.UNRST
+*.UNSMRY
+*.SMSPEC
+*.INIT
+*.gsg
+*.h5
+*.ALLOC
+*.UNALN
+*.PRT
+*.DBG
+*.ESM
+*.ESMRY
+*.RSM
+*.npz
