@@ -3,6 +3,7 @@ default_profile: deepseek_api
 profiles:
   deepseek_api:
     provider: openai_compatible
+    base_url_env: "DEEPSEEK_BASE_URL"
     base_url: "https://api.deepseek.com/v1"
     api_key_env: "DEEPSEEK_API_KEY"
     timeout_sec: 120
@@ -13,14 +14,15 @@ profiles:
 
   intranet_ollama:
     provider: openai_compatible
+    base_url_env: "OLLAMA_BASE_URL"
     base_url: "http://127.0.0.1:11434/v1"
     api_key_env: "OLLAMA_API_KEY"
     dummy_api_key: "ollama"
     timeout_sec: 180
     models:
-      planner: "qwen2.5:32b"
-      tool_caller: "qwen2.5:32b"
-      reporter: "qwen2.5:32b"
+      planner: "qwen3:8b"
+      tool_caller: "qwen3:8b"
+      reporter: "qwen3:8b"
 
   intranet_vllm:
     provider: openai_compatible

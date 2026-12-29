@@ -56,7 +56,7 @@ def _format_ecl_date(d: dt.date) -> str:
     return "{} {} {}".format(d.day, _MONTH_NAMES[d.month - 1], d.year)
 
 
-def _parse_shuaiba_corey_params(ixf_path: Optional[Path]) -> Dict[str, float]:
+def _parse_demo_corey_params(ixf_path: Optional[Path]) -> Dict[str, float]:
     """Read Corey water/oil exponents & endpoints from BC_IX_Corey_Drainage*.ixf if present."""
     params = {
         "swc": 0.15,
@@ -382,7 +382,7 @@ def _map_wells_to_coarse_grid(
 def export_pymrst_connectivity(
     case_dir: Union[str, Path],
     out_dir: Union[str, Path],
-    sector_name: str = "shuaiba_sector1",
+    sector_name: str = "demo_sector1",
     stem: str = "DEMO_CASE_OPT1",
     unaln_csv_cache: Optional[Union[str, Path]] = None,
     topo_date: str = "2026-01-03",
@@ -538,7 +538,7 @@ def export_pymrst_connectivity(
     perm_mean_md = float(np.clip(np.percentile(perm_vals, 85) if perm_vals else 500.0, 100.0, 5000.0))
     depth_mean_ft = float(np.mean(list(depth_by_well.values()))) if depth_by_well else 8000.0
     p0_psi = float(np.mean(p0_vals)) if p0_vals else float(edges_df["pressure_psia"].mean())
-    corey = _parse_shuaiba_corey_params(cdir / "DEMO_COREY_DRAINAGE.ixf")
+    corey = _parse_demo_corey_params(cdir / "DEMO_COREY_DRAINAGE.ixf")
     sw0_raw = float(np.mean(sw0_vals)) if sw0_vals else 0.25
     sw0_frac = float(np.clip(sw0_raw, corey["swc"] + 0.03, 1.0 - corey["sorw"] - 0.08))
 
@@ -852,7 +852,7 @@ def parse_args() -> argparse.Namespace:
         default=str(Path(__file__).resolve().parent / "outputs" / "gpsnet_sector"),
         help="Output asset pack directory",
     )
-    parser.add_argument("--sector-name", default="shuaiba_w12171ti_sector", help="Sector identifier")
+    parser.add_argument("--sector-name", default="demo_sector_case", help="Sector identifier")
     parser.add_argument(
         "--stem",
         default="DEMO_CASE_OPT1",

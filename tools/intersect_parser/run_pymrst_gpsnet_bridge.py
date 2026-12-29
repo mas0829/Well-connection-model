@@ -103,7 +103,7 @@ def _read_csv_utf8(path: Path) -> pd.DataFrame:
 
 def run_bridge(
     sector_dir: Union[str, Path],
-    sector_name: str = "shuaiba_w12171ti_sector",
+    sector_name: str = "demo_sector_case",
     pymrst_root: Union[str, Path] = DEFAULT_PYMRST_ROOT,
     n_interior: int = 5,
     n_channels: int = 1,
@@ -542,7 +542,7 @@ def parse_args() -> argparse.Namespace:
         default=str(Path(__file__).resolve().parent / "outputs" / "gpsnet_sector"),
         help="Directory containing exported <sector>.DATA, _obs.csv, _streamline_topology.json",
     )
-    parser.add_argument("--sector-name", default="shuaiba_w12171ti_sector", help="Sector name prefix")
+    parser.add_argument("--sector-name", default="demo_sector_case", help="Sector name prefix")
     parser.add_argument("--pymrst-root", default=str(DEFAULT_PYMRST_ROOT), help="Path to pymrst repo")
     parser.add_argument("--n-interior", type=int, default=5, help="Interior cells per GPSNet edge")
     parser.add_argument("--n-channels", type=int, default=1, help="Channels per edge (1 or 2)")

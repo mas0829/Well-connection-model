@@ -314,25 +314,122 @@ class PymrstGpsnetAdapter(BaseSolverAdapter):
 class JutulDarcyAdapter(BaseSolverAdapter):
     """Pluggable Tier-2B differentiable 3D adjoint solver interface (Julia/JutulDarcy.jl).
 
-    Interface is locked and ready; activates automatically once Julia + JutulDarcy.jl
-    is installed in WSL2 or Windows without changing any upstream optimizer code.
+    Runs real 3D black-oil forward simulation and exact adjoint sensitivities via
+    `jutul_runner.jl` inside WSL2 (`~/.juliaup/bin/julia --project=~/.julia_sim_env`).
     """
 
     name = "jutul_darcy"
     supports_adjoint = True
 
     def is_available(self) -> Tuple[bool, str]:
+        probe_sh = (
+            'export PATH="$HOME/.local/bin:$HOME/.juliaup/bin:$PATH"\n'
+            'J=$(command -v julia 2>/dev/null || true)\n'
+            'if [ -n "$J" ] && [ -f "$HOME/.julia_sim_env/Project.toml" ]; then\n'
+            '  echo "READY|$J|$($J --version)"\n'
+            'elif [ -n "$J" ]; then\n'
+            '  echo "JULIA_ONLY|$J|$($J --version)"\n'
+            'fi\n'
+        ).encode("utf-8")
         try:
             proc = subprocess.run(
-                ["wsl", "-e", "bash", "-lc", "which julia 2>/dev/null || true"],
-                stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=10,
+                ["wsl", "-d", "Ubuntu-24.04", "--", "bash", "-s"],
+                input=probe_sh,
+                stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=15,
             )
-            out = proc.stdout.decode("utf-8", errors="replace").strip()
-            if out:
-                return True, out
+            out = proc.stdout.decode("utf-8", errors="ignore").strip()
+            for ln in out.splitlines():
+                if ln.startswith("READY|"):
+                    parts = ln.split("|")
+                    return True, "{} ({})".format(parts[2] if len(parts) > 2 else "julia", parts[1])
+                if ln.startswith("JULIA_ONLY|"):
+                    return False, "Julia installed ({}) but ~/.julia_sim_env JutulDarcy project missing".format(ln)
         except Exception:
             pass
         return False, "Julia/JutulDarcy.jl not installed (OPM Flow WSL2 active by default)"
+
+    @staticmethod
+    def _prepare_jutul_compat_deck(data_path: Path, work_dir: Path) -> Path:
+        """Convert binary GDFILE (.EGRID) to ASCII GRDECL (COORD/ZCORN/ACTNUM) for GeoEnergyIO.jl."""
+        import os as _os
+        import re as _re
+        raw_txt = data_path.read_text(encoding="utf-8", errors="ignore")
+        if "GDFILE" not in raw_txt.upper():
+            return data_path
+
+        work_dir.mkdir(parents=True, exist_ok=True)
+        grdecl_p = work_dir / "GRID_ASCII.GRDECL"
+        # Place JUTUL_CASE.DATA next to original .DATA so nested 'include/...' inside WELLS_BASE.INC resolve identically
+        compat_data_p = data_path.parent / "JUTUL_CASE.DATA"
+        rel_grdecl = _os.path.relpath(str(grdecl_p.resolve()), str(data_path.parent.resolve())).replace("\\", "/")
+
+        # Locate referenced .EGRID path relative to data_path.parent
+        m_gd = _re.search(r"GDFILE\s+['\"]([^'\"]+)['\"]", raw_txt, flags=_re.IGNORECASE)
+        egrid_p = (data_path.parent / m_gd.group(1)).resolve() if m_gd else (data_path.parent / "include" / "GRID_SECTOR.EGRID").resolve()
+        if not egrid_p.is_file():
+            raise FileNotFoundError("GDFILE target .EGRID not found: {}".format(egrid_p))
+
+        if (not grdecl_p.is_file()) or (grdecl_p.stat().st_mtime < egrid_p.stat().st_mtime):
+            import ecl_common
+            import numpy as np
+            recs = {}
+            for kw, dtype, count, raw in ecl_common.iter_eclipse_records(egrid_p, wanted={"COORD", "ZCORN", "ACTNUM"}):
+                recs[kw] = np.asarray(ecl_common.decode_eclipse_array(dtype, count, raw))
+            with grdecl_p.open("w", encoding="utf-8", newline="\n") as f:
+                f.write("-- Auto-converted from {} for JutulDarcy/GeoEnergyIO\n".format(egrid_p.name))
+                for kw in ("COORD", "ZCORN"):
+                    arr = recs[kw].astype(np.float64)
+                    f.write("{}\n".format(kw))
+                    for i in range(0, len(arr), 6):
+                        f.write("  " + " ".join("{:.3f}".format(v) for v in arr[i : i + 6]) + "\n")
+                    f.write("/\n\n")
+                act = recs["ACTNUM"].astype(np.int64)
+                f.write("ACTNUM\n")
+                toks: List[str] = []
+                n = len(act)
+                idx = 0
+                while idx < n:
+                    v = int(act[idx])
+                    j = idx + 1
+                    while j < n and int(act[j]) == v:
+                        j += 1
+                    rl = j - idx
+                    toks.append("{}*{}".format(rl, v) if rl >= 3 else " ".join([str(v)] * rl))
+                    idx = j
+                for i in range(0, len(toks), 10):
+                    f.write("  " + " ".join(toks[i : i + 10]) + "\n")
+                f.write("/\n")
+
+        # Rewrite GDFILE -> INCLUDE '<rel_grdecl>' / and disable PROPS_ENDSCALE (KRO/KRW unsupported in GeoEnergyIO)
+        lines = raw_txt.splitlines()
+        out_lines: List[str] = []
+        skip_gd_arg = False
+        skip_endscale_arg = False
+        for ln in lines:
+            st = ln.strip().upper()
+            if st == "GDFILE":
+                out_lines.append("INCLUDE")
+                out_lines.append("  '{}' /".format(rel_grdecl))
+                skip_gd_arg = True
+                continue
+            if skip_gd_arg:
+                if ".EGRID" in st or "/" in st:
+                    skip_gd_arg = False
+                continue
+            if st == "ENDSCALE":
+                skip_endscale_arg = True
+                continue
+            if skip_endscale_arg:
+                if "/" in st:
+                    skip_endscale_arg = False
+                continue
+            if "PROPS_ENDSCALE.INC" in st:
+                if out_lines and out_lines[-1].strip().upper() == "INCLUDE":
+                    out_lines.pop()
+                continue
+            out_lines.append(ln)
+        compat_data_p.write_text("\n".join(out_lines) + "\n", encoding="utf-8", newline="\n")
+        return compat_data_p
 
     def run_sync(self, case_path: Union[str, Path], config: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         ok, info = self.is_available()
@@ -344,12 +441,74 @@ class JutulDarcyAdapter(BaseSolverAdapter):
                 "detail": info,
                 "install_hint": "Install Julia in WSL2 + Pkg.add(\"JutulDarcy\") to enable 3D adjoint gradients on the exact same .DATA deck.",
             }
-        return {"status": "READY", "adapter": self.name, "julia_path": info}
+        cfg = config or {}
+        mode = str(cfg.get("mode", "adjoint")).strip().lower()
+        water_weight = float(cfg.get("water_weight", 0.25))
+        max_steps = int(cfg.get("max_steps", 0))
+        timeout_sec = int(cfg.get("timeout_sec", 600))
+        out_json = cfg.get("out_json")
+
+        import opm_adapter as oa
+        dp = Path(case_path).resolve()
+        if not dp.is_file():
+            return {
+                "status": "READY",
+                "adapter": self.name,
+                "supports_adjoint": True,
+                "julia_info": info,
+                "note": "JutulDarcy.jl ready; target .DATA file does not exist: {}".format(case_path),
+            }
+        runner_jl = (OPT_DIR / "jutul_runner.jl").resolve()
+        if not runner_jl.is_file():
+            raise FileNotFoundError("Missing jutul_runner.jl at {}".format(runner_jl))
+        if out_json is None:
+            out_json = dp.parent / "jutul_out" / "jutul_result.json"
+        out_p = Path(out_json).resolve()
+        out_p.parent.mkdir(parents=True, exist_ok=True)
+        # Prepare GeoEnergyIO-compatible deck (ASCII GRDECL instead of binary GDFILE)
+        compat_dp = self._prepare_jutul_compat_deck(dp, out_p.parent)
+
+        wsl_runner = oa.win_to_wsl_path(runner_jl)
+        wsl_data = oa.win_to_wsl_path(compat_dp)
+        wsl_out = oa.win_to_wsl_path(out_p)
+        run_sh = (
+            'set -e\n'
+            'export PATH="$HOME/.local/bin:$HOME/.juliaup/bin:$PATH"\n'
+            'julia --project="$HOME/.julia_sim_env" "{runner}" '
+            '--data "{data}" --out-json "{out}" --mode "{mode}" '
+            '--water-weight "{ww}" --max-steps "{ms}"\n'
+        ).format(runner=wsl_runner, data=wsl_data, out=wsl_out, mode=mode, ww=water_weight, ms=max_steps).encode("utf-8")
+
+        proc = subprocess.run(
+            ["wsl", "-d", "Ubuntu-24.04", "--", "bash", "-s"],
+            input=run_sh,
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=timeout_sec,
+        )
+        if out_p.is_file():
+            res = json.loads(out_p.read_text(encoding="utf-8"))
+            res["adapter"] = self.name
+            res["julia_info"] = info
+            res["out_json"] = str(out_p)
+            return res
+        err_tail = proc.stderr.decode("utf-8", errors="ignore")[-800:]
+        out_tail = proc.stdout.decode("utf-8", errors="ignore")[-800:]
+        return {
+            "status": "FAILED",
+            "adapter": self.name,
+            "returncode": proc.returncode,
+            "error": err_tail or out_tail or "No output JSON produced by jutul_runner.jl",
+        }
 
     def compute_adjoint_grad(self, run_result: Dict[str, Any], objective: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        if isinstance(run_result, dict) and run_result.get("adjoint"):
+            return run_result["adjoint"]
         ok, info = self.is_available()
         if not ok:
             return {"status": "NOT_INSTALLED", "detail": info}
+        if isinstance(run_result, dict) and run_result.get("data_path"):
+            ww = float((objective or {}).get("water_weight", 0.25))
+            r = self.run_sync(run_result["data_path"], config={"mode": "adjoint", "water_weight": ww})
+            return r.get("adjoint") or r
         return {"status": "READY", "objective": objective}
 
 

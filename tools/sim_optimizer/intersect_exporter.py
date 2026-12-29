@@ -141,6 +141,15 @@ def _render_intersect_ixf_measure_snippet(
                     )
                 )
             lines.append("}\n")
+        elif mtype == "acidizing":
+            pi_mult = float(params.get("pi_multiplier", 1.80))
+            track = str(params.get("track") or "A1").upper()
+            lines.append('Well "{}" {{'.format(well))
+            lines.append("  # Matrix acidizing / near-wellbore stimulation (track={})".format(track))
+            lines.append("  PiMultiplier = {:.4f}".format(pi_mult))
+            if track == "B":
+                lines.append("  Status = OPEN")
+            lines.append("}\n")
         else:
             lines.append("# Measure type '{}' recorded for engineer review: {}\n".format(mtype, json.dumps(params, ensure_ascii=False)))
 

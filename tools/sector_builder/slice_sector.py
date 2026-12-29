@@ -52,6 +52,12 @@ from cards_and_props import (  # noqa: E402
     pvto_rs_at_pressure,
     render_props_pvt_relperm_inc,
 )
+from afi_resolver import (  # noqa: E402
+    ensure_grid_index_for_init,
+    load_or_build_well_catalog,
+    resolve_afi_assets,
+    resolve_roi_and_wells,
+)
 
 
 DEFAULT_CASE_DIR = Path(r"./data/demo_case")
@@ -479,6 +485,9 @@ def build_sector_demo_3d_sector(
     boundary_mode: str = "pseudo_bhp_wells",
     enable_endscale: bool = True,
     grid_index_path: Union[str, Path] = DEFAULT_GRID_INDEX,
+    source_overrides: Optional[Dict[str, Any]] = None,
+    box_override: Optional[Dict[str, int]] = None,
+    sector_name_prefix: str = "DEMO_SECTOR",
 ) -> Dict[str, Any]:
     """Build a complete OPM Flow / JutulDarcy 3D black-oil sector package from INTERSECT."""
     t0 = time.time()
@@ -501,22 +510,41 @@ def build_sector_demo_3d_sector(
         core_prds = [w for w in core_well_list if w not in core_injs]
     core_set = set(core_well_list)
 
-    # 2. Discover source files
-    hm_ixf = cdir / "DEMO_CASE_HM_IX.ixf"
-    gl_ixf = cdir / "DEMO_CASE_PRED_IX.ixf"
-    corey_drain_ixf = cdir / "DEMO_COREY_DRAINAGE.ixf"
-    corey_imb_ixf = cdir / "DEMO_COREY_IMBIBITION.ixf"
-    corey_ixf = corey_imb_ixf if corey_imb_ixf.is_file() else corey_drain_ixf
-    use_imbibition = corey_imb_ixf.is_file()
-    gsg_p = cdir / "DEMO_CASE_GRID.gsg"
-    init_p = cdir / "{}.INIT".format(stem)
-    if not init_p.is_file():
-        init_p = cdir / "{}.INIT".format(DEFAULT_BASE_STEM)
-    x0758_p = cdir / "{}.X0758".format(stem)
-    if not x0758_p.is_file():
-        x0758_p = cdir / "{}.X0758".format(DEFAULT_BASE_STEM)
-    smspec_p = cdir / "{}.SMSPEC".format(stem)
-    h5_p = cdir / "{}.h5".format(stem)
+    # 2. Discover source files (generic AFI overrides or default SECTOR_DEMO discovery)
+    ov = source_overrides or {}
+    if ov:
+        hm_ixf = Path(ov["pvt_ixf"])
+        corey_drain_ixf = Path(ov["corey_drain_ixf"]) if ov.get("corey_drain_ixf") else (cdir / "_missing_drain.ixf")
+        corey_imb_ixf = Path(ov["corey_imb_ixf"]) if ov.get("corey_imb_ixf") else (cdir / "_missing_imb.ixf")
+        corey_ixf = corey_imb_ixf if corey_imb_ixf.is_file() else corey_drain_ixf
+        use_imbibition = corey_imb_ixf.is_file()
+        gsg_p = Path(ov["gsg_path"])
+        init_p = Path(ov["init_path"])
+        x0758_p = Path(ov["restart_xfile"])
+        smspec_p = Path(ov["smspec_path"])
+        h5_p = Path(ov["h5_path"])
+        ixf_list = [Path(p) for p in (ov.get("conn_ixf_files") or []) if Path(p).is_file()]
+        if not ixf_list:
+            ixf_list = [hm_ixf]
+        x_stem_for_bnd = str(ov.get("x_stem") or stem)
+    else:
+        hm_ixf = cdir / "DEMO_CASE_HM_IX.ixf"
+        gl_ixf = cdir / "DEMO_CASE_PRED_IX.ixf"
+        corey_drain_ixf = cdir / "DEMO_COREY_DRAINAGE.ixf"
+        corey_imb_ixf = cdir / "DEMO_COREY_IMBIBITION.ixf"
+        corey_ixf = corey_imb_ixf if corey_imb_ixf.is_file() else corey_drain_ixf
+        use_imbibition = corey_imb_ixf.is_file()
+        gsg_p = cdir / "DEMO_CASE_GRID.gsg"
+        init_p = cdir / "{}.INIT".format(stem)
+        if not init_p.is_file():
+            init_p = cdir / "{}.INIT".format(DEFAULT_BASE_STEM)
+        x0758_p = cdir / "{}.X0758".format(stem)
+        if not x0758_p.is_file():
+            x0758_p = cdir / "{}.X0758".format(DEFAULT_BASE_STEM)
+        smspec_p = cdir / "{}.SMSPEC".format(stem)
+        h5_p = cdir / "{}.h5".format(stem)
+        ixf_list = [p for p in (hm_ixf, gl_ixf) if p.is_file()]
+        x_stem_for_bnd = stem
 
     for req_p in (hm_ixf, corey_ixf, gsg_p, init_p, x0758_p, smspec_p, h5_p):
         if not req_p.is_file():
@@ -529,7 +557,6 @@ def build_sector_demo_3d_sector(
         corey_map.update(parse_corey_drainage_ixf(corey_imb_ixf))
 
     # 4. Resolve all well connections in IXF and compute 3D bounding box of core wells
-    ixf_list = [p for p in (hm_ixf, gl_ixf) if p.is_file()]
     all_events = ewp.parse_ixf_events(ixf_list, target_wells=None)
     end_d_obj = dt.datetime.strptime(end_date_iso[:10], "%Y-%m-%d").date()
     conn_state, _ = ewp.resolve_ixf_connections_at_date(all_events, step_date=end_d_obj)
@@ -541,15 +568,23 @@ def build_sector_demo_3d_sector(
     gi = egi.load_grid_index(grid_index_path)
     nx, ny, nz = int(gi["nx"]), int(gi["ny"]), int(gi["nz"])
 
-    i_min = max(1, min(int(c["i"]) for c in core_conns) - pad_ij)
-    i_max = min(nx, max(int(c["i"]) for c in core_conns) + pad_ij)
-    j_min = max(1, min(int(c["j"]) for c in core_conns) - pad_ij)
-    j_max = min(ny, max(int(c["j"]) for c in core_conns) + pad_ij)
-    if k_range is not None:
-        k_min, k_max = max(1, int(k_range[0])), min(nz, int(k_range[1]))
+    if box_override is not None:
+        i_min = max(1, int(box_override["i_min"]))
+        i_max = min(nx, int(box_override["i_max"]))
+        j_min = max(1, int(box_override["j_min"]))
+        j_max = min(ny, int(box_override["j_max"]))
+        k_min = max(1, int(box_override["k_min"]))
+        k_max = min(nz, int(box_override["k_max"]))
     else:
-        k_min = max(1, min(int(c["k"]) for c in core_conns) - 3)
-        k_max = min(nz, max(int(c["k"]) for c in core_conns) + 5)
+        i_min = max(1, min(int(c["i"]) for c in core_conns) - pad_ij)
+        i_max = min(nx, max(int(c["i"]) for c in core_conns) + pad_ij)
+        j_min = max(1, min(int(c["j"]) for c in core_conns) - pad_ij)
+        j_max = min(ny, max(int(c["j"]) for c in core_conns) + pad_ij)
+        if k_range is not None:
+            k_min, k_max = max(1, int(k_range[0])), min(nz, int(k_range[1]))
+        else:
+            k_min = max(1, min(int(c["k"]) for c in core_conns) - 3)
+            k_max = min(nz, max(int(c["k"]) for c in core_conns) + 5)
 
     ci, cj, ck = int(coarsen_ijk[0]), int(coarsen_ijk[1]), int(coarsen_ijk[2])
     ni_f, nj_f, nk_f = i_max - i_min + 1, j_max - j_min + 1, k_max - k_min + 1
@@ -905,7 +940,7 @@ def build_sector_demo_3d_sector(
     if boundary_mode == "pseudo_bhp_wells":
         bnd_info = _extract_xfile_boundary_pressures(
             case_dir=cdir,
-            stem=stem,
+            stem=x_stem_for_bnd,
             gi=gi,
             i_min=i_min,
             i_max=i_max,
@@ -1109,18 +1144,20 @@ def build_sector_demo_3d_sector(
     max_conns_per_well = max(
         [len(m["coarse_conns"]) for m in active_wells_meta.values()] + [60]
     ) + 20
-    data_name = "DEMO_SECTOR_{}.DATA".format(scenario_label.upper())
+    safe_pfx = "".join(ch if (ch.isalnum() or ch == "_") else "_" for ch in str(sector_name_prefix or "SECTOR")).strip("_") or "SECTOR"
+    safe_lbl = "".join(ch if (ch.isalnum() or ch == "_") else "_" for ch in str(scenario_label or "run")).strip("_") or "run"
+    data_name = "{}.DATA".format(safe_pfx.upper()) if safe_pfx.upper() == safe_lbl.upper() else "{}_{}.DATA".format(safe_pfx.upper(), safe_lbl.upper())
     data_path = out_p / data_name
 
     deck_lines = [
-        "-- Auto-generated Phase 2 3D Black-Oil Sector Deck from INTERSECT",
+        "-- Auto-generated 3D Black-Oil Sector Deck from INTERSECT",
         "-- Source stem: {}".format(stem),
         "-- Global box: I={}..{} J={}..{} K={}..{} | Coarsen={}".format(
             i_min, i_max, j_min, j_max, k_min, k_max, coarsen_ijk
         ),
         "RUNSPEC",
         "TITLE",
-        "  'SECTOR_DEMO 3D Black-Oil Sector ({})' /".format(scenario_label.upper()),
+        "  '{} 3D Black-Oil Sector ({})' /".format(safe_pfx.upper(), safe_lbl.upper()),
         "",
         "DIMENS",
         "  {} {} {} /".format(ni_c, nj_c, nk_c),
@@ -1278,11 +1315,177 @@ def build_sector_demo_3d_sector(
     return manifest
 
 
+def preview_sector_from_afi(
+    afi_path: Union[str, Path],
+    roi_mode: str = "nearest",
+    core_wells: Optional[Sequence[str]] = None,
+    center_well: Optional[str] = None,
+    n_neighbors: int = 12,
+    box_ijk: Optional[Sequence[int]] = None,
+    pad_ij: int = 4,
+    k_range: Optional[Tuple[int, int]] = None,
+    coarsen_ijk: Tuple[int, int, int] = (2, 2, 2),
+    restart_step: Optional[int] = None,
+    end_date_iso: str = "2027-01-01",
+) -> Dict[str, Any]:
+    """Fast dry-run preview of a generic .afi 3D sector slice (zero disk writes to runs/)."""
+    assets = resolve_afi_assets(afi_path)
+    catalog = load_or_build_well_catalog(assets, end_date_iso=end_date_iso)
+    roi = resolve_roi_and_wells(
+        catalog=catalog,
+        roi_mode=roi_mode,
+        core_wells=core_wells,
+        center_well=center_well,
+        n_neighbors=n_neighbors,
+        box_ijk=box_ijk,
+        pad_ij=pad_ij,
+        k_range=k_range,
+    )
+    box = roi["global_box"]
+    ci, cj, ck = [max(1, int(x)) for x in coarsen_ijk]
+    ni_f = box["i_max"] - box["i_min"] + 1
+    nj_f = box["j_max"] - box["j_min"] + 1
+    nk_f = box["k_max"] - box["k_min"] + 1
+    ni_c = int(math.ceil(ni_f / float(ci)))
+    nj_c = int(math.ceil(nj_f / float(cj)))
+    nk_c = int(math.ceil(nk_f / float(ck)))
+
+    r_steps = assets.get("restart_steps") or []
+    picked_rst = None
+    if restart_step is not None:
+        picked_rst = next((r for r in r_steps if int(r["step"]) == int(restart_step)), None)
+    if picked_rst is None and r_steps:
+        picked_rst = r_steps[0]
+
+    return {
+        "dry_run": True,
+        "slice_ready": bool(assets["slice_ready"] and picked_rst is not None),
+        "afi_name": assets["afi_name"],
+        "afi_path": assets["afi_path"],
+        "missing": assets["missing"],
+        "warnings": assets["warnings"],
+        "roi_mode": roi["roi_mode"],
+        "global_box": box,
+        "fine_dimens": [ni_f, nj_f, nk_f],
+        "coarsen_ijk": [ci, cj, ck],
+        "estimated_sector_dimens": [ni_c, nj_c, nk_c],
+        "estimated_cells": int(ni_c * nj_c * nk_c),
+        "n_core_wells": len(roi["core_wells"]),
+        "core_wells": roi["core_wells"],
+        "core_injectors": roi["core_injectors"],
+        "core_producers": roi["core_producers"],
+        "restart_step": picked_rst,
+        "resolved_assets": {
+            "gsg": Path(assets["gsg_path"]).name if assets.get("gsg_path") else None,
+            "init": Path(assets["init_path"]).name if assets.get("init_path") else None,
+            "h5": Path(assets["h5_path"]).name if assets.get("h5_path") else None,
+            "pvt_ixf": Path(assets["pvt_ixf"]).name if assets.get("pvt_ixf") else None,
+            "corey_ixf": Path(assets["corey_imb_ixf"] or assets["corey_drain_ixf"]).name if (assets.get("corey_imb_ixf") or assets.get("corey_drain_ixf")) else None,
+        },
+    }
+
+
+def build_sector_from_afi(
+    afi_path: Union[str, Path],
+    out_dir: Union[str, Path],
+    sector_name: Optional[str] = None,
+    roi_mode: str = "nearest",
+    core_wells: Optional[Sequence[str]] = None,
+    center_well: Optional[str] = None,
+    n_neighbors: int = 12,
+    box_ijk: Optional[Sequence[int]] = None,
+    pad_ij: int = 4,
+    k_range: Optional[Tuple[int, int]] = None,
+    coarsen_ijk: Tuple[int, int, int] = (2, 2, 2),
+    prod_control: str = "bhp",
+    restart_step: Optional[int] = None,
+    start_date_iso: str = "2026-01-01",
+    end_date_iso: str = "2027-01-01",
+    include_background_wells: bool = True,
+    boundary_mode: str = "pseudo_bhp_wells",
+    enable_endscale: bool = True,
+) -> Dict[str, Any]:
+    """Generic P2 entry point: slice ANY INTERSECT .afi into a ready-to-run 3D OPM Flow sector."""
+    assets = resolve_afi_assets(afi_path)
+    if not assets["slice_ready"]:
+        raise FileNotFoundError("AFI 缺少必需切片资产: {}".format(", ".join(assets["missing"])))
+
+    catalog = load_or_build_well_catalog(assets, end_date_iso=end_date_iso)
+    roi = resolve_roi_and_wells(
+        catalog=catalog,
+        roi_mode=roi_mode,
+        core_wells=core_wells,
+        center_well=center_well,
+        n_neighbors=n_neighbors,
+        box_ijk=box_ijk,
+        pad_ij=pad_ij,
+        k_range=k_range,
+    )
+
+    r_steps = assets.get("restart_steps") or []
+    picked_rst = None
+    if restart_step is not None:
+        picked_rst = next((r for r in r_steps if int(r["step"]) == int(restart_step)), None)
+    if picked_rst is None and r_steps:
+        picked_rst = r_steps[0]
+    if picked_rst is None:
+        raise FileNotFoundError("未找到可用的 .X#### 重启初始场文件")
+
+    gi_path = ensure_grid_index_for_init(assets["init_path"], assets.get("gsg_path"))
+    pfx = sector_name or Path(out_dir).name
+    overrides = {
+        "pvt_ixf": assets["pvt_ixf"],
+        "corey_drain_ixf": assets["corey_drain_ixf"],
+        "corey_imb_ixf": assets["corey_imb_ixf"],
+        "gsg_path": assets["gsg_path"],
+        "init_path": assets["init_path"],
+        "restart_xfile": picked_rst["path"],
+        "smspec_path": assets["smspec_path"],
+        "h5_path": assets["h5_path"],
+        "conn_ixf_files": assets["conn_ixf_files"] or assets["all_ixf_files"],
+        "x_stem": assets["x_stem"],
+    }
+    manifest = build_sector_demo_3d_sector(
+        out_dir=out_dir,
+        case_dir=assets["case_dir"],
+        stem=assets["afi_stem"],
+        scenario_label=pfx,
+        core_wells=roi["core_wells"],
+        pad_ij=pad_ij,
+        k_range=k_range,
+        coarsen_ijk=coarsen_ijk,
+        prod_control=prod_control,
+        start_date_iso=start_date_iso,
+        end_date_iso=end_date_iso,
+        include_background_wells=include_background_wells,
+        boundary_mode=boundary_mode,
+        enable_endscale=enable_endscale,
+        grid_index_path=gi_path,
+        source_overrides=overrides,
+        box_override=roi["global_box"],
+        sector_name_prefix=pfx,
+    )
+    manifest["source_afi_path"] = assets["afi_path"]
+    manifest["roi_mode"] = roi["roi_mode"]
+    manifest["restart_step"] = picked_rst["step"]
+    (Path(out_dir) / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
+    return manifest
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build Phase 2 3D Black-Oil SECTOR_DEMO sector deck for OPM Flow")
-    parser.add_argument("--out-dir", required=True, help="Output sector package directory")
-    parser.add_argument("--case-dir", default=str(DEFAULT_CASE_DIR), help="INTERSECT case directory")
-    parser.add_argument("--stem", default=DEFAULT_OPT1_STEM, help="Scenario stem (OPT1 or BASE)")
+    parser = argparse.ArgumentParser(description="Build 3D Black-Oil sector deck for OPM Flow from INTERSECT .afi")
+    parser.add_argument("--out-dir", required=False, default="", help="Output sector package directory")
+    parser.add_argument("--afi", default=None, help="Generic INTERSECT .afi path (enables P2 generic slicer)")
+    parser.add_argument("--sector-name", default=None, help="Sector label/prefix for generic .afi slice")
+    parser.add_argument("--roi-mode", default="nearest", choices=("wells", "nearest", "box"), help="ROI selection mode")
+    parser.add_argument("--wells", default="", help="Comma-separated well list (when --roi-mode=wells)")
+    parser.add_argument("--center-well", default="", help="Center well (when --roi-mode=nearest)")
+    parser.add_argument("--n-neighbors", type=int, default=12, help="Number of nearest neighbors")
+    parser.add_argument("--box-ijk", default="", help="Comma-separated i_min,i_max,j_min,j_max,k_min,k_max")
+    parser.add_argument("--restart-step", type=int, default=None, help="Explicit .X#### restart step number")
+    parser.add_argument("--dry-run", action="store_true", help="Preview ROI and estimated dimensions only")
+    parser.add_argument("--case-dir", default=str(DEFAULT_CASE_DIR), help="Legacy INTERSECT case directory")
+    parser.add_argument("--stem", default=DEFAULT_OPT1_STEM, help="Legacy scenario stem (OPT1 or BASE)")
     parser.add_argument("--label", default="opt1", help="Scenario label (e.g. opt1 or base)")
     parser.add_argument("--pad-ij", type=int, default=4, help="Halo padding cells in I and J")
     parser.add_argument("--coarsen", default="2,2,2", help="Coarsening factor ci,cj,ck (1,1,1 for full fine)")
@@ -1294,6 +1497,48 @@ def main() -> int:
     args = parser.parse_args()
 
     ci, cj, ck = [int(x.strip()) for x in args.coarsen.split(",")]
+    if args.afi:
+        w_list = [w.strip() for w in args.wells.split(",") if w.strip()] if args.wells else None
+        b_ijk = [int(x.strip()) for x in args.box_ijk.split(",") if x.strip()] if args.box_ijk else None
+        if args.dry_run:
+            res = preview_sector_from_afi(
+                afi_path=args.afi,
+                roi_mode=args.roi_mode,
+                core_wells=w_list,
+                center_well=args.center_well or None,
+                n_neighbors=args.n_neighbors,
+                box_ijk=b_ijk,
+                pad_ij=args.pad_ij,
+                coarsen_ijk=(ci, cj, ck),
+                restart_step=args.restart_step,
+                end_date_iso=args.end_date,
+            )
+        else:
+            if not args.out_dir:
+                raise SystemExit("--out-dir is required unless --dry-run is set")
+            res = build_sector_from_afi(
+                afi_path=args.afi,
+                out_dir=args.out_dir,
+                sector_name=args.sector_name,
+                roi_mode=args.roi_mode,
+                core_wells=w_list,
+                center_well=args.center_well or None,
+                n_neighbors=args.n_neighbors,
+                box_ijk=b_ijk,
+                pad_ij=args.pad_ij,
+                coarsen_ijk=(ci, cj, ck),
+                prod_control=args.prod_control,
+                restart_step=args.restart_step,
+                end_date_iso=args.end_date,
+                include_background_wells=not args.no_bg_wells,
+                boundary_mode="closed" if args.no_boundary else "pseudo_bhp_wells",
+                enable_endscale=not args.no_endscale,
+            )
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+        return 0
+
+    if not args.out_dir:
+        raise SystemExit("--out-dir is required")
     res = build_sector_demo_3d_sector(
         out_dir=args.out_dir,
         case_dir=args.case_dir,

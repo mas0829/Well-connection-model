@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SECTOR_DEMO · ResSim Studio Petrel RE 油藏数模工作台</title>
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+<!-- Offline Built-in Monochrome SVG Icon Sprite -->
+<svg style="display:none">
+  <symbol id="i-cube" viewBox="0 0 16 16"><path d="M8 1.5L14 4.8v6.4L8 14.5 2 11.2V4.8L8 1.5zM8 8.2L14 4.8M8 8.2L2 4.8M8 8.2v6.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 16 16"><path d="M1.5 3.5h4.5l1.5 1.7h7v8.3h-13z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-net" viewBox="0 0 16 16"><circle cx="3.2" cy="8" r="1.8" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12.5" cy="3.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12.5" cy="12.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M4.8 7.2L10.8 4.3M4.8 8.8l6 2.9" stroke="currentColor" stroke-width="1.3"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 16 16"><path d="M8 2L14.5 5.5 8 9 1.5 5.5 8 2zM1.5 8.5L8 12l6.5-3.5M1.5 11.2L8 14.7l6.5-3.5" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 16 16"><path d="M2 2v12h12M4.5 11L7.5 7.5 10 9.5 13.5 4.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pareto" viewBox="0 0 16 16"><path d="M2 2v12h12" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M4 11.5C5.5 7 8 5 13 4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="2 1.5"/><circle cx="4.8" cy="10.2" r="1.3" fill="currentColor"/><circle cx="8" cy="6.6" r="1.3" fill="currentColor"/><circle cx="12.2" cy="4.4" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-term" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" rx="1" fill="none" stroke="currentColor" stroke-width="1.35"/><path d="M4.2 6.2L6.8 8 4.2 9.8M8 10h3.5" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-save" viewBox="0 0 16 16"><path d="M2.5 2h9l2 2v10h-11V2zM5 2v4h5.5V2M4.8 14v-4.5h6.4V14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 16 16"><path d="M5.5 3.5L2 7l3.5 3.5M2.5 7H10a3.5 3.5 0 010 7H7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 16 16"><path d="M4 2.8L13 8 4 13.2z" fill="currentColor"/></symbol>
+  <symbol id="i-log" viewBox="0 0 16 16"><path d="M2.5 3.5h11M2.5 7h11M2.5 10.5h7M2.5 13.5h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 16 16"><path d="M2 2.5h12v8.5H6.5L3 13.8V11H2z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/></symbol>
+  <symbol id="m-perf" viewBox="0 0 16 16"><path d="M8 1.5v13M3 5.5l2.5 1-2.5 1M13 5.5l-2.5 1 2.5 1M3 9.5l2.5 1-2.5 1M13 9.5l-2.5 1 2.5 1" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></symbol>
+  <symbol id="m-shut" viewBox="0 0 16 16"><path d="M8 1.5v13M4.5 9h7v3.5h-7zM5.5 10.7h5" fill="none" stroke="currentColor" stroke-width="1.35"/></symbol>
+  <symbol id="m-side" viewBox="0 0 16 16"><path d="M5 1.5v13M5 6.5c0 2.5 4.5 2.5 6 7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+  <symbol id="m-acid" viewBox="0 0 16 16"><path d="M8 1.5v13M8 8l4-2.5M8 8l-4-2.5M8 8l4 2.5M8 8l-4 2.5" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/><circle cx="8" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+  <symbol id="m-inj" viewBox="0 0 16 16"><path d="M8 2v11M5 10l3 3 3-3M3 5.5h10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="m-new" viewBox="0 0 16 16"><path d="M6.5 2v12M3.5 14h6M12 4v5M9.5 6.5h5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+</svg>
+
+<div class="app">
+  <!-- 1. TOP ENGINEERING TOOLBAR -->
+  <header class="toolbar">
+    <div class="tb-grp">
+      <div class="brand">
+        <svg><use href="#i-cube"/></svg>
+        <span>SECTOR_DEMO · ResSim Studio</span>
+      </div>
+      <select class="tselect" id="caseSel" onchange="switchCase(this.value)"></select>
+      <button class="tbtn" id="btnSave" onclick="saveCase()"><svg><use href="#i-save"/></svg>保存配置<span id="dirtyDot" class="dirty-dot hidden"></span></button>
+      <button class="tbtn" onclick="toggleSaveAs()">另存为</button>
+      <button class="tbtn" onclick="restoreCase()"><svg><use href="#i-undo"/></svg>还原</button>
+    </div>
+    <div class="tb-grp">
+      <button class="tbtn" onclick="toggleLog()"><svg><use href="#i-log"/></svg>队列与日志 (<span id="jobCnt">0</span>)</button>
+      <button class="tbtn amber" onclick="openFb()"><svg><use href="#i-msg"/></svg>反馈 (<span id="fbCnt">0</span>)</button>
+    </div>
+  </header>
+
+  <div class="saveas-bar hidden" id="saveAsBar">
+    <span>另存为新 Case 名称：</span>
+    <input id="saveAsIn" placeholder="例如 Case_OPT1_酸化方案" />
+    <button class="tbtn primary" onclick="confirmSaveAs()">确定保存</button>
+    <button class="tbtn" onclick="toggleSaveAs(false)">取消</button>
+  </div>
+
+  <!-- 2. MAIN WORKSPACE -->
+  <div class="body">
+    <!-- LEFT PETREL PROCESS TREE -->
+    <aside class="rail">
+      <div class="rail-hdr">
+        <span>WORKFLOW</span>
+        <span class="num" id="railOnCnt">5/6</span>
+      </div>
+      <div class="rail-list">
+        <div class="rail-sec">主流程</div>
+        <div class="wf-row active" data-step="1" onclick="goStep(1)">
+          <input type="checkbox" checked disabled onclick="event.stopPropagation()" />
+          <span class="wf-ico"><svg width="15" height="15"><use href="#i-folder"/></svg></span>
+          <span class="wf-txt">01 AFI 工程导入</span>
+          <span class="wf-dot done" id="dot1"></span>
+        </div>
+        <div class="wf-row" data-step="2" onclick="goStep(2)">
+          <input type="checkbox" id="chk2" checked onclick="event.stopPropagation();toggleNode(2,this.checked)" />
+          <span class="wf-ico"><svg width="15" height="15"><use href="#i-net"/></svg></span>
+          <span class="wf-txt">02 GPSNet 连通建模</span>
+          <span class="wf-dot done" id="dot2"></span>
+        </div>
+        <div class="wf-row" data-step="3" onclick="goStep(3)">
+          <input type="checkbox" id="chk3" checked onclick="event.stopPropagation();toggleNode(3,this.checked)" />
+          <span class="wf-ico"><svg width="15" height="15"><use href="#i-layers"/></svg></span>
+          <span class="wf-txt">03 OPM 三维校正</span>
+          <span class="wf-dot done" id="dot3"></span>
+        </div>
+        <div class="wf-row" data-step="4" onclick="goStep(4)">
+          <input type="checkbox" id="chk4" checked onclick="event.stopPropagation();toggleNode(4,this.checked)" />
+          <span class="wf-ico"><svg width="15" height="15"><use href="#i-chart"/></svg></span>
+          <span class="wf-txt">04 措施设计与对比</span>
+          <span class="wf-dot done" id="dot4"></span>
+        </div>
+
+        <div class="rail-sec">扩展模块</div>
+        <div class="wf-row" data-step="5" onclick="goStep(5)">
+          <input type="checkbox" id="chk5" onclick="event.stopPropagation();toggleNode(5,this.checked)" />
+          <span class="wf-ico"><svg width="15" height="15"><use href="#i-pareto"/></svg></span>
+          <span class="wf-txt">05 联合优化与导出</span>
+          <span class="wf-dot skip" id="dot5"></span>
+        </div>
+        <div class="wf-row" data-step="6" onclick="goStep(6)">
+          <input type="checkbox" id="chk6" checked onclick="event.stopPropagation();toggleNode(6,this.checked)" />
+          <span class="wf-ico"><svg width="15" height="15"><use href="#i-term"/></svg></span>
+          <span class="wf-txt">06 工程助手与汇报</span>
+          <span class="wf-dot" id="dot6"></span>
+        </div>
+      </div>
+
+      <div class="rail-hdr">
+        <span>CASES 叠图选择</span>
+        <span class="num" id="railCaseCnt">0</span>
+      </div>
+      <div class="rail-cases" id="railCases"></div>
+    </aside>
+
+    <!-- RIGHT STAGE CONTAINER -->
+    <main class="stage-host">
+
+      <!-- ==================== 01 AFI IMPORT ==================== -->
+      <section id="scr1" class="stage-screen" style="display:flex;flex-direction:column;height:100%;">
+        <div class="stage-head">
+          <div class="stage-title"><svg><use href="#i-folder"/></svg><span>01 · AFI 工程导入与目录预检</span></div>
+          <div class="stage-acts">
+            <button class="tbtn" onclick="openBrowserModal()">浏览白名单目录</button>
+            <button class="tbtn primary" onclick="scanAfi()"><svg><use href="#i-play"/></svg>扫描目录</button>
+            <button class="tbtn" onclick="goStep(2)">下一步 →</button>
+          </div>
+        </div>
+        <div class="prop-strip" id="strip1"></div>
+        <div class="stage-body">
+          <div class="pane">
+            <div class="pane-hdr"><div class="pane-title">主文件与扇区切分设置</div></div>
+            <div class="pane-body">
+              <div class="form-row-4">
+                <div class="field">
+                  <label>预注册算例</label>
+                  <select id="p1Preset" onchange="pickPresetAfi(this.value)"></select>
+                </div>
+                <div class="field" style="grid-column:span 2;">
+                  <label>INTERSECT 主文件路径</label>
+                  <input id="p1Path" class="code-id" onchange="editParam(1,'afiPath',this.value)" />
+                </div>
+                <div class="field">
+                  <label>井控与粗化</label>
+                  <select id="p1Ctrl" onchange="editParam(1,'prodControl',this.value)">
+                    <option value="BHP">2×2×2 · 定 BHP 控制</option>
+                    <option value="LRAT">2×2×2 · 定液量控制</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pane">
+            <div class="pane-hdr">
+              <div class="pane-title">通用 3D 扇区切分与多扇区切换（任意 .afi 驱动）</div>
+              <div class="pane-tools">
+                <span style="font-size:12px;color:var(--muted);">当前激活扇区</span>
+                <select class="tselect" id="s1SectorSel" onchange="activateSector(this.value)"></select>
+                <button class="tbtn" onclick="inspectAfiWells()">解析 .afi 井网</button>
+                <button class="tbtn" onclick="runGenericSlice(true)">预检切分框</button>
+                <button class="tbtn primary" id="btnRunSlice" onclick="runGenericSlice(false)">切出 3D 扇区</button>
+              </div>
+            </div>
+            <div class="pane-body">
+              <div class="form-row-4">
+                <div class="field">
+                  <label>ROI 框选模式</label>
+                  <select id="slRoiMode" onchange="onSliceModeChange()">
+                    <option value="nearest">中心井 + 最近邻 N 口井</option>
+                    <option value="wells">指定井号列表（逗号分隔）</option>
+                    <option value="box">全局 I/J/K 框（6 个整数）</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label id="slTargetLbl">中心井号</label>
+                  <input id="slRoiTarget" class="code-id" value="PRD_10" placeholder="如 PRD_10" />
+                </div>
+                <div class="field">
+                  <label>近邻数 / 粗化倍率</label>
+                  <div style="display:flex;gap:6px;">
+                    <input id="slNeighbors" type="number" min="1" max="50" value="10" style="width:62px;" title="最近邻井数" />
+                    <select id="slCoarsen" style="flex:1;">
+                      <option value="2,2,2">2×2×2 粗化（快）</option>
+                      <option value="1,1,1">1×1×1 精细网格</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label>输出扇区名 / 重启步</label>
+                  <div style="display:flex;gap:6px;">
+                    <input id="slSectorName" class="code-id" style="flex:1;" placeholder="自动命名" />
+                    <select id="slRestartStep" style="width:82px;"><option value="">自动 X####</option></select>
+                  </div>
+                </div>
+              </div>
+              <div id="s1SliceBar" style="margin-top:8px;padding:6px 10px;background:var(--bg-shell);border:1px solid var(--border);font-size:12px;color:var(--text-2);">
+                点击「解析 .afi 井网」自动识别当前主文件的井网与重启步，或直接「预检切分框」查看 3D 扇区尺寸。
+              </div>
+            </div>
+          </div>
+
+          <div class="pane">
+            <div class="pane-hdr">
+              <div class="pane-title">历史实测观测导入（标准 WOPR / WWPR / WBHP / WBP9 + 可选 PLT）</div>
+              <div class="pane-tools">
+                <button class="tbtn primary" onclick="loadHmSample(false)">载入区块实测样例</button>
+                <button class="tbtn" onclick="loadHmSample(true)">样例 + PLT</button>
+                <a class="tbtn" href="/api/hm/obs/template?kind=wells" download>动态模板 CSV</a>
+                <a class="tbtn" href="/api/hm/obs/template?kind=plt" download>PLT 模板 CSV</a>
+              </div>
+            </div>
+            <div class="pane-body">
+              <div class="form-row-3">
+                <div class="field">
+                  <label>单井历史动态 CSV（必填）</label>
+                  <input id="hmWellsFile" type="file" accept=".csv,.txt" onchange="uploadHmFile('wells', this)" />
+                </div>
+                <div class="field">
+                  <label>产液剖面 PLT CSV（可选，无表自动跳过）</label>
+                  <input id="hmPltFile" type="file" accept=".csv,.txt" onchange="uploadHmFile('plt', this)" />
+                </div>
+                <div class="field">
+                  <label>静压 / 流压单位识别</label>
+                  <div style="display:flex;gap:6px;align-items:center;">
+                    <select id="hmUnit" style="flex:1;">
+                      <option value="auto">自动识别（psia / bar）</option>
+                      <option value="psia">强制 psia</option>
+                      <option value="bar">强制 bar（自动转 psia）</option>
+                    </select>
+                    <button class="tbtn hidden" id="btnClearPlt" onclick="clearHmPlt()">清除 PLT</button>
+                  </div>
+                </div>
+              </div>
+              <div id="hmObsQcBar" style="margin-top:8px;padding:6px 10px;background:var(--bg-shell);border:1px solid var(--border);font-size:12px;color:var(--text-2);">
+                尚未载入实测历史观测表（点击「载入区块实测样例」或上传 INTERSECT 导出的标准 CSV，将供 02 GPSNet 与 03 OPM 轻拟合复用）。
+              </div>
+            </div>
+          </div>
+
+          <div class="pane" style="flex:1;">
+            <div class="pane-hdr">
+              <div class="pane-title">同目录检索与兼容性清单</div>
+              <span class="st-ok" id="p1Compat">等待扫描</span>
+            </div>
+            <div style="overflow:auto;flex:1;">
+              <table class="tbl">
+                <thead><tr><th>文件类别</th><th>文件名</th><th class="tbl-num">体积</th><th>状态</th><th>兼容性</th></tr></thead>
+                <tbody id="s1Files"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 02 GPSNET ==================== -->
+      <section id="scr2" class="stage-screen hidden" style="display:flex;flex-direction:column;height:100%;">
+        <div class="stage-head">
+          <div class="stage-title"><svg><use href="#i-net"/></svg><span>02 · GPSNet 快速连通建模</span></div>
+          <div class="stage-acts">
+            <button class="tbtn" onclick="goStep(1)">← 上一步</button>
+            <button class="tbtn" id="btnRun2" onclick="refreshPipeline()">刷新连通劈分</button>
+            <button class="tbtn primary" id="btnHmGps" onclick="runHistoryMatch('gpsnet')"><svg><use href="#i-play"/></svg>按实测历史拟合 GPSNet</button>
+            <button class="tbtn" onclick="goStep(3)">下一步 →</button>
+          </div>
+        </div>
+        <div class="prop-strip" id="strip2"></div>
+        <div class="warn-bar hidden" id="skipBar2">当前环节已设为跳过，04 对比图将自动隐藏 GPSNet 代理线。</div>
+        <div class="warn-bar hidden" id="s2HmSummary" style="background:var(--sel-bg);border-color:var(--accent);color:var(--text-1);"></div>
+        <div class="stage-body">
+          <div class="pane">
+            <div class="pane-hdr"><div class="pane-title">连通建模参数</div></div>
+            <div class="pane-body">
+              <div class="form-row-3">
+                <div class="field"><label>最小劈分阈值</label><input id="p2Split" type="number" step="0.01" onchange="editParam(2,'minSplit',+this.value);renderGpsSplits();" /></div>
+                <div class="field"><label>历史拟合轮次</label><input id="p2Rounds" type="number" onchange="editParam(2,'fitRounds',+this.value)" /></div>
+                <div class="field"><label>初值来源</label>
+                  <select id="p2Unaln" onchange="editParam(2,'useUnaln',this.value==='1')"><option value="1">优先读取 .UNALN 劈分</option><option value="0">几何井距初值</option></select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="split-left" style="flex:1;">
+            <div class="pane">
+              <div class="pane-hdr"><div class="pane-title">实测注采劈分通道（GPSNet vs UNALN）</div></div>
+              <div style="overflow:auto;flex:1;max-height:330px;">
+                <table class="tbl">
+                  <thead><tr><th>注水井</th><th>受效油井</th><th class="tbl-num">GPSNet</th><th class="tbl-num">UNALN</th></tr></thead>
+                  <tbody id="s2SplitTbl"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="pane">
+              <div class="pane-hdr">
+                <div class="pane-title">扇区历史拟合动态曲线</div>
+                <div class="pane-tools">
+                  <select class="tselect" id="s2Scen" onchange="loadOverview(this.value)">
+                    <option value="bhp_1y">1年 BHP 已标定</option>
+                    <option value="opt1_6y">6年 OPT1</option>
+                    <option value="base_6y">6年 BASE</option>
+                  </select>
+                  <select class="tselect" id="s2Y2" onchange="drawChart('s2')"><option value="wct">副轴：WCT (%)</option><option value="none">关闭副轴</option></select>
+                </div>
+              </div>
+              <div class="legend-bar" id="leg_s2"></div>
+              <div class="chart-wrap"><svg id="svg_s2" viewBox="0 0 680 265"></svg><div class="cross-tip" id="tip_s2"></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 03 OPM 3D CALIBRATION & REAL 2D/3D VIEWER ==================== -->
+      <section id="scr3" class="stage-screen hidden" style="display:flex;flex-direction:column;height:100%;">
+        <div class="stage-head">
+          <div class="stage-title"><svg><use href="#i-layers"/></svg><span>03 · OPM 三维扇区标定与 2D/3D 视窗</span></div>
+          <div class="stage-acts">
+            <button class="tbtn" onclick="goStep(2)">← 上一步</button>
+            <select class="tselect" id="s3Scen" onchange="loadOverview(this.value)">
+              <option value="bhp_1y">1年 BHP 已标定</option>
+              <option value="opt1_6y">6年 OPT1</option>
+              <option value="base_6y">6年 BASE</option>
+            </select>
+            <button class="tbtn primary" id="btnHmOpm" onclick="runHistoryMatch('opm_bhp')"><svg><use href="#i-play"/></svg>执行 BHP 历史轻拟合</button>
+            <button class="tbtn" id="btnLockHm" onclick="lockHmBaseline()" disabled>锁定为工作台基线</button>
+            <button class="tbtn" onclick="goStep(4)">下一步 →</button>
+          </div>
+        </div>
+        <div class="prop-strip" id="strip3"></div>
+        <div class="warn-bar hidden" id="skipBar3">当前环节已设为跳过，04 措施对比将回退使用未标定参考基准。</div>
+        <div class="warn-bar hidden" id="s3HmSummary" style="background:var(--sel-bg);border-color:var(--accent);color:var(--text-1);"></div>
+
+        <div class="stage-body">
+          <!-- REAL-DATA PETREL 2D + 3D RESERVOIR VIEWER -->
+          <div class="pane">
+            <div class="pane-hdr">
+              <div class="pane-title"><svg><use href="#i-cube"/></svg><span>三维扇区油藏视窗（真实 grid_props_cache.npz）</span></div>
+              <div class="pane-tools">
+                <button class="tbtn active" id="vm2d" onclick="setViewerMode('2d')">2D 三向切片</button>
+                <button class="tbtn" id="vm3d" onclick="setViewerMode('3d')">3D 立体旋转</button>
+                <select class="tselect" id="vProp" onchange="onPropChange()">
+                  <option value="PERMX">渗透率 PERMX (mD)</option>
+                  <option value="PERMY">渗透率 PERMY (mD)</option>
+                  <option value="DZ">网格厚度 DZ (ft)</option>
+                  <option value="ACTNUM">有效网格 ACTNUM</option>
+                </select>
+                <button class="tbtn" onclick="sliceThroughWell()">过选中井剖面</button>
+                <button class="tbtn" onclick="resetViewerCam()">复位视角</button>
+              </div>
+            </div>
+
+            <div class="viewer-shell">
+              <div class="viewer-canvas-wrap">
+                <div class="viewer-hud-top" id="hud2d">
+                  <button class="tbtn active" id="dirK" onclick="setSliceAxis('K')">K 平面</button>
+                  <button class="tbtn" id="dirI" onclick="setSliceAxis('I')">I 纵剖</button>
+                  <button class="tbtn" id="dirJ" onclick="setSliceAxis('J')">J 纵剖</button>
+                </div>
+                <div class="viewer-hud-top hidden" id="hud3d">
+                  <button class="tbtn" onclick="set3DPreset('iso')">等轴测</button>
+                  <button class="tbtn" onclick="set3DPreset('top')">俯视</button>
+                  <button class="tbtn" onclick="set3DPreset('side')">侧视</button>
+                </div>
+                <canvas id="resCanvas"></canvas>
+                <div class="viewer-probe">
+                  <span id="probeTxt">滚轮缩放 · 拖拽平移/旋转 · 悬停读取真实网格物性 · 点击井位或网格联动参数</span>
+                  <span id="zoomTxt" class="num">100%</span>
+                </div>
+              </div>
+
+              <div class="viewer-side">
+                <div id="ctrl2d">
+                  <div class="vsec-title">切片位置</div>
+                  <div class="vslider-row">
+                    <div class="vslider-hdr"><span id="axLbl">K 平面层号</span><strong class="num" id="axVal">18 / 51</strong></div>
+                    <input type="range" id="sl2d" min="1" max="51" value="18" oninput="on2DSlider(this.value)" />
+                  </div>
+                </div>
+
+                <div id="ctrl3d" class="hidden">
+                  <div class="vsec-title">3D 椅形剖切与形态</div>
+                  <div class="vslider-row">
+                    <div class="vslider-hdr"><span>Z 轴垂向夸大</span><strong class="num" id="zScaleVal">4.0×</strong></div>
+                    <input type="range" id="slZScale" min="1" max="10" step="0.5" value="4" oninput="on3DParam()" />
+                  </div>
+                  <div class="vslider-row">
+                    <div class="vslider-hdr"><span>I 剖切面</span><strong class="num" id="cutIVal">54</strong></div>
+                    <input type="range" id="slCutI" min="10" max="69" value="54" oninput="on3DParam()" />
+                  </div>
+                  <div class="vslider-row">
+                    <div class="vslider-hdr"><span>J 剖切面</span><strong class="num" id="cutJVal">18</strong></div>
+                    <input type="range" id="slCutJ" min="4" max="26" value="18" oninput="on3DParam()" />
+                  </div>
+                  <div class="vslider-row">
+                    <div class="vslider-hdr"><span>K 顶面切层</span><strong class="num" id="cutKVal">12</strong></div>
+                    <input type="range" id="slCutK" min="1" max="50" value="12" oninput="on3DParam()" />
+                  </div>
+                  <div class="vslider-row">
+                    <div class="vslider-hdr"><span>高渗过滤 Cutoff</span><strong class="num" id="cutPermVal">0 mD</strong></div>
+                    <input type="range" id="slCutoff" min="0" max="500" step="20" value="0" oninput="on3DParam()" />
+                  </div>
+                </div>
+
+                <div>
+                  <div class="vsec-title">图层叠加</div>
+                  <label class="vchk"><input type="checkbox" id="lyConn" checked onchange="redrawViewer()" />GPSNet 注采连通箭线</label>
+                  <label class="vchk"><input type="checkbox" id="lyLabels" checked onchange="redrawViewer()" />井名标注</label>
+                  <label class="vchk"><input type="checkbox" id="lyGrid" onchange="redrawViewer()" />网格边界线</label>
+                  <label class="vchk"><input type="checkbox" id="lyMask" checked onchange="redrawViewer()" />尖灭无效网格掩码</label>
+                </div>
+
+                <div>
+                  <div class="vsec-title">等值色阶</div>
+                  <div class="cbar"></div>
+                  <div class="cbar-ticks" id="cbarTicks"><span>1</span><span>60</span><span>400+ mD</span></div>
+                </div>
+
+                <div>
+                  <div class="vsec-title">点选目标联动措施</div>
+                  <div id="pickedInfo" style="margin-bottom:6px;color:var(--text-2);line-height:1.5;">加载中...</div>
+                  <div style="display:flex;flex-direction:column;gap:4px;">
+                    <button class="tbtn" onclick="sendTargetToMeasure('perforation')">送入 04 补孔</button>
+                    <button class="tbtn" onclick="sendTargetToMeasure('water_shutoff')">送入 04 卡水堵水</button>
+                    <button class="tbtn" onclick="sendTargetToMeasure('acidizing')">送入 04 基质酸化</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="perf-bar-wrap">
+              <span style="font-weight:700;color:var(--text-2);white-space:nowrap;">选中井 <span class="code-id" id="perfWell">—</span> 射孔层段</span>
+              <div class="perf-track" id="perfTrack"></div>
+              <span style="font-size:12px;color:var(--muted);">深蓝=已射孔 · 琥珀框=当前 K 层</span>
+            </div>
+          </div>
+
+          <div class="split-2">
+            <div class="pane">
+              <div class="pane-hdr">
+                <div class="pane-title">OPM 标定前/后 vs INTERSECT 对账曲线</div>
+                <div class="pane-tools">
+                  <select class="tselect" id="s3Y2" onchange="drawChart('s3')"><option value="wct">副轴：WCT (%)</option><option value="none">关闭副轴</option></select>
+                </div>
+              </div>
+              <div class="legend-bar" id="leg_s3"></div>
+              <div class="chart-wrap"><svg id="svg_s3" viewBox="0 0 680 265"></svg><div class="cross-tip" id="tip_s3"></div></div>
+            </div>
+
+            <div class="pane">
+              <div class="pane-hdr">
+                <div class="pane-title">逐井 WPIMULT 标定表</div>
+                <div class="pane-tools">
+                  <span style="font-size:12px;color:var(--muted);">轮次</span>
+                  <input id="p3Rounds" class="tbl-input" style="width:46px;" type="number" min="1" max="10" onchange="editParam(3,'calRounds',+this.value)" />
+                </div>
+              </div>
+              <div style="overflow:auto;max-height:305px;">
+                <table class="tbl">
+                  <thead><tr><th>井号</th><th class="tbl-num">观测产油</th><th class="tbl-num">模拟产油</th><th class="tbl-num">WPIMULT</th><th class="tbl-num">含水</th></tr></thead>
+                  <tbody id="s3WellTbl"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 04 MEASURES & MULTI-CASE COMPARE ==================== -->
+      <section id="scr4" class="stage-screen hidden" style="display:flex;flex-direction:column;height:100%;">
+        <div class="stage-head">
+          <div class="stage-title"><svg><use href="#i-chart"/></svg><span>04 · 措施方案设计与多 Case 对比</span></div>
+          <div class="stage-acts">
+            <button class="tbtn" onclick="goStep(3)">← 上一步</button>
+            <button class="tbtn" onclick="previewMeasureApi()">1. 预检 Diff</button>
+            <button class="tbtn primary" id="btnRun4" onclick="runMeasureApi()"><svg><use href="#i-play"/></svg>2. 排队实跑 OPM</button>
+            <button class="tbtn" onclick="goStep(5)">下一步 →</button>
+          </div>
+        </div>
+        <div class="prop-strip" id="strip4"></div>
+        <div class="warn-bar hidden" id="downWarn4"></div>
+        <div class="stage-body">
+          <div class="split-left">
+            <div class="pane">
+              <div class="pane-hdr"><div class="pane-title">措施参数配置（6 类平级）</div></div>
+              <div class="pane-body" style="display:flex;flex-direction:column;gap:10px;">
+                <div class="measure-grid" id="mGrid"></div>
+                <div class="split-2">
+                  <div class="field"><label>目标井</label><select id="p4Well" onchange="onMeasureWellChange(this.value)"></select></div>
+                  <div class="field"><label>生效月份</label><input id="p4Month" class="code-id" placeholder="留空则 t0 生效" onchange="editParam(4,'targetMonth',this.value)" /></div>
+                </div>
+                <div class="split-2">
+                  <div class="field"><label id="p4CellsLbl">靶层本地 I,J,K</label><input id="p4Cells" class="code-id" onchange="editParam(4,'targetCells',this.value)" /></div>
+                  <div class="field"><label id="p4ExtraLbl">附加参数</label><input id="p4Extra" class="code-id" onchange="editParam(4,'extraVal',this.value)" /></div>
+                </div>
+                <div id="acidTrackWrap" class="field hidden">
+                  <label>基质酸化轨道</label>
+                  <select id="p4Track" onchange="editParam(4,'acidTrack',this.value)">
+                    <option value="A1">轨道 A1 · 在产井解堵</option>
+                    <option value="B">轨道 B · 停喷井解堵复产</option>
+                  </select>
+                </div>
+                <div id="trialSummaryBox" style="font-size:12px;color:var(--text-2);background:var(--header);padding:8px;border:1px solid var(--bd-soft);">
+                  先点顶部「1. 预检 Diff」校验网格，再点「2. 排队实跑 OPM」在独立沙箱运行约 20 秒。
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:12px;min-width:0;">
+              <div class="pane">
+                <div class="pane-hdr">
+                  <div class="pane-title">多 Case 动态对比曲线</div>
+                  <div class="pane-tools">
+                    <button class="tbtn active" id="bScopeSec" onclick="setTrialScope('sector')">全扇区</button>
+                    <button class="tbtn" id="bScopeWell" onclick="setTrialScope('well')">单井</button>
+                    <button class="tbtn active" id="bAbs" onclick="setDelta(false)">绝对值</button>
+                    <button class="tbtn" id="bDel" onclick="setDelta(true)">相对基线 Δ</button>
+                    <select class="tselect" id="s4Y2" onchange="drawChart('s4')"><option value="wct">副轴：WCT (%)</option><option value="none">关闭副轴</option></select>
+                  </div>
+                </div>
+                <div class="legend-bar" id="leg_s4"></div>
+                <div class="chart-wrap"><svg id="svg_s4" viewBox="0 0 680 265"></svg><div class="cross-tip" id="tip_s4"></div></div>
+              </div>
+
+              <div class="pane">
+                <div class="pane-hdr">
+                  <div class="pane-title">卡片白名单预检 Diff（dry_run）</div>
+                  <span id="p4PreStatus" class="st-ok">等待预检</span>
+                </div>
+                <div class="pane-body" style="padding:8px;"><pre class="deck" id="s4Diff">点击「1. 预检 Diff」查看实测 ACTNUM 校核与 MEASURE_PATCH.INC 差异。</pre></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 05 OPTIONAL OPTIMIZATION & HUMAN GATE ==================== -->
+      <section id="scr5" class="stage-screen hidden" style="display:flex;flex-direction:column;height:100%;">
+        <div class="stage-head">
+          <div class="stage-title"><svg><use href="#i-pareto"/></svg><span>05 · 联合优化与人工闸门导出</span></div>
+          <div class="stage-acts">
+            <button class="tbtn" onclick="goStep(4)">← 上一步</button>
+            <button class="tbtn primary" id="btnRun5" onclick="submitOptApi()"><svg><use href="#i-play"/></svg>口令提交优化</button>
+            <button class="tbtn" onclick="goStep(6)">下一步 →</button>
+          </div>
+        </div>
+        <div class="prop-strip" id="strip5"></div>
+        <div class="warn-bar hidden" id="skipBar5">当前扩展环节未启用，勾选左侧「05 联合优化与导出」复选框即可解锁。</div>
+        <div class="stage-body">
+          <div class="pane">
+            <div class="pane-hdr"><div class="pane-title">优化引擎与约束</div><span id="jutulTag" class="code-id" style="color:var(--muted);">检测中...</span></div>
+            <div class="pane-body">
+              <div class="form-row-4">
+                <div class="field"><label>求解引擎</label>
+                  <select id="p5Eng" onchange="editParam(5,'solverEngine',this.value)">
+                    <option value="opm_rbf">OPM + RBF/Ridge 双环优化</option>
+                    <option value="jutul">JutulDarcy 三维伴随（插件预留）</option>
+                  </select>
+                </div>
+                <div class="field" style="grid-column:span 2;"><label>自然语言目标与约束</label><input id="p5Prompt" value="控水优先，要求核心井含水不超过18%，最多2项措施" /></div>
+                <div class="field"><label>防误点口令</label><input id="p5Pass" type="password" placeholder="默认 opt2026" /></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pane">
+            <div class="pane-hdr">
+              <div class="pane-title">JutulDarcy.jl 三维伴随梯度灵敏度与 OPM 同台对比</div>
+              <div class="pane-tools">
+                <span style="font-size:12px;color:var(--muted);">控水惩罚权重</span>
+                <input id="p5JutulWw" class="tbl-input" style="width:54px;" type="number" step="0.05" value="0.25" />
+                <button class="tbtn primary" id="btnRunJutul" onclick="runJutulAdjoint()">运行 Jutul 3D 伴随灵敏度</button>
+              </div>
+            </div>
+            <div class="pane-body">
+              <div id="jutulSummaryBar" style="margin-bottom:8px;padding:6px 10px;background:var(--bg-shell);border:1px solid var(--border);font-size:12px;color:var(--text-2);">
+                点击「运行 Jutul 3D 伴随灵敏度」，在同一 .DATA 扇区上执行 JutulDarcy.jl 三维前向求解与单井采油指数伴随梯度排序。
+              </div>
+              <div style="overflow:auto;max-height:200px;">
+                <table class="tbl">
+                  <thead><tr><th>井号</th><th class="tbl-num">弹性灵敏度 (bbl)</th><th>三维伴随梯度工程建议</th><th>快捷联动</th></tr></thead>
+                  <tbody id="s5JutulTbl"><tr><td colspan="4" style="text-align:center;color:var(--muted);">尚未运行 JutulDarcy 三维伴随计算</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="split-2">
+            <div class="pane">
+              <div class="pane-hdr"><div class="pane-title">最新实跑 Pareto 推荐方案</div></div>
+              <table class="tbl">
+                <thead><tr><th>方案</th><th class="tbl-num">365 天日增油</th><th class="tbl-num">产水变化</th><th class="tbl-num">含水</th><th>措施组合</th></tr></thead>
+                <tbody id="s5ParetoTbl"></tbody>
+              </table>
+            </div>
+            <div class="pane">
+              <div class="pane-hdr"><div class="pane-title">人工闸门 2 终审导出</div><span class="st-warn" id="gateState">待预览</span></div>
+              <div class="pane-body" style="display:flex;flex-direction:column;gap:8px;">
+                <div class="split-2">
+                  <div class="field"><label>终审方案</label><input id="gEval" class="code-id" value="eval_009" readonly /></div>
+                  <div class="field"><label>审签工程师</label><input id="gWho" placeholder="输入姓名解锁签认" oninput="updateGateBtns()" /></div>
+                </div>
+                <div style="display:flex;gap:6px;">
+                  <button class="tbtn" onclick="gateAction('preview', true)">1. 预览全区 Diff</button>
+                  <button class="tbtn amber" id="btnGateOk" disabled onclick="gateAction('approve', false)">2. 签认通过</button>
+                  <button class="tbtn primary" id="btnGateZip" disabled onclick="downloadGateZip()">3. 下载 .zip</button>
+                </div>
+                <pre class="deck" id="gateDiff">点击「1. 预览全区 Diff」生成全区 CSV 与 IXF 坐标映射预览。</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 06 ENGINEERING ASSISTANT ==================== -->
+      <section id="scr6" class="stage-screen hidden" style="display:flex;flex-direction:column;height:100%;">
+        <div class="stage-head">
+          <div class="stage-title"><svg><use href="#i-term"/></svg><span>06 · 工程助手与简报工具</span></div>
+          <div class="stage-acts">
+            <select class="tselect" id="p6Llm" onchange="onAgentProfileChange(this.value)">
+              <option value="deepseek_api">DeepSeek API（主推）</option>
+              <option value="intranet_ollama">本地 / 内网 Ollama（预留）</option>
+              <option value="offline">离线规则降级</option>
+            </select>
+            <select class="tselect" id="p6Model" onchange="editParam(6,'llmModel',this.value)">
+              <option value="deepseek-chat">deepseek-chat</option>
+              <option value="deepseek-reasoner">deepseek-reasoner</option>
+            </select>
+            <button class="tbtn" onclick="refreshAgentStatus()">刷新网关状态</button>
+            <button class="tbtn" onclick="goStep(4)">← 返回措施对比</button>
+          </div>
+        </div>
+        <div class="prop-strip" id="strip6"></div>
+        <div class="warn-bar" id="s6GwBar" style="background:var(--bg-shell);border-color:var(--border);color:var(--text-2);">正在检测 DeepSeek / Ollama 网关状态...</div>
+        <div class="stage-body">
+          <div class="split-left" style="flex:1;">
+            <div class="pane">
+              <div class="pane-hdr"><div class="pane-title">快捷工程指令</div></div>
+              <div class="pane-body" style="display:flex;flex-direction:column;gap:6px;">
+                <button class="tbtn" style="justify-content:flex-start;" onclick="askAiApi('扫描当前 .afi 目录并检查缺失文件')">检查 .afi 目录完整度</button>
+                <button class="tbtn" style="justify-content:flex-start;" onclick="askAiApi('排查高含水异常井与低 WPIMULT 伤害井')">排查高含水与近井伤害井</button>
+                <button class="tbtn" style="justify-content:flex-start;" onclick="askAiApi('为 PRD_10 起草基质酸化方案并预检 Diff')">起草 PRD_10 酸化预检</button>
+                <button class="tbtn" style="justify-content:flex-start;" onclick="askAiApi('结合当前历史拟合与对账结果，生成双口径汇报简报')">生成双口径汇报简报</button>
+              </div>
+            </div>
+            <div class="pane">
+              <div class="pane-hdr">
+                <div class="pane-title">模型调用轨迹与工程输出</div>
+                <button class="tbtn primary hidden" id="btnApplyGate" onclick="applyAgentProposal()">批准并带入 04 试算</button>
+              </div>
+              <div class="pane-body" style="display:flex;flex-direction:column;gap:8px;flex:1;">
+                <pre class="deck" id="aiOut" style="flex:1;max-height:none;">就绪。点击左侧快捷指令或下方输入自然语言问题；所有写卡均受 dry_run 与人工闸门保护。</pre>
+                <div style="display:flex;gap:6px;">
+                  <input id="aiIn" style="flex:1;height:30px;padding:0 8px;border:1px solid var(--bd-dark);border-radius:2px;" placeholder="输入自然语言工程指令..." onkeydown="if(event.key==='Enter')askAiApi()" />
+                  <button class="tbtn primary" id="btnAskAi" onclick="askAiApi()">执行</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- BOTTOM COLLAPSIBLE QUEUE LOG & STATUS BAR -->
+  <div class="log-drawer" id="logDrawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+      <strong>全局 FIFO 单队列与沙箱日志</strong>
+      <div style="display:flex;gap:6px;">
+        <button class="tbtn" onclick="pollJobs()">刷新队列</button>
+        <button class="tbtn" onclick="toggleLog()">收起</button>
+      </div>
+    </div>
+    <pre class="deck" id="logPre" style="max-height:92px;">[INIT] ResSim Studio Petrel RE 实时工作台就绪</pre>
+  </div>
+  <footer class="statusbar">
+    <div class="sb-left">
+      <span><span class="sb-dot" id="sbDot"></span><span id="sbQueue">队列空闲</span></span>
+      <span id="sbCase">数据源：加载中...</span>
+      <span id="sbOpt">扩展优化：未启用</span>
+    </div>
+    <div class="sb-right">
+      <span id="sbDisk">沙箱：0 / 8</span>
+      <span>离线单队列 · Petrel RE 配色</span>
+    </div>
+  </footer>
+</div>
+
+<!-- WHITELISTED SERVER DIRECTORY BROWSER MODAL -->
+<div class="modal-bg" id="browseModal">
+  <div class="modal">
+    <div class="pane-hdr">
+      <div class="pane-title">服务端白名单目录浏览（选择 .afi / .DATA）</div>
+      <button class="tbtn" onclick="closeBrowserModal()">关闭</button>
+    </div>
+    <div class="pane-body" style="display:flex;flex-direction:column;gap:8px;overflow:auto;">
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button class="tbtn" id="btnBrowseUp" onclick="browseUp()">↑ 上级目录</button>
+        <span class="code-id" id="browseCur" style="flex:1;overflow:hidden;text-overflow:ellipsis;">根目录</span>
+      </div>
+      <div style="max-height:320px;overflow:auto;border:1px solid var(--bd-soft);">
+        <table class="tbl">
+          <thead><tr><th>名称</th><th class="tbl-num">大小</th><th>操作</th></tr></thead>
+          <tbody id="browseBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FEEDBACK MODAL -->
+<div class="modal-bg" id="fbModal">
+  <div class="modal">
+    <div class="pane-hdr">
+      <div class="pane-title">同事测试反馈与台账</div>
+      <button class="tbtn" onclick="closeFb()">关闭</button>
+    </div>
+    <div class="pane-body" style="display:flex;flex-direction:column;gap:8px;overflow:auto;">
+      <div class="split-2">
+        <div class="field"><label>姓名</label><input id="fbUser" placeholder="例如：李工" /></div>
+        <div class="field"><label>反馈类别</label>
+          <select id="fbCat"><option value="交互建议">交互建议</option><option value="数据准度">数据准度</option><option value="新需求">新需求</option><option value="Bug">Bug</option></select>
+        </div>
+      </div>
+      <div class="field"><label>意见说明</label><textarea id="fbTxt" rows="3" placeholder="描述遇到的问题或改进建议..."></textarea></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <a class="tbtn" href="/api/feedback/export" download="workbench_feedback.csv">导出 CSV</a>
+        <button class="tbtn primary" onclick="submitFbApi()">提交保存</button>
+      </div>
+      <div style="max-height:150px;overflow:auto;border:1px solid var(--bd-soft);">
+        <table class="tbl">
+          <thead><tr><th>时间</th><th>提交人</th><th>类型</th><th>内容</th></tr></thead>
+          <tbody id="fbTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/static/charts.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

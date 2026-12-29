@@ -32,7 +32,7 @@ import re
 import shutil
 from typing import Any, Dict, List, Optional, Sequence, Tuple, Union
 
-ALLOWED_MEASURES = ("reperf", "water_shutoff", "sidetrack", "injection_adjust", "new_well")
+ALLOWED_MEASURES = ("reperf", "water_shutoff", "sidetrack", "acidizing", "injection_adjust", "new_well")
 
 
 def _sha256(text: str) -> str:
@@ -418,6 +418,56 @@ def render_measure_patch_blocks(
             else:
                 step_lines.append(hdr)
                 step_lines.extend(ctrl_blk)
+
+    elif mtype == "acidizing":
+        well = str(params.get("well", "")).strip()
+        track = str(params.get("track") or "A1").strip().upper()  # A1 (active well stimulation) | B (shut-in reopen)
+        shut_ym = _parse_target_month(params.get("shut_month")) if params.get("shut_month") else None
+        if not well:
+            errors.append("acidizing requires non-empty well name")
+        if track not in ("A1", "B"):
+            errors.append("acidizing track={!r} must be A1 or B".format(track))
+
+        # Resolve pi_multiplier either directly or from skin_before -> skin_after (ln(ro/rw) ~ 7.0 default)
+        pi_mult_raw = params.get("pi_multiplier")
+        if pi_mult_raw is not None:
+            pi_mult = float(pi_mult_raw)
+        elif params.get("skin_before") is not None and params.get("skin_after") is not None:
+            ln_r = float(params.get("ln_ro_rw", 7.0))
+            s_bef = float(params["skin_before"])
+            s_aft = float(params["skin_after"])
+            denom = max(0.5, ln_r + s_aft)
+            pi_mult = max(0.2, min(10.0, (ln_r + s_bef) / denom))
+        else:
+            pi_mult = 1.80
+
+        if not (0.2 <= pi_mult <= 10.0):
+            errors.append("acidizing pi_multiplier={} outside safe bounds [0.2, 10.0]".format(pi_mult))
+
+        if not errors:
+            # Optional construction shut-in window for Track A1 (deducts downtime opportunity cost)
+            if track == "A1" and shut_ym is not None:
+                shut_blk = ["WELOPEN", "  '{}' 'SHUT' /".format(well), "/"]
+                step_lines.append(hdr + " [acidizing_shut_in]")
+                if start_ym is None or shut_ym > start_ym:
+                    step_lines.extend(_wrap_with_actionx("AS" + tag, shut_ym, shut_blk, max_triggers=1))
+                else:
+                    step_lines.extend(shut_blk)
+
+            kw_lines: List[str] = []
+            if track == "B" or shut_ym is not None:
+                kw_lines.extend(["WELOPEN", "  '{}' 'OPEN' /".format(well), "/"])
+            kw_lines.extend([
+                "WPIMULT",
+                "  '{}' {:.4f} /".format(well, pi_mult),
+                "/",
+            ])
+
+            static_lines.append(hdr + " [track={} pi_mult={:.3f}]".format(track, pi_mult))
+            if use_actionx and ym is not None:
+                static_lines.extend(_wrap_with_actionx("AC" + tag, ym, kw_lines, max_triggers=1))
+            else:
+                static_lines.extend(kw_lines)
 
     elif mtype == "injection_adjust":
         adjustments = params.get("adjustments") or []

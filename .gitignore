@@ -41,6 +41,8 @@ Thumbs.db
 
 # Reservoir simulation binaries & runtime outputs (tools/)
 !tools/.env.example
+!tools/sim_mcp/.env.example
+.sim_mcp_cache/
 tools/intersect_parser/outputs/
 tools/sim_mcp/traces/
 tools/sim_mcp/runtime/

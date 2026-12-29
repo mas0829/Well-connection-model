@@ -30,6 +30,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 from opm_adapter import read_opm_summary_to_df  # noqa: E402
+from history_match import normalize_obs_dataframe  # noqa: E402
 
 
 PALETTE = {
@@ -64,16 +65,18 @@ def reconcile_single_scenario(
     sector_dir: Union[str, Path],
     opm_out_dir: Optional[Union[str, Path]] = None,
     plot_path: Optional[Union[str, Path]] = None,
+    obs_csv_override: Optional[Union[str, Path]] = None,
 ) -> Dict[str, Any]:
-    """Compare OPM Flow core-26-well output against INTERSECT ground truth for one scenario."""
+    """Compare OPM Flow core-26-well output against INTERSECT/field observations for one scenario."""
     sdir = Path(sector_dir).resolve()
     manifest = json.loads((sdir / "manifest.json").read_text(encoding="utf-8"))
     data_p = Path(manifest["data_path"])
     out_d = Path(opm_out_dir).resolve() if opm_out_dir else (sdir / "opm_out")
-    ref_csv = Path(manifest["reference_obs_csv"])
+    ref_csv = Path(obs_csv_override).resolve() if obs_csv_override else Path(manifest["reference_obs_csv"])
 
     with ref_csv.open("r", encoding="utf-8-sig", newline="") as f:
-        df_obs = pd.read_csv(f)
+        df_obs_raw = pd.read_csv(f)
+    df_obs, obs_qc = normalize_obs_dataframe(df_obs_raw)
 
     core_prds = list(manifest["core_producers"])
     core_injs = list(manifest["core_injectors"])
@@ -82,7 +85,7 @@ def reconcile_single_scenario(
     df_opm = read_opm_summary_to_df(
         out_d,
         case_stem=data_p.stem,
-        wanted_keywords=["WOPR", "WWPR", "WGPR", "WLPR", "WWCT", "WBHP", "WWIR"],
+        wanted_keywords=["WOPR", "WWPR", "WGPR", "WLPR", "WWCT", "WBHP", "WBP9", "WWIR"],
         wanted_wells=core_all,
     )
 
@@ -146,6 +149,9 @@ def reconcile_single_scenario(
         obhp = sub["wbhp_psia"].values.astype(np.float64)
         sbhp = sub["WBHP"].values.astype(np.float64) if "WBHP" in sub.columns else np.full_like(obhp, np.nan)
         fin_b = np.isfinite(obhp) & np.isfinite(sbhp) & (obhp > 100.0) & (sbhp > 100.0)
+        owbp9 = sub["wbp9_psia"].values.astype(np.float64) if "wbp9_psia" in sub.columns else np.full_like(obhp, np.nan)
+        swbp9 = sub["WBP9"].values.astype(np.float64) if "WBP9" in sub.columns else np.full_like(obhp, np.nan)
+        fin_p9 = np.isfinite(owbp9) & np.isfinite(swbp9) & (owbp9 > 100.0) & (swbp9 > 100.0)
         rel_mae_o = round(100.0 * float(np.mean(np.abs(sq - oq))) / max(1.0, float(np.mean(oq))), 2)
         wct_mae_w = round(100.0 * float(np.mean(np.abs(sfw - ofw))), 2)
         rec = {
@@ -158,6 +164,8 @@ def reconcile_single_scenario(
             "sim_water_mean_stbd": round(float(np.mean(sw)), 2),
             "wct_mae_pp": wct_mae_w,
             "bhp_mae_psi": round(float(np.mean(np.abs(sbhp[fin_b] - obhp[fin_b]))), 2) if np.any(fin_b) else None,
+            "wbp9_mae_psi": round(float(np.mean(np.abs(swbp9[fin_p9] - owbp9[fin_p9]))), 2) if np.any(fin_p9) else None,
+            "wbp9_bias_psi": round(float(np.mean(swbp9[fin_p9] - owbp9[fin_p9])), 2) if np.any(fin_p9) else None,
         }
         per_well.append(rec)
         if rel_mae_o > 20.0 or wct_mae_w > 10.0:
@@ -262,9 +270,13 @@ def reconcile_single_scenario(
         plt.close(fig)
         fig_path_str = str(pp)
 
+    wbp9_maes = [r["wbp9_mae_psi"] for r in per_well if r.get("wbp9_mae_psi") is not None]
+    wbp9_biases = [r["wbp9_bias_psi"] for r in per_well if r.get("wbp9_bias_psi") is not None]
     result = {
         "timestamp": dt.datetime.now().isoformat(timespec="seconds"),
         "scenario_label": manifest["scenario_label"],
+        "obs_source": str(ref_csv),
+        "obs_qc": obs_qc,
         "sector_dimens": manifest["sector_dimens"],
         "coarsen_ijk": manifest["coarsen_ijk"],
         "n_active": manifest["n_active"],
@@ -288,6 +300,8 @@ def reconcile_single_scenario(
             "obs_wct_end_pct": round(float(obs_fw[-1] * 100.0), 2),
             "sim_wct_start_pct": round(float(sim_fw[0] * 100.0), 2),
             "sim_wct_end_pct": round(float(sim_fw[-1] * 100.0), 2),
+            "wbp9_mae_psi": round(float(np.mean(wbp9_maes)), 2) if wbp9_maes else None,
+            "wbp9_bias_psi": round(float(np.mean(wbp9_biases)), 2) if wbp9_biases else None,
         },
         "injector_totals": injector_totals,
         "per_well": per_well,
@@ -469,6 +483,7 @@ def calibrate_bhp_pi_multipliers(
     payload = {
         "updated_at": dt.datetime.now().isoformat(timespec="seconds"),
         "calibration_inc": str(cal_p),
+        "prev_multipliers": prev_mults,
         "multipliers": new_mults,
     }
     cal_json_p.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")

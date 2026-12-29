@@ -1,63 +1,89 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""P1-3 Standalone Apple-Minimalist 3-Step Optimization & Human-Gate Web Workbench.
+"""3D Reservoir Simulation & Optimization LAN Web Workbench (FastAPI Server).
 
-Runs on FastAPI (Python 3.11+, default port 8027) WITHOUT modifying frozen `workover-import-pilot/`.
-Follows GEMINI.md visual guidelines:
-- Warm-white (#FAF8F5) canvas + pure white (#FFFFFF) cards + graphite (#2C3038) typography
-- Low-saturation steel blue (#1F4E79) active step & primary actions + warm amber (#C97A2B) review gates
-- NO AI-feeling green palettes
-- 3-step horizontal workflow bar:
-  1. 目标与约束设定 -> 2. 三维联合优化与 Pareto 比选 -> 3. 人工闸门终审与 INTERSECT 导出
+Serves the offline Apple-minimalist 3-step Web UI (`workbench_static/`) and delegates all
+Step 1/2/3/Feedback/FIFO-Queue operations to `WorkbenchEngine` (`workbench_engine.py`).
+
+Preserves 100% backward compatibility with all legacy `workbench_server.py` routes and
+module-level symbols (`app`, `DEFAULT_SECTOR_DIR`, `DEFAULT_OPT_JSON`, `DEFAULT_WORKER_PY`,
+`TranslateSpecReq`, `SubmitJobReq`, `HumanGateReq`, `_job_mgr`, `_trace`, `_jobs`).
 """
 
-import json
+from contextlib import asynccontextmanager
 from pathlib import Path
 import sys
+import threading
 from typing import Any, Dict, Optional
 
-from fastapi import FastAPI, HTTPException
-from fastapi.responses import HTMLResponse
-from pydantic import BaseModel
+from fastapi import FastAPI, HTTPException, Query
+from fastapi.responses import HTMLResponse, Response
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, ConfigDict, Field
 
 SIM_MCP_DIR = Path(__file__).resolve().parent
 TOOLS_DIR = SIM_MCP_DIR.parent
 OPT_DIR = TOOLS_DIR / "sim_optimizer"
 SECTOR_DIR = TOOLS_DIR / "sector_builder"
+STATIC_DIR = SIM_MCP_DIR / "workbench_static"
+
 for _p in (str(SIM_MCP_DIR), str(OPT_DIR), str(SECTOR_DIR)):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-from nl_agent import translate_nl_to_optimization_spec  # noqa: E402
-from intersect_exporter import approve_and_export_intersect_bundle  # noqa: E402
-from spec_and_solver import BackgroundJobManager, default_sector_demo_joint_spec  # noqa: E402
-from trace_logger import TraceLogger  # noqa: E402
+from workbench_engine import (  # noqa: E402
+    DEFAULT_SECTOR_DIR,
+    DEFAULT_WORKER_PY,
+    WorkbenchEngine,
+)
+from workbench_v6_ext import WorkbenchV6Extension  # noqa: E402
 
-import os
-DEFAULT_SECTOR_DIR = Path(os.environ.get("RES_SIM_SECTOR_DIR", str(SECTOR_DIR / "runs" / "sector_demo_opt1_bhp_1y")))
-DEFAULT_OPT_JSON = DEFAULT_SECTOR_DIR / "opt_runs" / "sector_demo_phase3" / "optimization_results.json"
-DEFAULT_WORKER_PY = os.environ.get("SIM_MCP_WORKER_PYTHON", sys.executable)
+DEFAULT_OPT_JSON = DEFAULT_SECTOR_DIR / "opt_runs" / "sector_demo_phase3_live" / "optimization_results.json"
 
-app = FastAPI(title="SECTOR_DEMO 3D Optimization & Human-Gate Workbench (Phase 3 / P1)")
-_job_mgr = BackgroundJobManager(SIM_MCP_DIR / "runtime" / "opt_jobs")
-_trace = TraceLogger(run_id="workbench_live")
+_engine_lock = threading.Lock()
+_engine_singleton: Optional[WorkbenchEngine] = None
+
+
+def get_engine() -> WorkbenchEngine:
+    """Return the process-wide singleton WorkbenchEngine (lazy initialization)."""
+    global _engine_singleton
+    with _engine_lock:
+        if _engine_singleton is None:
+            _engine_singleton = WorkbenchEngine()
+        return _engine_singleton
+
+
+def set_engine(engine: Optional[WorkbenchEngine]) -> None:
+    """Override or reset the process-wide singleton WorkbenchEngine."""
+    global _engine_singleton
+    with _engine_lock:
+        _engine_singleton = engine
 
 
 class TranslateSpecReq(BaseModel):
-    nl_prompt: str
-    sector_dir: str = str(DEFAULT_SECTOR_DIR)
+    model_config = ConfigDict(extra="allow")
+
+    nl_prompt: str = ""
+    sector_dir: Optional[str] = None
+    form_overrides: Optional[Dict[str, Any]] = None
 
 
 class SubmitJobReq(BaseModel):
-    sector_dir: str = str(DEFAULT_SECTOR_DIR)
+    model_config = ConfigDict(extra="allow")
+
+    sector_dir: Optional[str] = None
     nl_prompt: Optional[str] = None
     n_init_samples: int = 8
     n_refine_samples: int = 4
     n_procs: int = 8
+    form_overrides: Optional[Dict[str, Any]] = None
+    spec_override: Optional[Dict[str, Any]] = None
 
 
 class HumanGateReq(BaseModel):
-    opt_results_json: str = str(DEFAULT_OPT_JSON)
+    model_config = ConfigDict(extra="allow")
+
+    opt_results_json: Optional[str] = None
     eval_id: str
     action: str = "preview"  # preview | approve | reject
     approved_by: Optional[str] = None
@@ -65,205 +91,557 @@ class HumanGateReq(BaseModel):
     dry_run: bool = True
 
 
-WORKBENCH_HTML = """<!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>油藏三维扇区优化与人工闸门工作台</title>
-<style>
-  :root {
-    --bg:#FAF8F5; --card:#FFFFFF; --border:#E4DFD5; --text:#2C3038; --muted:#5E6570;
-    --blue:#1F4E79; --blue-soft:#EDF3F9; --amber:#9A5718; --amber-soft:#FBF2E4; --amber-bd:#E8C99B;
-  }
-  * { box-sizing:border-box; }
-  body { margin:0; padding:24px; background:var(--bg); color:var(--text);
-         font-family:-apple-system,BlinkMacSystemFont,"Microsoft YaHei",sans-serif; }
-  .wrap { max-width:1280px; margin:0 auto; }
-  .header { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:18px; }
-  h1 { margin:0; font-size:21px; }
-  .sub { color:var(--muted); font-size:13px; margin-top:4px; }
-  .stepper { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:18px; }
-  .step { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px 16px; cursor:pointer; }
-  .step.active { border-color:var(--blue); background:var(--blue-soft); }
-  .step .k { font-size:11.5px; color:var(--muted); font-weight:700; }
-  .step .t { font-size:14.5px; font-weight:700; color:var(--blue); margin-top:3px; }
-  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px 24px; margin-bottom:16px; }
-  h2 { margin:0 0 12px; font-size:16px; color:var(--blue); }
-  textarea, input { width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:8px; font-size:13.5px; background:#FFFEFC; }
-  .row { display:flex; gap:10px; margin-top:12px; align-items:center; flex-wrap:wrap; }
-  .btn { padding:9px 16px; border-radius:8px; border:1px solid var(--blue); background:var(--blue); color:#FFF; font-weight:600; cursor:pointer; font-size:13.5px; }
-  .btn.sec { background:#FFF; color:var(--blue); }
-  .btn.amber { background:var(--amber-soft); color:var(--amber); border-color:var(--amber-bd); }
-  .gate-box { background:var(--amber-soft); border:1px solid var(--amber-bd); border-radius:10px; padding:14px 16px; color:var(--amber); font-size:13px; }
-  table { width:100%; border-collapse:collapse; font-size:13px; margin-top:10px; }
-  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--border); }
-  th { background:#F5F2EB; font-weight:600; }
-  pre { background:#F6F4EE; border:1px solid var(--border); border-radius:8px; padding:12px; font-size:12px; overflow:auto; max-height:300px; }
-  .hidden { display:none; }
-</style>
-</head>
-<body>
-<div class="wrap">
-  <div class="header">
-    <div>
-      <h1>SECTOR_DEMO 三维扇区联合优化与人工闸门工作台</h1>
-      <div class="sub">暖白极简三步顺序流 · 独立分离作业进程 · 经工程师确认后方导出全区 INTERSECT 补丁</div>
-    </div>
-    <div id="statusPill" class="sub">加载中...</div>
-  </div>
+class MeasureActionReq(BaseModel):
+    model_config = ConfigDict(extra="allow")
 
-  <div class="stepper">
-    <div id="st1" class="step active" onclick="showStep(1)"><div class="k">STEP 1</div><div class="t">目标与约束配置</div></div>
-    <div id="st2" class="step" onclick="showStep(2)"><div class="k">STEP 2</div><div class="t">后台优化与 Pareto 比选</div></div>
-    <div id="st3" class="step" onclick="showStep(3)"><div class="k">STEP 3 · 人工闸门</div><div class="t">终审确认与 INTERSECT 导出</div></div>
-  </div>
-
-  <div id="pane1" class="card">
-    <h2>1. 自然语言需求转译与硬约束核对</h2>
-    <textarea id="nlInput" rows="3">控水优先，要求核心井含水不超过18%，总注水不超过105%，最多2项措施，6轮探索3轮精优</textarea>
-    <div class="row">
-      <button class="btn sec" onclick="translateSpec()">转译为 OptimizationSpec</button>
-      <button class="btn" onclick="submitJob()">解锁并启动后台独立优化作业</button>
-    </div>
-    <pre id="specOut">点击“转译为 OptimizationSpec”查看结构化约束与变量边界...</pre>
-  </div>
-
-  <div id="pane2" class="card hidden">
-    <h2>2. 最新三维优化 Pareto Top 3 与后台作业队列</h2>
-    <div id="recSummary" class="sub"></div>
-    <table>
-      <thead><tr><th>编号</th><th>定位</th><th>365d 日增油</th><th>365d 产水变化</th><th>含水</th><th>措施组合</th><th>操作</th></tr></thead>
-      <tbody id="top3Body"></tbody>
-    </table>
-    <h2 style="margin-top:18px;">后台分离作业队列</h2>
-    <pre id="jobsOut">[]</pre>
-  </div>
-
-  <div id="pane3" class="card hidden">
-    <h2>3. 人工闸门终审与 INTERSECT 全区补丁导出</h2>
-    <div class="gate-box">
-      <strong>安全护栏</strong>：默认仅预览全区 <code>my_injection_rates_*.csv</code> 与 <code>MEASURE_*_IX.ixf</code> 映射片段，绝不直接覆写生产原文件。请填写审签人并核对 Diff 后再点击正式签认导出。
-    </div>
-    <div class="row">
-      <input id="evalIdIn" placeholder="候选方案编号（如 eval_009）" style="max-width:220px;" value="eval_009" />
-      <input id="approverIn" placeholder="审签工程师姓名" style="max-width:220px;" />
-      <input id="noteIn" placeholder="审签意见（选填）" style="flex:1;" />
-    </div>
-    <div class="row">
-      <button class="btn sec" onclick="runGate('preview', true)">1. 预览 Diff 与全局坐标映射 (dry_run)</button>
-      <button class="btn amber" onclick="runGate('approve', false)">2. 签认通过并导出 INTERSECT 复核包</button>
-    </div>
-    <pre id="gateOut">等待预览或签认...</pre>
-  </div>
-</div>
-<script>
-function showStep(n) {
-  [1,2,3].forEach(i => {
-    document.getElementById('pane'+i).classList.toggle('hidden', i!==n);
-    document.getElementById('st'+i).classList.toggle('active', i===n);
-  });
-  if (n===2) loadStatus();
-}
-async function loadStatus() {
-  const r = await fetch('/api/status'); const d = await r.json();
-  document.getElementById('statusPill').textContent = 'BHP对账误差: ' + (d.bhp_oil_rel_mae_pct ?? 'N/A') + '% · 作业数: ' + d.jobs.length;
-  document.getElementById('jobsOut').textContent = JSON.stringify(d.jobs, null, 2);
-  const tb = document.getElementById('top3Body'); tb.innerHTML = '';
-  (d.top3 || []).forEach(x => {
-    const tr = document.createElement('tr');
-    tr.innerHTML = `<td><b>${x.eval_id}</b></td><td>${x.role_tag||''}</td><td><b>${x.delta_oil_bopd>=0?'+':''}${x.delta_oil_bopd} bopd</b></td><td>${x.delta_water_bwpd>=0?'+':''}${x.delta_water_bwpd} bwpd</td><td>${x.sector_wct_pct}%</td><td>${(x.selected_measures||[]).join(', ')}</td><td><button class="btn sec" onclick="pickEval('${x.eval_id}')">送入终审</button></td>`;
-    tb.appendChild(tr);
-  });
-}
-function pickEval(eid) { document.getElementById('evalIdIn').value = eid; showStep(3); }
-async function translateSpec() {
-  const r = await fetch('/api/translate-spec', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({nl_prompt: document.getElementById('nlInput').value})});
-  document.getElementById('specOut').textContent = JSON.stringify(await r.json(), null, 2);
-}
-async function submitJob() {
-  const r = await fetch('/api/jobs/submit', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({nl_prompt: document.getElementById('nlInput').value})});
-  alert('后台优化作业已提交: ' + JSON.stringify(await r.json()));
-  showStep(2);
-}
-async function runGate(action, dryRun) {
-  const body = {eval_id: document.getElementById('evalIdIn').value, action, approved_by: document.getElementById('approverIn').value || null, note: document.getElementById('noteIn').value, dry_run: dryRun};
-  const r = await fetch('/api/human-gate/export', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
-  document.getElementById('gateOut').textContent = JSON.stringify(await r.json(), null, 2);
-}
-loadStatus();
-</script>
-</body>
-</html>
-"""
+    measure_type: str
+    params: Dict[str, Any] = Field(default_factory=dict)
+    target_month: Optional[str] = None
 
 
-@app.get("/", response_class=HTMLResponse)
-def index() -> str:
-    return WORKBENCH_HTML
+class OptTranslateReq(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
+    nl_prompt: str = ""
+    form_overrides: Optional[Dict[str, Any]] = None
+    sector_dir: Optional[str] = None
 
 
-@app.get("/api/status")
-def api_status() -> Dict[str, Any]:
-    top3 = []
-    if DEFAULT_OPT_JSON.is_file():
-        d = json.loads(DEFAULT_OPT_JSON.read_text(encoding="utf-8"))
-        top3 = d.get("top3_finalists") or []
-    bhp_mae = None
-    rec_p = DEFAULT_SECTOR_DIR / "reconciliation_report.json"
-    if rec_p.is_file():
-        bhp_mae = (json.loads(rec_p.read_text(encoding="utf-8")).get("sector_totals") or {}).get("oil_rel_mae_pct")
-    return {"bhp_oil_rel_mae_pct": bhp_mae, "top3": top3, "jobs": _job_mgr.list_jobs()}
+class OptSubmitReq(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
+    nl_prompt: Optional[str] = None
+    form_overrides: Optional[Dict[str, Any]] = None
+    spec_override: Optional[Dict[str, Any]] = None
+    n_init_samples: Optional[int] = None
+    n_refine_samples: Optional[int] = None
+    n_procs: int = 8
+    sector_dir: Optional[str] = None
+    passcode: str = ""
 
 
-@app.post("/api/translate-spec")
-def api_translate_spec(req: TranslateSpecReq) -> Dict[str, Any]:
-    return translate_nl_to_optimization_spec(req.nl_prompt, sector_dir=req.sector_dir)
+class FeedbackReq(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
+    feedback_type: str = "交互建议"
+    message: str = ""
+    rating: Optional[str] = None
+    author: Optional[str] = None
+    step: str = "step1"
+    well: Optional[str] = None
+    job_id: Optional[str] = None
+    measure_params: Optional[Dict[str, Any]] = None
+    metric_snapshot: Optional[Dict[str, Any]] = None
 
 
-@app.post("/api/jobs/submit")
-def api_submit_job(req: SubmitJobReq) -> Dict[str, Any]:
-    if req.nl_prompt:
-        spec = translate_nl_to_optimization_spec(req.nl_prompt, sector_dir=req.sector_dir)["spec"]
-    else:
-        spec = default_sector_demo_joint_spec(req.sector_dir, req.n_init_samples, req.n_refine_samples, req.n_procs)
-    specs_d = SIM_MCP_DIR / "runtime" / "opt_specs"
-    specs_d.mkdir(parents=True, exist_ok=True)
-    spec_p = specs_d / "wb_spec.json"
-    spec_p.write_text(json.dumps(spec, indent=2, ensure_ascii=False), encoding="utf-8")
-    out_d = Path(req.sector_dir) / "opt_runs" / "wb_detached_latest"
-    cmd = [DEFAULT_WORKER_PY, "-B", str(OPT_DIR / "joint_optimizer.py"), "--sector-dir", req.sector_dir, "--spec-json", str(spec_p), "--out-dir", str(out_d)]
-    jid = _job_mgr.submit_command("joint_3d_optimization", cmd=cmd, result_file=out_d / "optimization_results.json")
-    return {"job_id": jid, "status": "RUNNING", "execution_mode": "detached_process"}
+class AfiScanReq(BaseModel):
+    afi_path: str
 
 
-@app.get("/api/jobs/{job_id}")
-def api_poll_job(job_id: str) -> Dict[str, Any]:
-    try:
-        return _job_mgr.poll_status(job_id)
-    except KeyError as exc:
-        raise HTTPException(status_code=404, detail=str(exc))
+class CaseSaveReq(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
+    caseId: str
+    caseName: str = ""
 
 
-@app.post("/api/jobs/{job_id}/cancel")
-def api_cancel_job(job_id: str) -> Dict[str, Any]:
-    try:
-        return _job_mgr.cancel(job_id)
-    except KeyError as exc:
-        raise HTTPException(status_code=404, detail=str(exc))
+class AgentChatReq(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
+    message: str
+    llm_profile: str = "deepseek_api"
+    model: Optional[str] = None
+    context: Optional[Dict[str, Any]] = None
 
 
-@app.post("/api/human-gate/export")
-def api_human_gate_export(req: HumanGateReq) -> Dict[str, Any]:
-    try:
-        return approve_and_export_intersect_bundle(
-            opt_results_json=req.opt_results_json,
-            eval_id=req.eval_id,
-            action=req.action,
-            approved_by=req.approved_by,
-            note=req.note,
-            dry_run=req.dry_run,
-            trace_logger=_trace,
+class HmObsUploadReq(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
+    wells_csv: Optional[str] = None
+    plt_csv: Optional[str] = None
+    source_name: Optional[str] = None
+    pressure_unit: str = "auto"
+    use_sector_sample: bool = False
+    include_sample_plt: bool = False
+
+
+class HmRunReq(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
+    stage: str = "opm_bhp"  # gpsnet | opm_bhp
+    rounds: int = 3
+    damping: float = 0.75
+    min_mult: float = 0.03
+    max_mult: float = 3.00
+    use_plt: bool = True
+
+
+class HmLockBaselineReq(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
+    baseline_name: Optional[str] = None
+    note: str = ""
+
+
+class SectorSliceReq(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
+    afi_path: str
+    sector_name: Optional[str] = None
+    roi_mode: str = "nearest"  # wells | nearest | box
+    core_wells: Optional[Any] = None
+    center_well: Optional[str] = None
+    n_neighbors: int = 12
+    box_ijk: Optional[Any] = None
+    pad_ij: int = 4
+    coarsen_ijk: Any = Field(default_factory=lambda: [2, 2, 2])
+    prod_control: str = "bhp"
+    restart_step: Optional[int] = None
+    end_date: str = "2027-01-01"
+    dry_run: bool = True
+    auto_activate: bool = True
+
+
+class SectorActivateReq(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
+    sector_id: Optional[str] = None
+    sector_dir: Optional[str] = None
+
+
+class JutulRunReq(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
+    water_weight: float = 0.25
+    max_steps: int = 0
+    sector_id: Optional[str] = None
+
+
+def create_app(engine: Optional[WorkbenchEngine] = None) -> FastAPI:
+    """Create FastAPI app wired to an injected WorkbenchEngine or the lazy singleton."""
+
+    def _eng() -> WorkbenchEngine:
+        return engine if engine is not None else get_engine()
+
+    def _v6() -> WorkbenchV6Extension:
+        eng = _eng()
+        ext = getattr(eng, "_v6_ext", None)
+        if ext is None:
+            ext = WorkbenchV6Extension(eng)
+            setattr(eng, "_v6_ext", ext)
+        return ext
+
+    @asynccontextmanager
+    async def lifespan(_app: FastAPI):
+        # Ensure engine initializes on server boot (e.g. startup orphan adoption).
+        _eng()
+        yield
+
+    fastapi_app = FastAPI(
+        title="3D Reservoir Simulation & Optimization LAN Workbench",
+        lifespan=lifespan,
+    )
+
+    fastapi_app.mount(
+        "/static",
+        StaticFiles(directory=str(STATIC_DIR), check_dir=False),
+        name="static",
+    )
+
+    @fastapi_app.get("/", response_class=HTMLResponse)
+    def index() -> HTMLResponse:
+        index_p = STATIC_DIR / "index.html"
+        if index_p.is_file():
+            return HTMLResponse(
+                content=index_p.read_text(encoding="utf-8"),
+                status_code=200,
+                media_type="text/html; charset=utf-8",
+            )
+        placeholder = (
+            "<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'/>"
+            "<title>SECTOR_DEMO Workbench</title></head>"
+            "<body style='font-family:sans-serif;background:#FAF8F5;color:#2C3038;padding:32px;'>"
+            "<h1>SECTOR_DEMO 油藏数模与优化工作台</h1>"
+            "<p>静态界面文件 <code>workbench_static/index.html</code> 尚未就绪。</p>"
+            "</body></html>"
         )
-    except Exception as exc:
-        raise HTTPException(status_code=400, detail=str(exc))
+        return HTMLResponse(content=placeholder, status_code=503, media_type="text/html; charset=utf-8")
+
+    @fastapi_app.get("/api/status")
+    def api_status() -> Dict[str, Any]:
+        return _eng().get_status_summary()
+
+    @fastapi_app.get("/api/overview")
+    def api_overview(scenario: str = Query(default="bhp_1y")) -> Dict[str, Any]:
+        try:
+            return _eng().get_overview(scenario=scenario)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+
+    @fastapi_app.get("/api/measure/wells")
+    def api_measure_wells() -> Dict[str, Any]:
+        return _eng().list_measure_wells()
+
+    @fastapi_app.get("/api/measure/trials")
+    def api_measure_trials(limit: int = Query(default=8, ge=1, le=50)) -> Dict[str, Any]:
+        return _eng().list_measure_trials(limit=limit)
+
+    @fastapi_app.post("/api/measure/preview")
+    def api_measure_preview(req: MeasureActionReq) -> Dict[str, Any]:
+        try:
+            return _eng().preview_measure(req.model_dump())
+        except (ValueError, TypeError) as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+
+    @fastapi_app.post("/api/measure/run")
+    def api_measure_run(req: MeasureActionReq) -> Dict[str, Any]:
+        try:
+            return _eng().enqueue_measure_run(req.model_dump())
+        except (ValueError, TypeError) as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+
+    @fastapi_app.get("/api/jobs")
+    def api_list_jobs(limit: int = Query(default=50, ge=1, le=500)) -> Dict[str, Any]:
+        eng = _eng()
+        return {
+            "jobs": eng.list_jobs(limit=limit),
+            "queue": eng.queue_summary(),
+        }
+
+    @fastapi_app.get("/api/jobs/{job_id}")
+    def api_poll_job(job_id: str) -> Dict[str, Any]:
+        try:
+            return _eng().get_job(job_id)
+        except KeyError as exc:
+            raise HTTPException(status_code=404, detail=str(exc))
+
+    @fastapi_app.post("/api/jobs/submit")
+    def api_submit_job(req: SubmitJobReq) -> Dict[str, Any]:
+        try:
+            return _eng().submit_opt_job(req.model_dump(), require_passcode=False)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+
+    @fastapi_app.post("/api/jobs/{job_id}/cancel")
+    def api_cancel_job(job_id: str) -> Dict[str, Any]:
+        try:
+            return _eng().cancel_job(job_id)
+        except KeyError as exc:
+            raise HTTPException(status_code=404, detail=str(exc))
+
+    @fastapi_app.post("/api/translate-spec")
+    def api_translate_spec(req: TranslateSpecReq) -> Dict[str, Any]:
+        try:
+            return _eng().translate_opt_spec(
+                nl_prompt=req.nl_prompt,
+                form_overrides=req.form_overrides,
+                sector_dir=req.sector_dir,
+            )
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+
+    @fastapi_app.get("/api/opt/latest")
+    def api_opt_latest() -> Dict[str, Any]:
+        return _eng().get_latest_optimization()
+
+    @fastapi_app.post("/api/opt/translate")
+    def api_opt_translate(req: OptTranslateReq) -> Dict[str, Any]:
+        try:
+            return _eng().translate_opt_spec(
+                nl_prompt=req.nl_prompt,
+                form_overrides=req.form_overrides,
+                sector_dir=req.sector_dir,
+            )
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+
+    @fastapi_app.post("/api/opt/submit")
+    def api_opt_submit(req: OptSubmitReq) -> Dict[str, Any]:
+        try:
+            return _eng().submit_opt_job(req.model_dump(), require_passcode=True)
+        except PermissionError as exc:
+            raise HTTPException(status_code=403, detail=str(exc))
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+
+    @fastapi_app.post("/api/human-gate/export")
+    def api_human_gate_export(req: HumanGateReq) -> Dict[str, Any]:
+        try:
+            return _eng().human_gate_action(req.model_dump())
+        except PermissionError as exc:
+            raise HTTPException(status_code=403, detail=str(exc))
+        except (ValueError, TypeError) as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+        except Exception as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+
+    @fastapi_app.get("/api/human-gate/download/{eval_id}")
+    def api_human_gate_download(
+        eval_id: str,
+        opt_results_json: Optional[str] = Query(default=None),
+    ) -> Response:
+        try:
+            zip_bytes, filename = _eng().build_human_gate_zip(
+                eval_id=eval_id,
+                opt_results_json=opt_results_json,
+            )
+            return Response(
+                content=zip_bytes,
+                media_type="application/zip",
+                headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+            )
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+        except PermissionError as exc:
+            raise HTTPException(status_code=403, detail=str(exc))
+        except FileNotFoundError as exc:
+            raise HTTPException(status_code=404, detail=str(exc))
+
+    @fastapi_app.post("/api/feedback")
+    def api_add_feedback(req: FeedbackReq) -> Dict[str, Any]:
+        try:
+            return _eng().add_feedback(req.model_dump())
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+
+    @fastapi_app.get("/api/feedback")
+    def api_list_feedback(
+        feedback_type: Optional[str] = Query(default=None),
+        step: Optional[str] = Query(default=None),
+        limit: int = Query(default=200, ge=1, le=2000),
+    ) -> Dict[str, Any]:
+        return _eng().list_feedback(feedback_type=feedback_type, step=step, limit=limit)
+
+    @fastapi_app.get("/api/feedback/export")
+    def api_export_feedback() -> Response:
+        csv_text = _eng().export_feedback_csv()
+        return Response(
+            content=csv_text,
+            media_type="text/csv; charset=utf-8",
+            headers={"Content-Disposition": 'attachment; filename="workbench_feedback.csv"'},
+        )
+
+    # ==================== V6 PETREL RE WORKBENCH APIs ====================
+    @fastapi_app.get("/api/afi/presets")
+    def api_afi_presets() -> Dict[str, Any]:
+        return _v6().list_afi_presets()
+
+    @fastapi_app.get("/api/afi/browse")
+    def api_afi_browse(path: Optional[str] = Query(default=None)) -> Dict[str, Any]:
+        try:
+            return _v6().browse_directory(dir_path=path)
+        except PermissionError as exc:
+            raise HTTPException(status_code=403, detail=str(exc))
+        except FileNotFoundError as exc:
+            raise HTTPException(status_code=404, detail=str(exc))
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+
+    @fastapi_app.post("/api/afi/scan")
+    def api_afi_scan(req: AfiScanReq) -> Dict[str, Any]:
+        try:
+            return _v6().scan_afi(req.afi_path)
+        except PermissionError as exc:
+            raise HTTPException(status_code=403, detail=str(exc))
+        except FileNotFoundError as exc:
+            raise HTTPException(status_code=404, detail=str(exc))
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+
+    @fastapi_app.get("/api/grid/meta")
+    def api_grid_meta() -> Dict[str, Any]:
+        return _v6().get_grid_meta()
+
+    @fastapi_app.get("/api/grid/slice")
+    def api_grid_slice(
+        axis: str = Query(default="K"),
+        index: int = Query(default=18, ge=1, le=200),
+        prop: str = Query(default="PERMX"),
+    ) -> Dict[str, Any]:
+        try:
+            return _v6().get_grid_slice(axis=axis, index=index, prop=prop)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+
+    @fastapi_app.get("/api/grid/volume")
+    def api_grid_volume(
+        prop: str = Query(default="PERMX"),
+        stride_i: int = Query(default=2, ge=1, le=6),
+        stride_j: int = Query(default=1, ge=1, le=4),
+        stride_k: int = Query(default=2, ge=1, le=6),
+    ) -> Dict[str, Any]:
+        try:
+            return _v6().get_grid_volume(prop=prop, stride_i=stride_i, stride_j=stride_j, stride_k=stride_k)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+
+    @fastapi_app.get("/api/pipeline/status")
+    def api_pipeline_status() -> Dict[str, Any]:
+        return _v6().get_pipeline_status()
+
+    @fastapi_app.get("/api/cases")
+    def api_cases_list() -> Dict[str, Any]:
+        return _v6().list_cases()
+
+    @fastapi_app.post("/api/cases/save")
+    def api_cases_save(req: CaseSaveReq) -> Dict[str, Any]:
+        try:
+            return _v6().save_case(req.model_dump())
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+
+    @fastapi_app.delete("/api/cases/{case_id}")
+    def api_cases_delete(case_id: str) -> Dict[str, Any]:
+        try:
+            return _v6().delete_case(case_id)
+        except KeyError as exc:
+            raise HTTPException(status_code=404, detail=str(exc))
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+
+    @fastapi_app.get("/api/agent/status")
+    def api_agent_status() -> Dict[str, Any]:
+        return _v6().get_agent_status(reload_env=True)
+
+    @fastapi_app.post("/api/agent/chat")
+    def api_agent_chat(req: AgentChatReq) -> Dict[str, Any]:
+        try:
+            return _v6().agent_chat(
+                message=req.message,
+                llm_profile=req.llm_profile,
+                model_override=req.model,
+                context=req.context,
+            )
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+
+    # ==================== LIGHTWEIGHT HISTORY MATCHING APIs (SCENARIO A) ====================
+    @fastapi_app.get("/api/hm/obs/status")
+    def api_hm_status() -> Dict[str, Any]:
+        return _v6().get_hm_status()
+
+    @fastapi_app.get("/api/hm/obs/template")
+    def api_hm_template(kind: str = Query(default="wells")) -> Response:
+        fname, csv_text = _v6().get_hm_template(kind=kind)
+        return Response(
+            content=csv_text,
+            media_type="text/csv; charset=utf-8",
+            headers={"Content-Disposition": 'attachment; filename="{}"'.format(fname)},
+        )
+
+    @fastapi_app.post("/api/hm/obs/upload")
+    def api_hm_upload(req: HmObsUploadReq) -> Dict[str, Any]:
+        try:
+            return _v6().upload_hm_observations(
+                wells_csv=req.wells_csv,
+                plt_csv=req.plt_csv,
+                source_name=req.source_name,
+                pressure_unit=req.pressure_unit,
+                use_sector_sample=req.use_sector_sample,
+                include_sample_plt=req.include_sample_plt,
+            )
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+
+    @fastapi_app.delete("/api/hm/obs/plt")
+    def api_hm_clear_plt() -> Dict[str, Any]:
+        return _v6().clear_hm_plt()
+
+    @fastapi_app.post("/api/hm/run")
+    def api_hm_run(req: HmRunReq) -> Dict[str, Any]:
+        try:
+            return _v6().run_history_match(
+                stage=req.stage,
+                rounds=req.rounds,
+                damping=req.damping,
+                min_mult=req.min_mult,
+                max_mult=req.max_mult,
+                use_plt=req.use_plt,
+            )
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+
+    @fastapi_app.post("/api/hm/lock_baseline")
+    def api_hm_lock_baseline(req: HmLockBaselineReq) -> Dict[str, Any]:
+        try:
+            return _v6().lock_hm_baseline(
+                baseline_name=req.baseline_name,
+                note=req.note,
+            )
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+
+    # ==================== GENERIC .AFI 3D SECTOR SLICER & MULTI-SECTOR APIs (P2) ====================
+    @fastapi_app.get("/api/afi/inspect")
+    def api_afi_inspect(
+        afi_path: str = Query(...),
+        force_refresh: bool = Query(default=False),
+    ) -> Dict[str, Any]:
+        try:
+            return _v6().inspect_afi(afi_path=afi_path, force_refresh=force_refresh)
+        except PermissionError as exc:
+            raise HTTPException(status_code=403, detail=str(exc))
+        except FileNotFoundError as exc:
+            raise HTTPException(status_code=404, detail=str(exc))
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+
+    @fastapi_app.post("/api/sector/slice")
+    def api_sector_slice(req: SectorSliceReq) -> Dict[str, Any]:
+        try:
+            return _v6().slice_sector_from_afi(req.model_dump())
+        except PermissionError as exc:
+            raise HTTPException(status_code=403, detail=str(exc))
+        except FileNotFoundError as exc:
+            raise HTTPException(status_code=404, detail=str(exc))
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+
+    @fastapi_app.get("/api/sectors")
+    def api_sectors_list() -> Dict[str, Any]:
+        return _v6().list_sectors()
+
+    @fastapi_app.post("/api/sectors/activate")
+    def api_sectors_activate(req: SectorActivateReq) -> Dict[str, Any]:
+        try:
+            return _v6().activate_sector(sector_id=req.sector_id, sector_dir=req.sector_dir)
+        except PermissionError as exc:
+            raise HTTPException(status_code=403, detail=str(exc))
+        except FileNotFoundError as exc:
+            raise HTTPException(status_code=404, detail=str(exc))
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+
+    # ==================== JUTULDARCY 3D ADJOINT SENSITIVITY APIs (C2) ====================
+    @fastapi_app.get("/api/opt/jutul/latest")
+    def api_opt_jutul_latest() -> Dict[str, Any]:
+        return _v6().get_latest_jutul()
+
+    @fastapi_app.post("/api/opt/jutul/run")
+    def api_opt_jutul_run(req: JutulRunReq) -> Dict[str, Any]:
+        try:
+            return _v6().run_jutul_sensitivity(
+                water_weight=req.water_weight,
+                max_steps=req.max_steps,
+                sector_id=req.sector_id,
+            )
+        except FileNotFoundError as exc:
+            raise HTTPException(status_code=404, detail=str(exc))
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+
+    return fastapi_app
+
+
+app = create_app()
+
+
+def __getattr__(name: str) -> Any:
+    """Lazy backward-compatible exports for legacy module-level symbols."""
+    if name == "_jobs":
+        return get_engine()._jobs
+    if name == "_job_mgr":
+        return get_engine()._job_mgr
+    if name == "_trace":
+        return get_engine().trace
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

@@ -606,7 +606,7 @@ def run_extract_summary(
             case_id = str(w_cfg.get("case_id") or well)
             plan_version = str(w_cfg.get("plan_version") or default_map_cfg.get("plan_version") or stem)
             evidence_version = str(w_cfg.get("evidence_version") or default_map_cfg.get("evidence_version") or "v1")
-            unit_id = str(w_cfg.get("unit_id") or default_map_cfg.get("unit_id") or "SHUAIBA")
+            unit_id = str(w_cfg.get("unit_id") or default_map_cfg.get("unit_id") or "DEMO_UNIT")
             target_month_override = w_cfg.get("target_month") or default_map_cfg.get("target_month")
             start_date_str = w_cfg.get("start_date") or default_map_cfg.get("start_date")
             run_start_date = _parse_iso_date(start_date_str) if start_date_str else first_step_date

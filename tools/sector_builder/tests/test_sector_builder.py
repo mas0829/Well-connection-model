@@ -144,6 +144,27 @@ class TestMeasureTemplates(unittest.TestCase):
         self.assertTrue(r4["precheck_passed"])
         self.assertIn("WCONINJE", r4["unified_diff"])
 
+        # 4b. acidizing (Track A1 with WPIMULT + Track B skin-to-multiplier conversion)
+        r4a = mt.apply_sector_measure_patch(
+            self.tmpdir,
+            "acidizing",
+            {"well": "PRD_10", "track": "A1", "pi_multiplier": 1.85, "target_month": "2026-06"},
+            dry_run=True,
+        )
+        self.assertTrue(r4a["precheck_passed"])
+        self.assertIn("WPIMULT", r4a["unified_diff"])
+        self.assertIn("ACTIONX", r4a["unified_diff"])
+
+        r4b = mt.apply_sector_measure_patch(
+            self.tmpdir,
+            "acidizing",
+            {"well": "PRD_04", "track": "B", "skin_before": 7.0, "skin_after": 0.0},
+            dry_run=True,
+        )
+        self.assertTrue(r4b["precheck_passed"])
+        self.assertIn("WELOPEN", r4b["unified_diff"])
+        self.assertIn("2.0000", r4b["unified_diff"])
+
         # 5. Out-of-bounds global I rejected cleanly
         r_bad = mt.apply_sector_measure_patch(
             self.tmpdir,
@@ -178,12 +199,12 @@ class TestMeasureTemplates(unittest.TestCase):
         # 6b. P1-2 new_well + rich sidetrack with separate shut_original_month (drilling downtime!)
         r_nw = mt.apply_sector_measure_patch(
             self.tmpdir, "new_well",
-            {"well": "PRD_NEW1", "role": "PRD", "control_mode": "BHP", "bhp_psi": 2500.0,
+            {"well": "NEW_WELL_01", "role": "PRD", "control_mode": "BHP", "bhp_psi": 2500.0,
              "target_month": "2026-07", "cells": [{"i_loc": 40, "j_loc": 20, "k_loc": 35, "cf": 15.0}]},
             dry_run=True,
         )
         self.assertTrue(r_nw["precheck_passed"])
-        self.assertIn("PRD_NEW1", r_nw["unified_diff"])
+        self.assertIn("NEW_WELL_01", r_nw["unified_diff"])
         self.assertIn("ACTIONX", r_nw["unified_diff"])
 
         r_st2 = mt.apply_sector_measure_patch(
@@ -205,8 +226,8 @@ class TestMeasureTemplates(unittest.TestCase):
 
 class TestOpmAdapterAndVerifiedRuns(unittest.TestCase):
     def test_win_to_wsl_path_chinese(self):
-        wsl_p = oa.win_to_wsl_path(r"C:\sim_workspace\中文项目\tools\sector_builder")
-        self.assertEqual(wsl_p, "/mnt/c/sim_workspace/中文项目/tools/sector_builder")
+        wsl_p = oa.win_to_wsl_path(r"D:\demo_workspace\中文目录\sector_builder")
+        self.assertEqual(wsl_p, "/mnt/d/demo_workspace/中文目录/sector_builder")
 
     def test_verified_opt1_base_cross_scenario_outputs(self):
         opt1_rep_p = SECTOR_DIR / "runs" / "sector_demo_opt1_c222" / "reconciliation_report.json"
@@ -221,6 +242,140 @@ class TestOpmAdapterAndVerifiedRuns(unittest.TestCase):
         cmp = rs.compare_cross_scenario(r_opt1, r_base)
         self.assertTrue(cmp["oil_direction_match"])
         self.assertTrue(cmp["water_direction_match"])
+
+
+class TestHistoryMatchParserAndPltCalibration(unittest.TestCase):
+    def test_standard_intersect_headers_bar_conversion_and_missing_wbp9(self):
+        import history_match as hm
+
+        # 1. Standard INTERSECT CSV with WBP9 in bar
+        csv_bar = (
+            "DATE,WELL,WOPR,WWPR,WBHP_BAR,WBP9_BAR,WWIR\n"
+            "2026-01-01,PRD_02,2400,-5,230.0,255.0,0\n"
+            "2026-02-01,PRD_02,2350,150,228.0,252.0,0\n"
+        )
+        df, qc = hm.parse_history_wells_csv(csv_bar)
+        self.assertEqual(qc["n_wells"], 1)
+        self.assertEqual(qc["n_rows"], 2)
+        self.assertTrue(qc["has_wbhp"])
+        self.assertTrue(qc["has_wbp9"])
+        self.assertEqual(qc["control_recommendation"], "BHP")
+        # Negative WWPR clamped to 0, bar converted to psia (~3335.9)
+        self.assertAlmostEqual(float(df["wwpr_stbd"].iloc[0]), 0.0, places=4)
+        self.assertAlmostEqual(float(df["wbhp_psia"].iloc[0]), 230.0 * hm.BAR_TO_PSIA, places=1)
+        self.assertAlmostEqual(float(df["wbp9_psia"].iloc[0]), 255.0 * hm.BAR_TO_PSIA, places=1)
+
+        # 2. CSV without WBP9 -> cleanly skipped with warning
+        csv_no_p9 = (
+            "DATE,WELL,WOPR,WWPR,WWCT,WBHP\n"
+            "2026-01-01,PRD_10,1800,600,0.25,3350\n"
+        )
+        df2, qc2 = hm.parse_history_wells_csv(csv_no_p9)
+        self.assertFalse(qc2["has_wbp9"])
+        self.assertAlmostEqual(float(df2["wwct_pct"].iloc[0]), 25.0, places=2)
+
+    def test_optional_plt_parse_and_orthogonal_layer_cf_calibration(self):
+        import history_match as hm
+
+        plt_csv = (
+            "DATE,WELL,K_TOP,K_BOT,FLOW_FRAC_PCT\n"
+            "2026-01-15,PRD_10,1,20,30\n"
+            "2026-01-15,PRD_10,21,40,70\n"
+        )
+        recs, pqc = hm.parse_history_plt_csv(plt_csv)
+        self.assertTrue(pqc["ready"])
+        self.assertEqual(pqc["n_wells"], 1)
+        self.assertEqual(len(recs), 2)
+
+        with tempfile.TemporaryDirectory() as td:
+            td_p = Path(td)
+            (td_p / "include").mkdir(parents=True, exist_ok=True)
+            manifest = {
+                "existing_conns_by_well": {
+                    "PRD_10": [
+                        {"i_loc": 31, "j_loc": 7, "k_loc": 10},
+                        {"i_loc": 31, "j_loc": 7, "k_loc": 30},
+                    ]
+                }
+            }
+            (td_p / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+            cal = hm.calibrate_plt_layer_cf(td_p, recs, dry_run=True)
+            self.assertEqual(cal["n_wells_calibrated"], 1)
+            self.assertEqual(cal["n_connections"], 2)
+            self.assertIn("WPIMULT", cal["inc_preview"])
+            self.assertIn("31 7 30", cal["inc_preview"])
+            # Uniform prior -> K=30 (70% flow) gets >1.0 mult, K=10 (30% flow) gets <1.0 mult
+            w_info = cal["wells"][0]
+            self.assertLess(w_info["mult_min"], 1.0)
+            self.assertGreater(w_info["mult_max"], 1.0)
+
+
+class TestGenericAfiResolverAndRoi(unittest.TestCase):
+    def test_afi_parent_restart_inheritance_and_three_roi_modes(self):
+        import afi_resolver as ar
+
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            # Parent HM .afi holding PVT + Corey Imbibition
+            (d / "BASE_HM.afi").write_text(
+                'SIMULATION ix "BASE_HM" {\n'
+                '  INCLUDE "FIELD.gsg" { type="gsg" }\n'
+                '  INCLUDE "PVT_BASE.ixf" { type="ixf" }\n'
+                '  INCLUDE "COREY_IMBIB.ixf" { type="ixf" }\n'
+                '}\n',
+                encoding="utf-8",
+            )
+            # Child prediction .afi restarting from BASE_HM
+            pred_afi = d / "PRED_OPT.afi"
+            pred_afi.write_text(
+                'SIMULATION ix "PRED_OPT" {\n'
+                '  INCLUDE "FIELD.gsg" { type="gsg" }\n'
+                '  INCLUDE "PRED_WELLS.ixf" { type="ixf" }\n'
+                '}\n'
+                'INCLUDE "BASE_HM_Restart.1234" { time="23072.0" type="restart" }\n',
+                encoding="utf-8",
+            )
+            (d / "FIELD.gsg").write_bytes(b"GSG0")
+            (d / "PVT_BASE.ixf").write_text("BlackOilFluid { PVTO }\n", encoding="utf-8")
+            (d / "COREY_IMBIB.ixf").write_text("SaturationFunction Imbibition Corey\n", encoding="utf-8")
+            (d / "PRED_WELLS.ixf").write_text(
+                'WellToCellConnections "P001" {\n  100 50 10\n  100 50 20\n}\n'
+                'WellToCellConnections "W001" {\n  105 52 12\n}\n'
+                'WellToCellConnections "P002" {\n  140 80 15\n}\n',
+                encoding="utf-8",
+            )
+            (d / "PRED_OPT.INIT").write_bytes(b"INIT")
+            (d / "PRED_OPT.SMSPEC").write_bytes(b"SM")
+            (d / "PRED_OPT.h5").write_bytes(b"H5")
+            (d / "PRED_OPT.X0758").write_bytes(b"X758")
+            (d / "PRED_OPT.X0760").write_bytes(b"X760")
+
+            assets = ar.resolve_afi_assets(pred_afi)
+            self.assertTrue(assets["slice_ready"], assets["missing"])
+            self.assertTrue(assets["pvt_ixf"].endswith("PVT_BASE.ixf"))
+            self.assertTrue(assets["corey_imb_ixf"].endswith("COREY_IMBIB.ixf"))
+            self.assertEqual([r["step"] for r in assets["restart_steps"]], [758, 760])
+
+            # Test all 3 ROI selection modes
+            catalog = {
+                "full_dimens": [200, 120, 60],
+                "wells": [
+                    {"well": "P001", "role": "PRD", "n_conns": 2, "i_mean": 100, "j_mean": 50, "i_min": 100, "i_max": 100, "j_min": 50, "j_max": 50, "k_min": 10, "k_max": 20},
+                    {"well": "W001", "role": "INJ", "n_conns": 1, "i_mean": 105, "j_mean": 52, "i_min": 105, "i_max": 105, "j_min": 52, "j_max": 52, "k_min": 12, "k_max": 12},
+                    {"well": "P002", "role": "PRD", "n_conns": 1, "i_mean": 140, "j_mean": 80, "i_min": 140, "i_max": 140, "j_min": 80, "j_max": 80, "k_min": 15, "k_max": 15},
+                ],
+            }
+            r_near = ar.resolve_roi_and_wells(catalog, roi_mode="nearest", center_well="P001", n_neighbors=1, pad_ij=4)
+            self.assertEqual(r_near["core_wells"], ["P001", "W001"])
+            self.assertEqual(r_near["global_box"]["i_min"], 96)
+            self.assertEqual(r_near["global_box"]["i_max"], 109)
+
+            r_wells = ar.resolve_roi_and_wells(catalog, roi_mode="wells", core_wells=["P002"], pad_ij=3)
+            self.assertEqual(r_wells["core_wells"], ["P002"])
+            self.assertEqual(r_wells["global_box"]["i_min"], 137)
+
+            r_box = ar.resolve_roi_and_wells(catalog, roi_mode="box", box_ijk=[95, 110, 45, 58, 1, 30])
+            self.assertEqual(set(r_box["core_wells"]), {"P001", "W001"})
 
 
 if __name__ == "__main__":
