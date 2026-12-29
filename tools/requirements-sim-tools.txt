@@ -1,0 +1,13 @@
+# Core scientific stack (tools/intersect_parser, sector_builder, sim_optimizer)
+numpy>=1.15.1
+pandas>=0.23.4
+matplotlib>=2.2.0
+h5py>=2.8.0
+
+# MCP Server, LLM Gateway & 3-Step Web Workbench (tools/sim_mcp, Python 3.10+)
+mcp>=1.0.0
+pydantic>=2.0.0
+pyyaml>=6.0.0
+openai>=1.0.0
+fastapi>=0.100.0
+uvicorn>=0.23.0

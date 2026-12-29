@@ -78,8 +78,19 @@ pymrst/
 ├── examples/                        # 6 个教学与快速预检示例（含 egg_oilwater_ad.py）
 ├── reports/                         # 9 套正式评估报告与图表（egg_gpsnet_123 含 15 个 SHA-256 锁定文件）
 ├── tests/                           # 单元测试、MATLAB 对拍、黑盒验收与 Web E2E 测试
+├── tools/                           # [扩展] INTERSECT 解析转换、3D OPM 扇区切片、22 工具 MCP 与双环多目标优化
 └── workspaces/                      # Web Studio 工程项目隔离存储目录
 ```
+
+---
+
+## 扩展工具链：`tools/`（INTERSECT 解析 + 3D OPM 扇区 + MCP/AI 优化）
+
+在保持 `pymrst/` 核心代码零改动的前提下，本分支新增了顶层 [tools/](tools/README.md) 目录，补齐“1D GPSNet 快筛 ↔ 3D OPM Flow 扇区精算 ↔ 人工闸门终审”多保真度闭环：
+- **`tools/intersect_parser/`**：`.gsg -> .EGRID`、`.X#### <-> .UNRST`、`.h5 -> .UNSMRY`、`.UNALN` 流线劈分与 `pymrst` 桥接器；
+- **`tools/sector_builder/`**：三维黑油扇区切片、WSL2 `OPM Flow` 并行适配器、5 类白名单三维措施模板（补孔/堵水/侧钻/配注/新井 + `ACTIONX` 定时排程）与 `WPIMULT` 对账标定；
+- **`tools/sim_optimizer/`**：统一 `SolverAdapter`（含可插拔 `JutulDarcyAdapter` 接口）、独立分离作业队列、`.PRT` 故障自愈、RBF+Ridge 双环多目标 Pareto 寻优与人工闸门 INTERSECT 导出器；
+- **`tools/sim_mcp/`**：常驻内存缓存、22 个强类型 MCP 工具（支持 DeepSeek/Ollama/vLLM）、Trace 审计账本与独立苹果风三步 FastAPI Web 工作台（`port 8027`）。详细用法见 [tools/README.md](tools/README.md)。
 
 ---
 
